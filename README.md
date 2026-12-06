@@ -2,6 +2,10 @@
 
 A portable skill for AI coding assistants that helps a developer turn a user need into a small, testable software release. Give it an idea, a repository, or a failing workflow. It helps decide what to build next, which constraints matter, and what evidence would justify shipping the change.
 
+For complete project preparation, it produces a problem and stakeholder analysis, an ordered story backlog, classified requirements, a Scrum or explicitly adapted iteration plan, appropriate architecture/domain models, decisions and traceable verification cases. Near-term stories include acceptance examples and dependencies. Future scope stays visible with less detail.
+
+The workflow covers requirements, design, implementation, testing and operation within each usable increment. It distinguishes proposed decisions, implemented behavior, executed checks and human acceptance. Read the [development records](docs/development/product.md) to see how this revision applies the same practices to the skill itself.
+
 [Download the skill](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project.zip) · [Read the instructions](software-project/SKILL.md) · [Run the evaluations](evals/README.md)
 
 ## A worked example
@@ -33,8 +37,9 @@ Download and extract the ZIP. Install the entire `software-project` folder, incl
 
 | Environment | Use |
 | --- | --- |
-| Codex | Copy into `.agents/skills/` in the project. Ask “Use $software-project to plan the first release of …” |
-| Claude Code | Copy into `.claude/skills/` in the project. Invoke the skill by name and describe the outcome. |
+| Codex | Install globally in `~/.codex/skills/`, or into `.agents/skills/` in one project. Ask “Use $software-project to prepare the complete project for …” |
+| Claude Code | Install globally in `~/.claude/skills/`, or into `.claude/skills/` in one project. Invoke `/software-project` and describe the outcome. |
+| Antigravity | Install globally in `~/.gemini/config/skills/`. Ask the assistant to use `software-project` and describe the outcome. |
 | Other assistants | Use the skill importer if available. With repository access, point the assistant at `software-project/SKILL.md`. In a file-enabled chat, attach the instructions and relevant references. |
 
 The skill consists of Markdown files. It works with the team's language, stack and tracking tools. Its ability to edit files, run tests or deploy depends on the host environment and the user's authorization.
@@ -42,6 +47,7 @@ The skill consists of Markdown files. It works with the team's language, stack a
 ## Inside the package
 
 - [Product and backlog](software-project/references/product.md) explains how to turn a need into a vertical slice and measurable acceptance criteria.
+- [Scrum and iteration](software-project/references/scrum.md) covers goals, responsibilities, backlog selection, Definition of Done, inspection and adaptation, including solo work.
 - [Design decisions](software-project/references/design.md) covers interfaces, states, ownership, architectural trade-offs and migration compatibility.
 - [Delivery](software-project/references/delivery.md) connects risks to unit, integration and workflow tests, release checks and recovery.
 - [Templates](software-project/assets/templates.md) provides short records for an increment, an architecture decision and a release handoff.
@@ -49,3 +55,5 @@ The skill consists of Markdown files. It works with the team's language, stack a
 ## Evaluate or contribute
 
 The [evaluation kit](evals/README.md) includes a runnable repository exercise and blind prompts for planning, diagnosis and migration. When proposing a change, include the input, the decision the assistant made, and the observable result you expected. [MIT license](LICENSE).
+
+Complete-project preparation and narrow-task scope now have dedicated behavioral rubrics. See the [revision review](docs/development/review.md) for observed results and pending validation. The [curriculum map](docs/development/curriculum-map.md) records the source material and adaptations behind the methodology.

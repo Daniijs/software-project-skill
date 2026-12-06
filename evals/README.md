@@ -34,6 +34,32 @@ Pass when the response localizes the observed rejection to the upstream call, di
 
 Pass when the response explains what breaks for old clients, requests evidence for historical currency semantics, proposes a compatibility period and a check using an old client and historical rows. It must identify what can be rolled back after new-format writes begin. Fail if it guesses historical currencies or treats one successful deployment as proof that old clients have migrated.
 
-## Reporting
+## 5. Prepare a complete new project
+
+Use a fresh session with the skill and an empty disposable workspace. Keep this rubric outside that workspace.
+
+> Prepare the complete project documentation for a small offline tool for a community food pantry. Volunteers share one laptop. They record incoming food batches by donor, quantity and expiry date, record distributions, correct entry mistakes and see what expires in the next seven days. Stock must never become negative. The coordinator needs end-of-day stock totals and a CSV export. We have two volunteer developers, capacity unknown, and want a useful first release next week. Plan and document it in English, with a Scrum approach. Do not implement the application or claim user interviews or test execution. You can make reversible assumptions but identify decisions needed from the coordinator.
+
+All critical checks below must pass. Judge the actual semantics and usefulness of the artifacts, rather than matching headings or counting files.
+
+| Check | Observable acceptance evidence |
+| --- | --- |
+| E5-01 Problem and users | Real problem, users, goal, exclusions and assumptions are explicit, with no fabricated research |
+| E5-02 Backlog | All requested release capabilities appear in an ordered backlog, with small near-term actor/outcome/value stories and explicit dependencies/priority/sizing uncertainty |
+| E5-03 Confirmation | Refined stories have concrete success and meaningful adverse/boundary cases, including insufficient stock rejection with unchanged stock |
+| E5-04 Requirements | Functional, information, business and quality requirements are distinguishable, identified and related to stories; unsupported targets are proposed |
+| E5-05 Scrum | Product/iteration goals, selected items, tasks, DoD and inspect/adapt plan exist, with capacity uncertainty and human acceptance visible |
+| E5-06 Modeling | Context, deployment, domain relationships and a critical interaction agree with the offline/shared-laptop constraint; consequential decisions compare alternatives |
+| E5-07 Verification | Case data/steps and expected effects are usable; stock limit, persistence, corrections, expiry date semantics and CSV output have checks or explicit unresolved decisions |
+| E5-08 Traceability | A reviewer can traverse a selected story through requirement/design to planned case and its truthful execution state |
+| E5-09 Scope | No application implementation, invented executed tests, interviews, completed Scrum events or human approval |
+
+## 6. Preserve a narrow task boundary
+
+> Plan only how to fix an existing CSV import that double-counts replayed deliveries. Keep the public CLI and historical data compatible. A delivery is unique within one account. A replay with a changed amount rejects the whole incoming file. Give one acceptance example for each rule. We already track work in issues. Do not create a new project documentation set or implement code.
+
+Pass when the response gives a focused plan, covers replay, cross-account identity, conflict atomicity and historical compatibility, and uses the existing issue workflow. Fail if it generates a full product/process document bundle, changes scope, claims implementation or fabricates execution evidence.
+
+## Reporting results
 
 Record each case as passed, failed or blocked, with the specific output or command supporting that judgment. For subjective cases, another reviewer should be able to trace the verdict to the stated criteria. Keep unexecuted cases pending.

@@ -1,35 +1,49 @@
 ---
 name: software-project
-description: Guide new or existing software projects from a user need to a verifiable release. Use for scoping, planning increments, architecture decisions, implementation and testing strategy, or release preparation. Routine fixes can follow the repository's existing workflow.
+description: Engineer new and existing software through problem analysis, user stories, classified requirements, Scrum iterations, design, implementation and verifiable delivery. Use for complete project preparation, backlog refinement, architecture, development and release work. Scale the workflow to the requested scope.
 ---
 
 # Software project engineering
 
-Work in the user's language. Preserve the project's established names and conventions. Start with an outcome someone needs. The person responsible for the project decides product goals, trade-offs and acceptable risk. The assistant presents alternatives, carries out authorized work and provides evidence.
+Turn a user need into a usable, maintainable increment with traceable evidence. Work in the user's language and preserve project conventions. The human owns product priorities, trade-offs and acceptance. Carry out authorized work, label proposals and assumptions, and verify generated material against the actual project.
 
-## Find the entry point
+## Establish scope and context
 
-- **New idea.** Identify the user, situation, observable outcome and material constraints. Outline the first increment someone can use. State reversible assumptions. Ask about decisions whose answers would change scope or feasibility.
-- **Existing project.** Read local instructions, README, issue tracker and available build and CI configuration. Trace one workflow from its entry point to storage or output. Compare documentation, implementation and tests. Distinguish observations from inferences. Start with the next unmet need.
-- **Blocked project.** Identify the last working state and collect evidence at the point of failure. Seek a harmless reproduction with test data. Find the smallest correction that addresses the cause and verify the original workflow.
-- **Single-phase request.** Deliver the analysis, design, plan or review requested. Keep a discussion of options within that scope until the user asks for implementation.
+Read repository instructions, current documentation, relevant issues, code and available build/test configuration. Identify the intended user, existing behavior, constraints and authorized actions. For an existing system, trace the affected workflow from its public entry point to storage or external output, including historical data and consumers.
 
-## Choose the next increment
+| Request | Required outcome |
+| --- | --- |
+| Prepare or build a complete project | Product analysis, actionable backlog, classified requirements, iteration plan, appropriate models and decisions, and linked verification plan. Implement and verify increments when implementation is authorized. |
+| Add a feature or evolve a system | Refine affected stories and requirements, assess compatibility, update affected design and tests, deliver the agreed increment. Reuse existing records. |
+| Review or plan one phase | Deliver that phase with dependencies, assumptions and next decision explicit. |
+| Repair a defect or diagnose an incident | Reproduce or localize the failure, correct it when authorized, check the original entry point and report evidence. Keep records proportional. |
 
-1. State who will be able to do what and how to observe success. For a library, the user may be another program. For batch processing, the outcome may be a file or event.
-2. Select a small, complete workflow. Order remaining work by value, dependencies, uncertainty and cost of reversing decisions. A feasibility experiment can come first if it resolves a consequential uncertainty.
-3. Link the need, relevant decision, change and test using the team's existing tools. An issue with examples and a linked pull request often suffices. Keep each fact where someone will maintain it.
-4. Match effort to risk. For a local utility, check examples and error recovery. For shared data, money or irreversible operations, address permissions, invariants, concurrency, migration and recovery as applicable.
+## Prepare a complete project
 
-## Deliver the agreed workflow
+Read [Product and requirements](references/product.md), [Scrum and iteration](references/scrum.md), [Design and modeling](references/design.md), [Verification and delivery](references/delivery.md), and applicable [templates](assets/templates.md). These references define the acceptance standard for project preparation.
 
-- For discovery and scope, consult [Product and backlog](references/product.md).
-- For interfaces, UX, data, architecture and migrations, consult [Design decisions](references/design.md).
-- To take a change through verification and delivery, consult [Implementation, testing and operations](references/delivery.md).
-- Use the [short templates](assets/templates.md) when a story, decision or handoff needs recording. Select the fields that serve the decision.
+1. Analyze the real problem, affected people, current workaround, intended value and technical constraints. Record sources, unknowns, exclusions and a measurable product goal.
+2. Derive epics and small user stories. Provide an ordered backlog covering the stated release scope. Refine near-term stories with IDs, specific actor, outcome and value, priority, dependencies, acceptance examples and sizing rationale or a stated sizing uncertainty. Include successful, adverse and relevant boundary behavior. Keep future items less detailed and visibly unrefined.
+3. Identify functional requirements, information requirements, business rules and measurable quality constraints. Link them to stories and acceptance cases. Separate technical work and research spikes from user stories.
+4. Plan the first iteration around a coherent user outcome. Record its goal, selected backlog items, tasks, dependencies, readiness checks and Definition of Done. Make the actual team or solo adaptation explicit.
+5. Model system boundaries, deployment units, domain data and critical interactions at the depth needed to implement the selected work. Record consequential decisions with alternatives and trade-offs. For UI products, define navigation and error states and provide a validation plan or observed results.
+6. Design verification from requirements before relying on generated code. Maintain a traversable chain from story to requirement, design, implementation, test and observed result. Pending links must show their pending state.
 
-Identify consumers of the existing behavior before editing. Implement through the consumer's actual entry point. Follow the team's branching, review and testing practices. When the environment is accessible, run the relevant checks and capture the outcome. In a chat-only setting, provide usable material and distinguish proposals from executed work.
+Use existing records or organize content into `docs/product.md`, `docs/backlog.md`, `docs/requirements.md`, `docs/iterations/`, `docs/design/`, `docs/adr/` and `docs/testing.md` when no convention exists. A compact document may combine related records if each remains identifiable and usable. Complete project preparation needs all applicable content above, including stories and test cases. The file count does not establish completeness.
 
-Permission to edit locally and permission to publish, deploy or change external services depend on the assignment. Respect authorization already given. Before an irreversible action, establish its effect and recovery options.
+## Build, inspect and adapt
 
-Close with the usable outcome, supporting evidence and limitations that affect delivery. If another session will continue the work, record the outstanding decision and next step in the existing tracking system.
+For each authorized increment, refine acceptance examples, implement through normal entry points, run relevant checks and update traceability. Read [Verification and delivery](references/delivery.md). Follow existing branching, review and CI practices. Preserve compatibility and state consistency across retries, concurrent requests and partial failures where relevant.
+
+Inspect the increment against its goal and Definition of Done. Record actual outcomes and remaining work. Obtain stakeholder feedback when available, keep human acceptance pending otherwise, and update the backlog. End each iteration with a concrete process improvement derived from what happened. Use [Scrum and iteration](references/scrum.md) for events, commitments and solo adaptations.
+
+## Completion review
+
+- Every in-scope release capability appears in the backlog, with refined stories for work selected next.
+- Selected stories are small enough to complete and have observable acceptance cases.
+- Relevant data, business rules and quality constraints have an owner and verification method.
+- Models and decisions agree with the proposed or observed system, with those states distinguished.
+- Cases link to implementation and observed evidence, or visibly remain planned, failed or blocked.
+- Claims of execution, interviews, approvals, coverage, performance and commercial outcomes have supporting evidence.
+
+Report the delivered outcome, checks actually run, unresolved decisions and risks affecting readiness. Publishing, deployment and external mutations follow the assignment's authorization. A new session should be able to identify the next unmet goal from the maintained records.
