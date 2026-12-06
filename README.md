@@ -4,7 +4,7 @@ A portable skill for AI coding assistants that helps a developer turn a user nee
 
 For complete project preparation, it produces a problem and stakeholder analysis, an ordered story backlog, classified requirements, a Scrum or explicitly adapted iteration plan, appropriate architecture/domain models, decisions and traceable verification cases. Near-term stories include acceptance examples and dependencies. Future scope stays visible with less detail.
 
-The workflow covers requirements, design, implementation, testing and operation within each usable increment. It distinguishes proposed decisions, implemented behavior, executed checks and human acceptance. Read the [development records](docs/development/product.md) to see how this revision applies the same practices to the skill itself.
+The workflow covers requirements, design, implementation, testing and operation within each usable increment. It distinguishes proposed decisions, implemented behavior, executed checks and human acceptance. Read the [development records](docs/history/v1.3-development/product.md) to see how this revision applies the same practices to the skill itself.
 
 [Download the skill](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project.zip) · [Read the instructions](software-project/SKILL.md) · [Run the evaluations](evals/README.md)
 
@@ -56,4 +56,4 @@ The skill consists of Markdown files. It works with the team's language, stack a
 
 The [evaluation kit](evals/README.md) includes a runnable repository exercise and blind prompts for planning, diagnosis and migration. When proposing a change, include the input, the decision the assistant made, and the observable result you expected. [MIT license](LICENSE).
 
-Complete-project preparation and narrow-task scope now have dedicated behavioral rubrics. See the [revision review](docs/development/review.md) for observed results and pending validation. The [curriculum map](docs/development/curriculum-map.md) records the source material and adaptations behind the methodology.
+Complete-project preparation and narrow-task scope now have dedicated behavioral rubrics. See the [revision review](docs/history/v1.3-development/review.md) for observed results and pending validation. The [curriculum map](docs/history/v1.3-development/curriculum-map.md) records the source material and adaptations behind the methodology.
