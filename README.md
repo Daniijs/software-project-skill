@@ -1,24 +1,27 @@
 # software-project
 
-Skill en español para llevar una idea de software hasta una entrega verificable o continuar un repositorio existente. Sirve para aplicaciones, servicios, bibliotecas, herramientas de línea de comandos y automatizaciones. El proceso se adapta al riesgo y al tamaño del cambio.
+English · [Español](README.es.md)
 
-## Uso
+A portable skill for taking a software idea through to a verifiable release, or continuing work in an existing repository. Use it with applications, libraries, services, command-line tools and automations. It adapts the process to the size and risk of the change.
 
-Descarga **software-project.zip** desde [Releases](../../releases/latest) o copia la carpeta [software-project](software-project). Contiene las instrucciones y sus referencias. Funciona sin dependencias de ejecución, cuentas externas ni un stack predeterminado.
+| Edition | Instructions and resources | Download |
+| --- | --- | --- |
+| English | [Browse English skill](en/software-project/SKILL.md) | [English ZIP](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project-en.zip) |
+| Español | [Ver la skill en español](software-project/SKILL.md) | [ZIP en español](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project-es.zip) |
 
-- **Claude Code:** copia la carpeta en `.claude/skills/` del proyecto.
-- **Codex:** copia la carpeta en `.agents/skills/` del proyecto.
-- **Otros asistentes, incluidos Antigravity y ChatGPT:** si tu entorno permite importar skills, utiliza la carpeta o el ZIP según su interfaz. En un chat con acceso a archivos, adjunta el contenido e indica «Sigue SKILL.md y consulta las referencias cuando corresponda». Este modo depende de que el asistente pueda leer los archivos.
-- Si el asistente ya tiene acceso al clon, basta con señalarle `software-project/SKILL.md`.
+## Use
 
-## Ejemplos
+Pick one edition. Both archives contain a folder named `software-project` with the same skill identifier. Each includes its own guides and templates. The skill has no runtime dependencies or required external accounts.
 
-- «Quiero una herramienta para organizar fotografías. Define la primera entrega que pueda probar en una carpeta de ejemplo».
-- «Retoma este servicio de reservas y añade cancelaciones. Revisa primero las reglas y pruebas existentes».
-- «La API responde al health check pero el usuario no puede completar una compra. Ayúdame a localizar el fallo y verificar la recuperación».
+- **Claude Code** — copy the folder into your project's `.claude/skills/`.
+- **Codex** — copy it into your project's `.agents/skills/`.
+- **Other assistants, including Antigravity and ChatGPT** — use the folder or ZIP if your environment supports importing skills. In a chat with file access, attach the extracted files and ask the assistant to follow SKILL.md and consult the linked references as needed.
+- If the assistant can already read this repository, point it to the entry file for your chosen edition in the table above.
 
-## Comprobar el comportamiento
+## Try it
 
-Con el primer ejemplo, busca una prueba reversible sobre archivos de muestra. Con el segundo, comprueba que el agente identifica quién puede cancelar, el estado persistido y el comportamiento al repetir la operación. Con el tercero, espera evidencia del flujo de compra antes de declarar la recuperación. Si solo se solicita un plan, la respuesta debe mantenerse en planificación.
+- “I need a tool to organize photos. Define the first increment I can test on a sample directory.” Look for a reversible trial using sample files.
+- “Add cancellation to this booking service. Read the existing rules and tests first.” Check who can cancel, which state gets saved and what happens if the request is repeated.
+- “Our health check passes but customers cannot complete a purchase. Help diagnose the failure and verify recovery.” Look for evidence from the purchase flow itself.
 
-Las mejoras se pueden proponer mediante issues o pull requests. Incluye una situación reproducible y qué decisión debería tomar mejor el asistente. Licencia MIT.
+A request for a plan should result in planning. To propose an improvement, open an issue or pull request with a reproducible situation and the decision the assistant should handle better. When changing guidance, update both editions. MIT licensed.
