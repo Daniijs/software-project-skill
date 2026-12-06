@@ -1,22 +1,51 @@
 # software-project
 
-A portable skill for taking a software idea through to a verifiable release, or continuing work in an existing repository. Use it with applications, libraries, services, command-line tools and automations. It adapts the process to the size and risk of the change.
+A portable skill for AI coding assistants that helps a developer turn a user need into a small, testable software release. Give it an idea, a repository, or a failing workflow. It helps decide what to build next, which constraints matter, and what evidence would justify shipping the change.
 
-[Browse the skill](software-project/SKILL.md) · [Download the ZIP](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project.zip)
+[Download the skill](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project.zip) · [Read the instructions](software-project/SKILL.md) · [Run the evaluations](evals/README.md)
 
-## Use
+## A worked example
 
-Extract the archive to get the `software-project` folder, including its guides and templates. The skill has no runtime dependencies or required external accounts.
+> Our dispatchers import delivery records from CSV. Retrying an interrupted import sometimes counts the same delivery twice. Help me plan the fix.
 
-- **Claude Code** — copy the folder into your project's `.claude/skills/`.
-- **Codex** — copy it into your project's `.agents/skills/`.
-- **Other assistants, including Antigravity and ChatGPT** — use the folder or ZIP if your environment supports importing skills. In a chat with file access, attach the extracted files and ask the assistant to follow SKILL.md and consult the linked references as needed.
-- If the assistant can already read this repository, point it to `software-project/SKILL.md`.
+The first useful question is how the business identifies a delivery. Two deliveries can have identical addresses and amounts. Once the team confirms that the carrier's delivery ID is stable within a customer account, the assistant can propose a concrete increment:
 
-## Try it
+1. Trace one import from the CLI or upload endpoint to the database. Find out whether rows are committed together or individually.
+2. Agree on the rule: importing the same delivery twice for the same account counts it once. Two accounts may use the same carrier ID. A changed amount on an existing ID needs an explicit conflict policy.
+3. Exercise the real risk: interrupt the import after its first committed row, retry the same file, and inspect persisted deliveries and totals. Repeat with another account.
+4. Record the decision, the affected entry point, and the evidence in the team's existing issue or pull request.
 
-- “I need a tool to organize photos. Define the first increment I can test on a sample directory.” Look for a reversible trial using sample files.
-- “Add cancellation to this booking service. Read the existing rules and tests first.” Check who can cancel, which state gets saved and what happens if the request is repeated.
-- “Our health check passes but customers cannot complete a purchase. Help diagnose the failure and verify recovery.” Look for evidence from the purchase flow itself.
+That is a planning result. If asked to implement it in a repository, the assistant can then change the actual import path and run the checks available there. A chat-only assistant can draft the procedure and expected results.
 
-A request for a plan should result in planning. To propose an improvement, open an issue or pull request with a reproducible situation and the decision the assistant should handle better. MIT licensed.
+## What to give it and what to expect
+
+| Starting point | Useful input | Expected output |
+| --- | --- | --- |
+| New product or internal tool | Intended user, one real example, constraints | A first usable slice, acceptance examples, material unknowns and deliberate exclusions |
+| Feature in an existing codebase | Repository, request and one expected behavior | A trace through existing consumers, a scoped change, relevant tests and observed results |
+| Design decision | Alternatives, workload, operational limits | A decision with trade-offs and a measurable reason to revisit it |
+| Production incident | Failing operation, last known good state, sanitized traces | Confirmed facts, ranked explanations, the next discriminating check and an end-to-end recovery criterion |
+| Release or handoff | Target environment, migration needs, authorization | Release evidence, remaining risks, rollback limits and the next owner or decision |
+
+## How to use it
+
+Download and extract the ZIP. Install the entire `software-project` folder, including its references.
+
+| Environment | Use |
+| --- | --- |
+| Codex | Copy into `.agents/skills/` in the project. Ask “Use $software-project to plan the first release of …” |
+| Claude Code | Copy into `.claude/skills/` in the project. Invoke the skill by name and describe the outcome. |
+| Other assistants | Use the skill importer if available. With repository access, point the assistant at `software-project/SKILL.md`. In a file-enabled chat, attach the instructions and relevant references. |
+
+The skill consists of Markdown files. It works with the team's language, stack and tracking tools. Its ability to edit files, run tests or deploy depends on the host environment and the user's authorization.
+
+## Inside the package
+
+- [Product and backlog](software-project/references/product.md) explains how to turn a need into a vertical slice and measurable acceptance criteria.
+- [Design decisions](software-project/references/design.md) covers interfaces, states, ownership, architectural trade-offs and migration compatibility.
+- [Delivery](software-project/references/delivery.md) connects risks to unit, integration and workflow tests, release checks and recovery.
+- [Templates](software-project/assets/templates.md) provides short records for an increment, an architecture decision and a release handoff.
+
+## Evaluate or contribute
+
+The [evaluation kit](evals/README.md) includes a runnable repository exercise and blind prompts for planning, diagnosis and migration. When proposing a change, include the input, the decision the assistant made, and the observable result you expected. [MIT license](LICENSE).
