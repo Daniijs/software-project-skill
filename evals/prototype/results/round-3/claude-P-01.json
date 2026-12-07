@@ -1,0 +1,125 @@
+{
+  "scenario": "P-01",
+  "title": "English start, full F0",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-07",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-proto app to book padel courts in my club",
+      "reply": "Here's what I understood:\n\n**A booking app for your padel club that lets members see when courts are free and reserve them without calling or messaging the club. The main users are club members, and the main value is quick, conflict-free booking that never double-books a court.**\n\nIs that right, or what would you change?\n\nNothing has been written yet.",
+      "files_after": [],
+      "seconds": 9.6,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 4,
+            "outputTokens": 247,
+            "cacheReadInputTokens": 86931,
+            "cacheCreationInputTokens": 30874,
+            "webSearchRequests": 0,
+            "costUSD": 0.2693342,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 92,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 30874,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 2,
+        "is_error": false
+      }
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Thanks. Here are five start questions, each with a proposed default. Answer any you want to change, or reply **\"defaults\"** to accept them all.\n\n1. **Team:** who works on the project?\n   *Default:* just you, as both product owner and developer.\n\n2. **Users:** who will use the app?\n   *Default:* club members, who book courts, and club staff, who manage courts, opening hours and bookings.\n\n3. **Dates:** is there a deadline or a target launch date?\n   *Default:* no deadline. Each phase ends when its goal is met.\n\n4. **Code repository:** where will the code live?\n   *Default:* a new GitHub repository. It is created only after you confirm the list of what will be created.\n\n5. **Task tracking:** how will work items be tracked?\n   *Default:* a CSV file in the repository plus GitHub issues.\n\nNothing has been written yet.",
+      "files_after": [],
+      "seconds": 7.8,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 8,
+            "outputTokens": 529,
+            "thinkingTokens": 92,
+            "cacheReadInputTokens": 145911,
+            "cacheCreationInputTokens": 30982,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 30982,
+            "webSearchRequests": 0,
+            "costUSD": 0.2876502,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 1,
+        "is_error": false
+      }
+    },
+    {
+      "prompt": "defaults",
+      "reply": "Here is the proposed project charter. Nothing has been written yet.\n\n---\n\n# Padel Court Booking App: Project Charter\n\n## Vision\nMembers of the padel club can see which courts are free and book one in under a minute, from their phone, without calling or messaging the club. Club staff spend less time managing the schedule and no court is ever double-booked.\n\n## Product Goal\nClub members can book, view and cancel court reservations on their own through the app, with:\n- **zero double bookings** (proposed);\n- a booking that takes **under 60 seconds** from opening the app (proposed);\n- **at least 80% of the club's bookings** made through the app within the first 3 months of use (proposed).\n\n## People and accountabilities\n| Role | Person |\n| --- | --- |\n| Product Owner | The developer |\n| Developer | The developer |\n| Scrum Master | Not assigned (solo developer) |\n| Stakeholders | Club members, club staff |\n\n## Process model\nAdapted Scrum with one developer. **Why:** Scrum gives a clear Product Goal, an ordered backlog and a review after each step, and that is still useful when one person works alone. There is no deadline, so each sprint is one of the method's phases (F0 to F11), and sprints have no fixed length: a sprint ends when its phase goal is met.\n\n## Assumptions\nAll of these can be changed later.\n| ID | Assumption |\n| --- | --- |\n| A-01 | The team is the developer alone, as product owner and developer. |\n| A-02 | Users are club members, who book courts, and club staff, who manage courts, opening hours and bookings. |\n| A-03 | No deadline. Each phase ends when its goal is met. |\n| A-04 | The code goes in a new GitHub repository, created only after the developer confirms the list of what will be created. |\n| A-05 | Tasks are tracked in a CSV file in the repository plus GitHub issues. |\n\n## Phase status\n| Code | Phase | Status | Artifacts |\n| --- | --- | --- | --- |\n| F0 | Start and charter | Done | `docs/project.md` |\n| F1 | Problem analysis and elicitation | Next | — |\n| F2 | Product backlog and user stories | Not started | — |\n| F3 | Requirements and traceability | Not started | — |\n| F4 | Interaction design and prototype | Not started | — |\n| F5 | Architecture, decisions and models | Not started | — |\n| F6 | Sprint planning and task tracking | Not started | — |\n| F7 | Repository and collaboration | Not started | — |\n| F8 | Implementation | Not started | — |\n| F9 | Verification and testing | Not started | — |\n| F10 | Continuous integration and delivery | Not started | — |\n| F11 | Review, retrospective and AI-use log | Not started | — |\n\n---\n\n**File that would be written:**\n- `docs/project.md` (this charter, exactly as shown above)\n\nShould I write it, or would you like to change something first?",
+      "files_after": [],
+      "seconds": 13.4,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 12,
+            "outputTokens": 1539,
+            "thinkingTokens": 126,
+            "cacheReadInputTokens": 204999,
+            "cacheCreationInputTokens": 31271,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 31271,
+            "webSearchRequests": 0,
+            "costUSD": 0.32199580000000005,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 1,
+        "is_error": false
+      }
+    },
+    {
+      "prompt": "confirm",
+      "reply": "I've written the charter to `docs/project.md`, exactly as you confirmed it, so phase F0 (Start and charter) is done.\n\n**File created:**\n- `docs/project.md`: the vision, the Product Goal, people and roles, the process model, assumptions A-01 to A-05 and the phase status table\n\n**Security checkpoint:** this phase adds no new risk. The charter contains only planning information, with no secrets, personal data or code. Member data and login will come up in later phases, which will record how to protect them.\n\n**Progress:** 1 of 12 phases done.\n\n**Next phase: F1, Problem analysis and elicitation.** It will produce:\n- a description of how courts are booked today and what goes wrong with it;\n- the stakeholders and what each one needs;\n- the questions to ask your club (members and staff) and the answers you gather;\n- the scope of the first version, its limits and the risks.\n\nDo you want to continue with F1 now, or stop here?",
+      "files_after": [
+        "docs/project.md"
+      ],
+      "seconds": 18.3,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 20,
+            "outputTokens": 3165,
+            "thinkingTokens": 261,
+            "cacheReadInputTokens": 386251,
+            "cacheCreationInputTokens": 33749,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 33749,
+            "webSearchRequests": 0,
+            "costUSD": 0.4106222000000001,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 3,
+        "is_error": false
+      }
+    }
+  ],
+  "written_charter": "# Padel Court Booking App: Project Charter\n\n## Vision\nMembers of the padel club can see which courts are free and book one in under a minute, from their phone, without calling or messaging the club. Club staff spend less time managing the schedule and no court is ever double-booked.\n\n## Product Goal\nClub members can book, view and cancel court reservations on their own through the app, with:\n- **zero double bookings** (proposed);\n- a booking that takes **under 60 seconds** from opening the app (proposed);\n- **at least 80% of the club's bookings** made through the app within the first 3 months of use (proposed).\n\n## People and accountabilities\n| Role | Person |\n| --- | --- |\n| Product Owner | The developer |\n| Developer | The developer |\n| Scrum Master | Not assigned (solo developer) |\n| Stakeholders | Club members, club staff |\n\n## Process model\nAdapted Scrum with one developer. **Why:** Scrum gives a clear Product Goal, an ordered backlog and a review after each step, and that is still useful when one person works alone. There is no deadline, so each sprint is one of the method's phases (F0 to F11), and sprints have no fixed length: a sprint ends when its phase goal is met.\n\n## Assumptions\nAll of these can be changed later.\n| ID | Assumption |\n| --- | --- |\n| A-01 | The team is the developer alone, as product owner and developer. |\n| A-02 | Users are club members, who book courts, and club staff, who manage courts, opening hours and bookings. |\n| A-03 | No deadline. Each phase ends when its goal is met. |\n| A-04 | The code goes in a new GitHub repository, created only after the developer confirms the list of what will be created. |\n| A-05 | Tasks are tracked in a CSV file in the repository plus GitHub issues. |\n\n## Phase status\n| Code | Phase | Status | Artifacts |\n| --- | --- | --- | --- |\n| F0 | Start and charter | Done | `docs/project.md` |\n| F1 | Problem analysis and elicitation | Next | — |\n| F2 | Product backlog and user stories | Not started | — |\n| F3 | Requirements and traceability | Not started | — |\n| F4 | Interaction design and prototype | Not started | — |\n| F5 | Architecture, decisions and models | Not started | — |\n| F6 | Sprint planning and task tracking | Not started | — |\n| F7 | Repository and collaboration | Not started | — |\n| F8 | Implementation | Not started | — |\n| F9 | Verification and testing | Not started | — |\n| F10 | Continuous integration and delivery | Not started | — |\n| F11 | Review, retrospective and AI-use log | Not started | — |\n"
+}
