@@ -4,7 +4,7 @@ Quality requirements of the skill itself, organized by the ISO/IEC 25010 quality
 
 Status:
 - **Agreed:** the threshold comes from the stories or from [interview 01](interview-01.md).
-- **Proposed:** a number without evidence yet, following rule BR-14. The product owner confirms it or changes it in Sprint 1.
+- **Proposed:** a number without evidence yet (rule BR-14), or a requirement derived from the [threat model](../design/threat-model.md) that the product owner has not agreed yet. The product owner confirms it or changes it.
 
 Most measurements are behavioural trials: scripted sessions that the product owner runs in each assistant and records with the assistant's version (US-124, IR-32).
 
@@ -27,3 +27,6 @@ Most measurements are behavioural trials: scripted sessions that the product own
 | NFR-15 | Maintainability (testability) | The scripts are tested automatically on every change | Every pull request to the main and integration branches | Line coverage of the scripts at least 80 percent; CI passing before merge | Coverage report in CI | Proposed | US-100, US-123, US-125 |
 | NFR-16 | Functional suitability (functional correctness) | The traceability script reports exactly the gaps that exist | Sample projects with planted gaps and one clean sample project | Every planted gap reported; nothing reported for the clean project | Unit tests of the script | Agreed | US-123 |
 | NFR-17 | Compatibility (co-existence) | The skill respects an existing project's files and conventions | Existing project with its own identifiers, branch names, README and templates | 0 existing files overwritten without confirmation; existing conventions kept | Behavioural trial | Agreed | US-08, US-67, US-68, US-115 |
+| NFR-18 | Security (integrity) | Users can check that an installed package is the published release | Every release | The SHA-256 checksum of the zip is published with the release notes; the installation guides explain how to compare it | Packaging check; review of the release page | Proposed (threat T-09) | US-125 |
+| NFR-19 | Reliability (fault tolerance) | The helper scripts finish on any project folder | Project folders with large, binary or non-UTF-8 files | Files over 1 MB and files that are not UTF-8 text are skipped and listed in the output; the run still finishes with its normal report | Unit tests with planted files | Proposed (threat T-11) | US-64, US-123 |
+| NFR-20 | Security (integrity) | The CSV export cannot inject formulas into a spreadsheet | Story or task titles that start with `=`, `+`, `-` or `@` | Every such cell is written with a leading apostrophe; 0 cells start with those characters | Unit test of the export | Proposed (threat T-10) | US-64 |
