@@ -1,0 +1,26 @@
+# Save as .gitignore and keep the sections of your stack.
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
