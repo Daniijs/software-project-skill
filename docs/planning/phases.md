@@ -54,15 +54,20 @@ A story is done when:
 
 **Sprint Goal:** decide how the skill is structured and how each story will be verified.
 
-Planned outputs:
-- requirements classified into FR, IR, BR and NFR, with sources;
-- the complete traceability matrix up to design;
-- the C4 context and container diagrams of the skill (host assistant, package, target project, GitHub, tracker);
-- ADRs: phase architecture and progressive disclosure, language and ID localization, standard-library scripts, tracker neutrality;
-- a domain model of project records, the sequence of an invocation, and the state diagram of a phase;
-- a conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product;
-- usability trials of the prototype by the product owner in several assistants;
-- spike US-120 for Cursor.
+| Task | Issue | Output | State |
+| --- | --- | --- | --- |
+| S1-01 Classify requirements into FR, IR, BR and NFR | [#2](https://github.com/Daniijs/software-project-skill/issues/2) | [functional.md](../requirements/functional.md), [information.md](../requirements/information.md), [business-rules.md](../requirements/business-rules.md), [non-functional.md](../requirements/non-functional.md); requirements column of the [traceability matrix](../traceability.md) | In review |
+| S1-02 C4 context and container diagrams of the skill (developer, host assistant, package, target project, GitHub, tracker) | [#3](https://github.com/Daniijs/software-project-skill/issues/3) | — | Backlog |
+| S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | — | Backlog |
+| S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | — | Backlog |
+| S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | — | Backlog |
+| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | — | Backlog |
+| S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | — | Backlog |
+| S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | — | Backlog |
+
+### Progress notes
+
+- **S1-01 Requirements.** One functional requirement per story (134), each with actor, trigger, observable output and the alternative or error behaviour taken from the story's criteria. 32 information requirements describe the records the skill keeps in a project. 35 business rules carry the limits found in the criteria, such as at most five opening questions, 60 percent Must and at most seven participants per sequence diagram. 17 quality requirements follow ISO/IEC 25010, each with conditions, threshold and measurement. Two thresholds without evidence are marked proposed (NFR-05 activation, NFR-15 script coverage) and wait for the product owner's decision. `tools/build_backlog.py` now checks that every requirement cites existing in-scope stories, that IDs are consecutive and that every story has a functional requirement; it fills the requirements column of the matrix. Verification methods were checked against what the traceability script really detects: rules it cannot detect are verified by trials.
 
 ## Sprint 2 — Implementation and CI
 
