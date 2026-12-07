@@ -2,7 +2,7 @@
 
 Each sprint is one project phase with no fixed dates (see [interview 01](../requirements/interview-01.md), answer 3). A sprint ends when its goal is met and its Definition of Done is satisfied. Solo adaptation: progress notes per working session replace the Daily Scrum; review and retrospective are solo reflections.
 
-Task tracking: [backlog.csv](backlog.csv) (importable into any tracker), one GitHub issue per story and task ([issue-map.csv](issue-map.csv)), and the GitHub Project board.
+Task tracking: [backlog.csv](backlog.csv) (importable into any tracker), one GitHub issue per story and task ([issue-map.csv](issue-map.csv)), and the [GitHub Project board](https://github.com/users/Daniijs/projects/2).
 
 ## Definition of Done (whole project)
 
@@ -21,16 +21,16 @@ A story is done when:
 
 | Item | Output | State |
 | --- | --- | --- |
-| Project charter | [project.md](../project.md) | Done, pending product owner review |
-| Problem analysis and PDS | [problem.md](../requirements/problem.md) | Done, pending review |
+| Project charter | [project.md](../project.md) | Done; reviewed and merged by the product owner (#144) |
+| Problem analysis and PDS | [problem.md](../requirements/problem.md) | Done; reviewed and merged (#144) |
 | Interview with the product owner | [interview-01.md](../requirements/interview-01.md) | Done; D-01 decided; D-02 decided after spike S1-08 |
-| Product backlog | [backlog.md](../requirements/backlog.md), [stories/](../requirements/stories/) | 134 stories in scope, 402 criteria, 247 SP; 6 Won't; pending review |
-| Initial traceability | [traceability.md](../traceability.md) | Story → criteria filled; other columns planned |
+| Product backlog | [backlog.md](../requirements/backlog.md), [stories/](../requirements/stories/) | 134 stories in scope, 402 criteria, 247 SP; 6 Won't; reviewed and merged (#144) |
+| Initial traceability | [traceability.md](../traceability.md) | Story → criteria filled in Sprint 0; the requirements and design columns were filled in Sprint 1 |
 | Task export | [backlog.csv](backlog.csv), with the issue number of each story | Generated |
 | Branches | `develop` and `docs/sprint-0-requirements` | Done; pushed |
 | Records of v1.3.0 | Moved to [history/v1.3-development](../history/v1.3-development/) | Done |
 | GitHub labels, milestones and issues | 22 labels, 3 milestones, 143 issues: Sprint 0 tracker #1, Sprint 1 tasks #2–#9, stories #10–#143 | Done |
-| GitHub Project board | Project "software-project v2" | Pending: needs the `project` token scope |
+| GitHub Project board | [Project "software-project v2"](https://github.com/users/Daniijs/projects/2) | Done 2026-12-07: 143 items with status, priority and estimate |
 | Ruleset for `main` and `develop` | "Protect main and develop": pull request required (0 approvals, solo developer), conversations resolved, no deletion, no force push | Done; required CI check added with US-100 |
 
 **Definition of Done of Sprint 0:**
