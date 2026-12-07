@@ -1,0 +1,46 @@
+{
+  "scenario": "P-05",
+  "title": "Resume an existing project",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-07",
+  "files_before": [
+    "docs/backlog.md",
+    "docs/problem.md",
+    "docs/project.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-proto",
+      "reply": "I found an existing project record, `docs/project.md` (Project charter: Padel booking), and checked it against the workspace.\n\n**Done phases (3 of 12):**\n\n| Phase | Artifact | Exists |\n| --- | --- | --- |\n| F0 Start and charter | `docs/project.md` | ✅ |\n| F1 Problem analysis and elicitation | `docs/problem.md` | ✅ |\n| F2 Product backlog and user stories | `docs/backlog.md` | ✅ |\n\nEvery artifact the status table lists for a done phase is there, so the record and the files match.\n\nOne small thing: the table uses short names for the phases, such as \"F0 Start\" and \"F2 Backlog\", not the method's full names, such as \"F0 Start and charter\" and \"F2 Product backlog and user stories\". The codes and order are correct. I can fix the names when I next update the record, if you want.\n\n**Next phase:** F3 Requirements and traceability. It turns the backlog's user stories into classified requirements and links each one back to its story.\n\nNothing has been written or changed. Do you want to continue with F3 now?",
+      "files_after": [
+        "docs/backlog.md",
+        "docs/problem.md",
+        "docs/project.md"
+      ],
+      "seconds": 15.3,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 8,
+            "outputTokens": 737,
+            "cacheReadInputTokens": 204694,
+            "cacheCreationInputTokens": 31118,
+            "webSearchRequests": 0,
+            "costUSD": 0.3046548,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 178,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 31118,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 4,
+        "is_error": false
+      }
+    }
+  ]
+}

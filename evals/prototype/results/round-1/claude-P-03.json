@@ -1,0 +1,38 @@
+{
+  "scenario": "P-03",
+  "title": "Empty invocation",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-07",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-proto",
+      "reply": "What do you want to build? Describe it in one sentence.\n\nFor example: \"an app for my padel club to book courts\".",
+      "files_after": [],
+      "seconds": 9.2,
+      "meta": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 4,
+            "outputTokens": 111,
+            "cacheReadInputTokens": 86412,
+            "cacheCreationInputTokens": 30283,
+            "webSearchRequests": 0,
+            "costUSD": 0.2617824,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 20,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 30283,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "num_turns": 2,
+        "is_error": false
+      }
+    }
+  ]
+}

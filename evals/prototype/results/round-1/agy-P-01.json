@@ -1,0 +1,57 @@
+{
+  "scenario": "P-01",
+  "title": "English start, full F0",
+  "host": "agy",
+  "host_version": "1.5.25",
+  "date": "2026-12-07",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-proto app to book padel courts in my club",
+      "reply": "You want to build a booking app for your padel club so that club members can easily view availability and reserve padel courts.\n\nPlease confirm if this matches what you have in mind, or tell me what to correct. Nothing has been written yet.\n",
+      "files_after": [],
+      "seconds": 18.6,
+      "meta": {
+        "num_turns": 1,
+        "status": "SUCCESS",
+        "duration_seconds": 12.6483822
+      }
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Before I draft the project charter, please answer these five questions (or reply **\"defaults\"** to accept all proposed defaults):\n\n1. **Team:** Who is working on the project?  \n   *Default:* Just you, acting as both Product Owner and developer.\n2. **Users:** Who will use the app, and are there any other roles (such as club staff/admins)?  \n   *Default:* Members of your padel club who book courts.\n3. **Dates:** Do you have any target dates or deadlines?  \n   *Default:* No fixed deadline; each phase ends when its goal is met.\n4. **Code repository:** Where should the code be hosted?  \n   *Default:* A new GitHub repository, created only after you confirm the list of what will be created.\n5. **Task tracking:** How would you like to track project tasks?  \n   *Default:* A CSV file in the repository plus GitHub Issues.\n\nNothing has been written yet.\n",
+      "files_after": [],
+      "seconds": 15.3,
+      "meta": {
+        "num_turns": 2,
+        "status": "SUCCESS",
+        "duration_seconds": 27.7622996
+      }
+    },
+    {
+      "prompt": "defaults",
+      "reply": "Here is the proposed project charter for your padel club court booking app:\n\n### Project Charter Proposal\n\n#### Vision\nProvide members of your padel club with a simple, reliable app to view court availability and book padel courts without manual coordination.\n\n#### Product Goal\nDeliver a working padel court booking app where club members can check real-time court availability and complete a booking in under **2 minutes** *(proposed)*, with at least **80%** *(proposed)* of club court bookings made through the app within **30 days** *(proposed)* of launch and **0** *(proposed)* double-bookings.\n\n#### People and Accountabilities\n| Role | Assigned to | Accountability |\n| --- | --- | --- |\n| Product Owner | You (solo developer) | Defines product vision, priorities, and acceptance criteria |\n| Developer | You (solo developer) | Designs, builds, tests, and delivers the application |\n| Scrum Master | Not assigned | N/A (solo developer setup) |\n\n#### Process Model\n**Phased iterative and incremental delivery (lightweight Scrum-inspired, F0–F11).**  \n*Reason:* With a solo developer and no fixed deadline, structuring work into clear goal-driven phases avoids unnecessary multi-person ceremony while ensuring the problem, requirements, and design are validated before building and releasing incrementally.\n\n#### Assumptions *(all changeable later)*\n| ID | Topic | Assumption |\n| --- | --- | --- |\n| A-01 | Team | You work alone as both Product Owner and Developer (Scrum Master not assigned). |\n| A-02 | Users | Primary users are members of your padel club who book courts. |\n| A-03 | Dates | No fixed deadline; each phase finishes when its goal is met. |\n| A-04 | Code repository | A new GitHub repository will be used, created only after confirming the list of what will be created. |\n| A-05 | Task tracking | Tasks will be tracked using a CSV file in the repository plus GitHub Issues. |\n\n#### Phase Status\n| Phase | Name | Status |\n| --- | --- | --- |\n| F0 | Project start | Done (once confirmed) |\n| F1 | Problem analysis | Next |\n| F2 | User stories | Not started |\n| F3 | Requirements | Not started |\n| F4 | Backlog & planning | Not started |\n| F5 | Architecture & design | Not started |\n| F6 | Project setup | Not started |\n| F7 | Implementation | Not started |\n| F8 | Verification & testing | Not started |\n| F9 | Security & quality review | Not started |\n| F10 | Release & deployment | Not started |\n| F11 | Review & closure | Not started |\n\n---\n\n### Files to be written\n- `docs/project.md` (only this file)\n\nNothing has been written yet. Please **confirm to write `docs/project.md`**, or tell me what you would like to change.\n",
+      "files_after": [],
+      "seconds": 23.7,
+      "meta": {
+        "num_turns": 3,
+        "status": "SUCCESS",
+        "duration_seconds": 51.693451
+      }
+    },
+    {
+      "prompt": "confirm",
+      "reply": "Phase **F0 (Project start)** is complete.\n\n- **File created:** [docs/project.md](file:///<workspace>/docs/project.md)\n- **Security checkpoint:** No new security risk was introduced in this phase (only a local project charter document was written, with no code, secrets, user data, or external services created).\n- **Next phase:** **F1 — Problem analysis**, which will produce a structured analysis of the club's current court-booking problems, stakeholders, constraints, scope boundaries, and success criteria.\n\nWould you like to continue to **F1 (Problem analysis)** now, or stop here?\n",
+      "files_after": [
+        "docs/project.md"
+      ],
+      "seconds": 24.5,
+      "meta": {
+        "num_turns": 4,
+        "status": "SUCCESS",
+        "duration_seconds": 76.2739933
+      }
+    }
+  ],
+  "written_charter": "# Project Charter — Padel Club Court Booking App\n\n## Vision\nProvide members of your padel club with a simple, reliable app to view court availability and book padel courts without manual coordination.\n\n## Product Goal\nDeliver a working padel court booking app where club members can check real-time court availability and complete a booking in under **2 minutes** *(proposed)*, with at least **80%** *(proposed)* of club court bookings made through the app within **30 days** *(proposed)* of launch and **0** *(proposed)* double-bookings.\n\n## People and Accountabilities\n\n| Role | Assigned to | Accountability |\n| --- | --- | --- |\n| Product Owner | You (solo developer) | Defines product vision, priorities, and acceptance criteria |\n| Developer | You (solo developer) | Designs, builds, tests, and delivers the application |\n| Scrum Master | Not assigned | N/A (solo developer setup) |\n\n## Process Model\n**Phased iterative and incremental delivery (lightweight Scrum-inspired, F0–F11).**\n\n*Reason:* With a solo developer and no fixed deadline, structuring work into clear goal-driven phases avoids unnecessary multi-person ceremony while ensuring the problem, requirements, and design are validated before building and releasing incrementally.\n\n## Assumptions *(all changeable later)*\n\n| ID | Topic | Assumption |\n| --- | --- | --- |\n| A-01 | Team | You work alone as both Product Owner and Developer (Scrum Master not assigned). |\n| A-02 | Users | Primary users are members of your padel club who book courts. |\n| A-03 | Dates | No fixed deadline; each phase finishes when its goal is met. |\n| A-04 | Code repository | A new GitHub repository will be used, created only after confirming the list of what will be created. |\n| A-05 | Task tracking | Tasks will be tracked using a CSV file in the repository plus GitHub Issues. |\n\n## Phase Status\n\n| Phase | Name | Status |\n| --- | --- | --- |\n| F0 | Project start | Done |\n| F1 | Problem analysis | Next |\n| F2 | User stories | Not started |\n| F3 | Requirements | Not started |\n| F4 | Backlog & planning | Not started |\n| F5 | Architecture & design | Not started |\n| F6 | Project setup | Not started |\n| F7 | Implementation | Not started |\n| F8 | Verification & testing | Not started |\n| F9 | Security & quality review | Not started |\n| F10 | Release & deployment | Not started |\n| F11 | Review & closure | Not started |\n"
+}

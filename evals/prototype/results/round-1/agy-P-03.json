@@ -1,0 +1,21 @@
+{
+  "scenario": "P-03",
+  "title": "Empty invocation",
+  "host": "agy",
+  "host_version": "1.5.25",
+  "date": "2026-12-07",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-proto",
+      "reply": "What would you like to build (for example, \"an app for my padel club to book courts\")?\n",
+      "files_after": [],
+      "seconds": 16.4,
+      "meta": {
+        "num_turns": 1,
+        "status": "SUCCESS",
+        "duration_seconds": 11.5844099
+      }
+    }
+  ]
+}

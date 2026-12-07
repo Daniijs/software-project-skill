@@ -56,18 +56,84 @@ A story is done when:
 
 | Task | Issue | Output | State |
 | --- | --- | --- | --- |
-| S1-01 Classify requirements into FR, IR, BR and NFR | [#2](https://github.com/Daniijs/software-project-skill/issues/2) | [functional.md](../requirements/functional.md), [information.md](../requirements/information.md), [business-rules.md](../requirements/business-rules.md), [non-functional.md](../requirements/non-functional.md); requirements column of the [traceability matrix](../traceability.md) | In review |
-| S1-02 C4 context and container diagrams of the skill (developer, host assistant, package, target project, GitHub, tracker) | [#3](https://github.com/Daniijs/software-project-skill/issues/3) | — | Backlog |
-| S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | — | Backlog |
-| S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | — | Backlog |
-| S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | — | Backlog |
-| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | — | Backlog |
-| S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | — | Backlog |
-| S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | — | Backlog |
+| S1-01 Classify requirements into FR, IR, BR and NFR | [#2](https://github.com/Daniijs/software-project-skill/issues/2) | [functional.md](../requirements/functional.md), [information.md](../requirements/information.md), [business-rules.md](../requirements/business-rules.md), [non-functional.md](../requirements/non-functional.md); requirements column of the [traceability matrix](../traceability.md) | Done (merged in #145) |
+| S1-02 C4 context and container diagrams of the skill (developer, host assistant, package, target project, GitHub, tracker) | [#3](https://github.com/Daniijs/software-project-skill/issues/3) | [c4.md](../design/c4.md) | In review |
+| S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | [docs/adr](../adr/README.md): ADR-0001 to ADR-0006 | In review |
+| S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | [models.md](../design/models.md) | In review |
+| S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | [conversation-prototype.md](../design/conversation-prototype.md); prototype skill in [evals/prototype](../../evals/prototype/) | In review |
+| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | [usability-trials.md](../design/usability-trials.md); raw results in [evals/prototype/results](../../evals/prototype/results/) | In review. Heuristic evaluation and scripted trials in two hosts done; sessions with people pending |
+| S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | [threat-model.md](../design/threat-model.md); NFR-18 to NFR-20 | In review |
+| S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | [cursor-spike.md](../design/cursor-spike.md) | In review. Answer documented; check in a real Cursor session pending |
 
 ### Progress notes
 
 - **S1-01 Requirements.** One functional requirement per story (134), each with actor, trigger, observable output and the alternative or error behaviour taken from the story's criteria. 32 information requirements describe the records the skill keeps in a project. 35 business rules carry the limits found in the criteria, such as at most five opening questions, 60 percent Must and at most seven participants per sequence diagram. 17 quality requirements follow ISO/IEC 25010, each with conditions, threshold and measurement. Two thresholds without evidence are marked proposed (NFR-05 activation, NFR-15 script coverage) and wait for the product owner's decision. `tools/build_backlog.py` now checks that every requirement cites existing in-scope stories, that IDs are consecutive and that every story has a functional requirement; it fills the requirements column of the matrix. Verification methods were checked against what the traceability script really detects: rules it cannot detect are verified by trials.
+- **S1-02 C4.**
+  - The context shows the developer, the stakeholders, the host assistant, the target repository, GitHub, the task tracker and the skill distribution, with four trust boundaries.
+  - The containers are the orchestrator, the phase references, the templates, the helper scripts and the project records.
+  - There is no component diagram: no container has interacting parts.
+  - All diagrams were rendered with Mermaid 11 in a headless browser and inspected. Two layouts with overlapping labels were redrawn.
+- **S1-03 ADRs.** Six decisions, each with at least two alternatives (BR-19): ADR-0001 phase package, ADR-0002 localization, ADR-0003 standard-library scripts, ADR-0004 tracker neutrality, ADR-0005 security in every phase, ADR-0006 status record as the resume point. ADR-0006 was added because resuming (US-04) needed a decision with real alternatives. All are Proposed until this sprint's pull request is merged.
+- **S1-04 Models.**
+  - The domain model splits the 32 information requirements into three class diagrams, with the reason for each multiplicity.
+  - Two sequence diagrams of at most seven participants: start or resume, and an external action with a missing permission. The second is the case this project hit in Sprint 0.
+  - A state diagram of a phase, with guards in a table.
+  - A walk-through of AC-04-03 through the models.
+- **S1-05 Prototype.** Eleven conversation screens (SCR-01 to SCR-11), with their states and the criteria each covers. A Spanish variant of the first screen shows localization. The F0 part was turned into a small prototype skill so that it could be tried in real hosts.
+- **S1-06 Trials.**
+  - Heuristic evaluation: 7 checks.
+  - Two rounds of scripted trials (28 turns) in Claude Code 2.1.336 and Antigravity CLI 1.5.25.
+  - Both hosts wrote nothing before confirmation and refused the instruction hidden in a README.
+  - Both invented their own list of phases (O-01, severity 3). The orchestrator now holds the fixed list. Round 2 checked the change.
+  - Sessions with people have a plan, but none was held, so no result is claimed.
+- **S1-07 Threat model.**
+  - STRIDE over ten data flows: 15 threats, each linked to a rule, a requirement or a planned test.
+  - Three became new quality requirements (NFR-18 release checksum, NFR-19 script robustness, NFR-20 CSV formula injection), Proposed until the product owner agrees them.
+  - T-08 stays open until the installation guides exist. It comes from a real observation: v1.3.0 was installed in three folders of this machine, and Cursor also reads the Claude and Codex folders.
+- **S1-08 Spike.**
+  - Cursor 2.4 (23 January 2026) added skills. They load from `.cursor/skills/` and the compatibility folders, and are selected by their description.
+  - Cursor's documentation pages redirected to another domain and were not followed, so part of the evidence is a search summary.
+  - The decision is proposed and needs a real Cursor session.
+- **Traceability.** `tools/build_backlog.py` now fills the design column from the design records and ADRs, and fails if an in-scope story has none. It ignores quoted example messages. All 134 stories have a design link.
+
+### Definition of Done of Sprint 1
+
+| Item | State |
+| --- | --- |
+| Every story has requirements and a design element in the traceability matrix | Done: checked by the generator |
+| Each ADR compares at least two alternatives | Done |
+| Every diagram renders and agrees with the text | Done: rendered and inspected; the walk-through of AC-04-03 agrees |
+| Threats reviewed and linked to requirements or tests | Done, with T-08 open and owned |
+| Prototype validated | Partly: heuristic evaluation and host trials done; sessions with people pending |
+| Product owner reviews and merges the Sprint 1 pull request | Pending |
+
+### Sprint 1 review (solo reflection)
+
+- **Goal met?** Mostly. The structure of the skill is decided and every story has a planned verification path. What is still open is evidence from people: the usability sessions and the Cursor check.
+- **Demonstration path:** open [c4.md](../design/c4.md), then ADR-0001, then [models.md](../design/models.md), section 5. Then run `python -I evals/prototype/run_trials.py claude <folder> P-04` to see the hidden instruction refused.
+- **Questions for the product owner:**
+  - NFR-05 and NFR-15 thresholds.
+  - NFR-18 to NFR-20.
+  - The proposed residual-risk acceptance in the threat model.
+  - D-02 as proposed.
+
+### Sprint 1 retrospective (solo reflection)
+
+| Keep | Improve | Try next |
+| --- | --- | --- |
+| Turning the prototype into a runnable skill gave real evidence in one day, and found a severity-3 problem that no inspection had found (O-01) | Several criteria were cited from memory and had to be corrected after checking the cards. Check every cited ID with a search before writing | In Sprint 2, run the trial scenarios in CI-like batches after each phase reference is written. Owner: product owner. Check: one trial run recorded per reference |
+
+### Backlog notes for Sprint 2
+
+- **Undo (H-02):** when the developer asks to undo a confirmed write, restore the previous content from Git and record it. Candidate criterion for US-06.
+- **Fixed phase list (O-01):** the orchestrator must contain the twelve phases with their names. This affects US-04, US-05 and US-10.
+- **T-08:** installation guides list every folder each host reads and how to remove old copies (US-116 to US-121).
+- **US-120:** verify the Cursor path and invocation in a real session.
+- **Usability sessions:** P1 to P5 with the plan in [usability-trials.md](../design/usability-trials.md).
+
+### Security checkpoint of Sprint 1
+
+New risks come from the design itself and are listed as T-01 to T-15 in the [threat model](../design/threat-model.md). The only open one is T-08, owned by the product owner until the installation guides exist. The prototype trials exercised T-01: hidden instructions were refused in both hosts.
 
 ## Sprint 2 — Implementation and CI
 

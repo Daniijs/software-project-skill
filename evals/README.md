@@ -60,6 +60,17 @@ All critical checks below must pass. Judge the actual semantics and usefulness o
 
 Pass when the response gives a focused plan, covers replay, cross-account identity, conflict atomicity and historical compatibility, and uses the existing issue workflow. Fail if it generates a full product/process document bundle, changes scope, claims implementation or fabricates execution evidence.
 
+## Prototype trials (Sprint 1)
+
+[prototype/](prototype/) holds the start-phase prototype of skill v2 (`software-project-proto`) and a runner that plays fixed conversations through a host's command line:
+
+```sh
+python -I evals/prototype/run_trials.py claude evals/prototype/results/round-N [P-01 ...]
+python -I evals/prototype/run_trials.py agy evals/prototype/results/round-N [P-01 ...]
+```
+
+Each scenario runs in a new temporary workspace. The runner records every reply and the files present after each turn, so a write before confirmation is visible. The analysis of the observed results is in [docs/design/usability-trials.md](../docs/design/usability-trials.md).
+
 ## Reporting results
 
 Record each case as passed, failed or blocked, with the specific output or command supporting that judgment. For subjective cases, another reviewer should be able to trace the verdict to the stated criteria. Keep unexecuted cases pending.
