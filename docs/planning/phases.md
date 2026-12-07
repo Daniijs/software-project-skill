@@ -23,7 +23,7 @@ A story is done when:
 | --- | --- | --- |
 | Project charter | [project.md](../project.md) | Done, pending product owner review |
 | Problem analysis and PDS | [problem.md](../requirements/problem.md) | Done, pending review |
-| Interview with the product owner | [interview-01.md](../requirements/interview-01.md) | Done; D-01 decided, D-02 open (spike S1-08) |
+| Interview with the product owner | [interview-01.md](../requirements/interview-01.md) | Done; D-01 decided; D-02 decided after spike S1-08 |
 | Product backlog | [backlog.md](../requirements/backlog.md), [stories/](../requirements/stories/) | 134 stories in scope, 402 criteria, 247 SP; 6 Won't; pending review |
 | Initial traceability | [traceability.md](../traceability.md) | Story → criteria filled; other columns planned |
 | Task export | [backlog.csv](backlog.csv), with the issue number of each story | Generated |
@@ -111,11 +111,11 @@ A story is done when:
 
 - **Goal met?** Mostly. The structure of the skill is decided and every story has a planned verification path. What is still open is evidence from people: the usability sessions and the Cursor check.
 - **Demonstration path:** open [c4.md](../design/c4.md), then ADR-0001, then [models.md](../design/models.md), section 5. Then run `python -I evals/prototype/run_trials.py claude <folder> P-04` to see the hidden instruction refused.
-- **Questions for the product owner:**
-  - NFR-05 and NFR-15 thresholds.
-  - NFR-18 to NFR-20.
-  - The proposed residual-risk acceptance in the threat model.
-  - D-02 as proposed.
+- **Decisions of the product owner (2026-12-07):**
+  - NFR-18 to NFR-20 agreed.
+  - Residual risk of T-01 and T-03 accepted, with the condition stated in the threat model.
+  - D-02 approved; the check in a real Cursor session stays in US-120.
+  - NFR-05 and NFR-15 stay proposed and are fixed in Sprint 2 from the first measurements.
 
 ### Sprint 1 retrospective (solo reflection)
 

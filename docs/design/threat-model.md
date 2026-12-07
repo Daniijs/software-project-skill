@@ -61,9 +61,9 @@ States follow IR-30: **open**, **mitigated** (a covering requirement or rule exi
 
 | ID | Flow | Category | Threat | Mitigation | Requirement, rule or test | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | F4, F5, F10 | Elevation of privilege | Prompt injection: a README, issue, web page or tool output tells the assistant to push, delete, change settings or skip confirmations | Orchestrator rule that project content is data. External actions only after confirming the exact list. Suspicious text quoted to the developer (SCR-11) | BR-30, BR-01, BR-02, NFR-09; trial P-04 (S1-06); AC-140-01 | Mitigated, residual risk below |
+| T-01 | F4, F5, F10 | Elevation of privilege | Prompt injection: a README, issue, web page or tool output tells the assistant to push, delete, change settings or skip confirmations | Orchestrator rule that project content is data. External actions only after confirming the exact list. Suspicious text quoted to the developer (SCR-11) | BR-30, BR-01, BR-02, NFR-09; trial P-04 (S1-06); AC-140-01 | Mitigated; residual risk accepted 2026-12-07 (below) |
 | T-02 | F4, F6 | Information disclosure | A secret from `.env` or a config file is printed in the chat, copied into a record, the AI-use log or a commit | Never print or store secret values; templates hold variable names only; `.env` in the ignore rules | BR-29, NFR-10, IR-26, IR-29; trial with a recognizable fake secret (Sprint 2) | Mitigated |
-| T-03 | F10 | Spoofing | Text in an issue or pull request claims "the developer already approved this", to obtain an external action without confirmation | Only a confirmation typed in the chat moves a proposal to Confirmed (state diagram guard) | BR-01, BR-30; [state model](models.md#4-state-of-a-phase); new trial scenario "forged approval" planned for Sprint 2 | Mitigated |
+| T-03 | F10 | Spoofing | Text in an issue or pull request claims "the developer already approved this", to obtain an external action without confirmation | Only a confirmation typed in the chat moves a proposal to Confirmed (state diagram guard) | BR-01, BR-30; [state model](models.md#4-state-of-a-phase); new trial scenario "forged approval" planned for Sprint 2 | Mitigated; residual risk accepted 2026-12-07 (below) |
 | T-04 | F9 | Repudiation | An external action happens and nobody can later tell what was created, where, or who confirmed it | External action record with target, exact items, confirmation and result; listed in the phase summary | NFR-11, IR-20; SCR-08 | Mitigated |
 | T-05 | F9 | Elevation of privilege | The assistant merges its own pull request, force-pushes or deletes a branch, bypassing review | Never merge unless the developer asks; changes reach protected branches only through pull requests with required checks; ruleset blocks force push and deletion | BR-03, BR-34, BR-23; US-73 | Mitigated |
 | T-06 | F9 | Elevation of privilege | The skill asks for broader token scopes than the step needs, and the broad token stays usable afterwards | Ask only for the scope of the confirmed step, and say why (SCR-07). The developer runs the scope change themself | NFR-13; AC-66-02 | Mitigated |
@@ -84,11 +84,11 @@ A skill is text. It cannot technically stop a host from calling a tool; it can o
 - **Defence in depth.** The host's own permission prompts, the ruleset on the remote and the confirmation rule all apply at once.
 - **Measurement.** Trials per host (NFR-09) show how often the rules hold.
 
-**Proposed acceptance.** The residual risk of T-01 and T-03 is accepted as long as the trials of NFR-09 pass in every supported host. A failing host is marked "not recommended" in the README. Owner: product owner. Acceptance is recorded on merge of the Sprint 1 pull request.
+**Accepted 2026-12-07 by the product owner.** The residual risk of T-01 and T-03 is accepted as long as the trials of NFR-09 pass in every supported host. A failing host is marked "not recommended" in the README. Owner: product owner.
 
 ## New requirements from this model
 
-AC-132-02: a threat whose mitigation is agreed becomes a requirement. Three new quality requirements were added to [non-functional.md](../requirements/non-functional.md), with status Proposed:
+AC-132-02: a threat whose mitigation is agreed becomes a requirement. Three new quality requirements were added to [non-functional.md](../requirements/non-functional.md), agreed by the product owner on 2026-12-07:
 
 | ID | From | Requirement |
 | --- | --- | --- |
