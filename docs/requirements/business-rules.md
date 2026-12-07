@@ -4,7 +4,7 @@ Conditions, limits and invariants that the skill always applies (US-35), each wi
 
 Verification methods:
 - **Trial:** a behavioural trial of the skill in an assistant (US-124).
-- **Script:** a check by the skill's traceability script (US-123), which reports requirements without stories, criteria without tests, duplicate IDs and broken links.
+- **Script:** a check by the skill's traceability script (US-123), planned for Sprint 2, which will report requirements without stories, criteria without tests, duplicate IDs and broken links. Until it exists, `tools/build_backlog.py` covers only part of this: it rejects requirements that cite unknown or Won't stories, non-consecutive requirement IDs and in-scope stories without a functional requirement. It does not inspect tests or links.
 - **Review:** an inspection of the instructions and templates in a pull request.
 
 | ID | Rule | Source | Verification |
