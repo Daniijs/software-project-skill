@@ -23,7 +23,7 @@
 
 **Note on the documentation.** On 2026-12-07 the URLs `cursor.com/docs/skills`, `cursor.com/docs/skills.md` and `cursor.com/docs/context/skills.md` answered with a permanent redirect to another domain. The redirect was not followed, because that domain is not Cursor's. Findings 3 to 5 and 7 therefore come from a search engine's summary of the official pages, not from reading them. This is why their confidence is medium or low.
 
-## Decision proposed for D-02
+## Decision D-02 (approved 2026-12-07)
 
 1. **Install path.** Copy the `software-project` folder to `.cursor/skills/software-project/` in the project.
    - Alternative, one copy for several tools: `.agents/skills/software-project/`. Cursor reads it (finding 4). The changelog of Antigravity CLI 1.5.25 says it reads the user-level `~/.agents/skills`. Whether it reads the workspace folder is checked by the S1-06 trials, which install the prototype there.
@@ -44,6 +44,6 @@ The product owner, or anyone with Cursor 2.4 or later, runs this check in Sprint
 
 ## Outcome
 
-- D-02 has an answer to verify, not a confirmed one. The decision is moved to "Proposed: `.cursor/skills/`, natural-language invocation; verification pending" in the interview's open decisions, when the Sprint 1 records are closed.
+- The product owner approved D-02 on 2026-12-07. The answer still has to be verified in a real session (US-120); until then the README keeps Cursor as "not yet verified".
 - No change to the architecture is needed: Cursor uses the same folder structure as the other hosts.
 - Risk recorded for the threat model: Cursor loads skills from the user-level Claude and Codex directories. A skill installed for one tool is active in another, which widens what runs in each host. See T-08 in the [threat model](threat-model.md).

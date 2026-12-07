@@ -37,7 +37,7 @@
 | ID | Decision | Owner | Status |
 | --- | --- | --- | --- |
 | D-01 | How the academic course method relates to general use: (a) one full method for everyone, plus an optional academic pack for report, defence and rubric; (b) no academic pack; (c) the academic method as default and a lighter professional mode | Product owner | Decided 2026-12-06: option (b). The academic pack is removed; US-108 to US-113 moved to Won't |
-| D-02 | Cursor installation path and invocation | Skill maintainer (spike US-120) | Proposed 2026-12-07 by [spike S1-08](../design/cursor-spike.md): `.cursor/skills/` in the project, natural-language invocation. Pending a check in a real Cursor session |
+| D-02 | Cursor installation path and invocation | Skill maintainer (spike US-120) | Decided 2026-12-07 after [spike S1-08](../design/cursor-spike.md): `.cursor/skills/` in the project, natural-language invocation. Still to be checked in a real Cursor session (US-120, Sprint 2) |
 
 ## Next steps
 
