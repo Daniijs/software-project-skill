@@ -147,7 +147,7 @@ lines += ["## Ordered backlog", "",
           "| # | ID | Story | Priority | SP |", "| --- | --- | --- | --- | --- |"]
 for i, c in enumerate(order, 1):
     lines.append(f"| {i} | {c['id']} | {c['title']} | {c['prio']} | {c['sp']} |")
-(ROOT / "docs" / "requirements" / "backlog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(ROOT / "docs" / "requirements" / "backlog.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 # Optional map from story ID to GitHub issue number, written when the issues are created.
 ISSUES_URL = "https://github.com/Daniijs/software-project-skill/issues/"
@@ -158,7 +158,7 @@ if map_file.exists():
         issue_map = {r["ID"]: r["Issue"] for r in csv.DictReader(f)}
 
 with (ROOT / "docs" / "planning" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["ID", "Issue", "Title", "Type", "Epic", "Priority", "Estimate (SP)", "Sprint", "State", "Depends on", "Story", "Acceptance criteria"])
     for c in order:
         issue = f"#{issue_map[c['id']]}" if c["id"] in issue_map else ""
@@ -174,7 +174,7 @@ for c in active:
     issue = f"[#{issue_map[c['id']]}]({ISSUES_URL}{issue_map[c['id']]})" if c["id"] in issue_map else "planned"
     reqs = sorted(reqs_by_story[c["id"]], key=lambda r: (ORDER[r.split("-")[0]], int(r.split("-")[1])))
     t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | planned | planned | planned | planned |")
-(ROOT / "docs" / "traceability.md").write_text("\n".join(t) + "\n", encoding="utf-8")
+(ROOT / "docs" / "traceability.md").write_text("\n".join(t) + "\n", encoding="utf-8", newline="\n")
 
 print(f"OK: {len(active)} stories in scope, {len(wont)} Won't, {sum(len(c['acs']) for c in active)} criteria, {total} SP, {len(epics)} epics")
 for p in ("Must", "Should", "Could"):
