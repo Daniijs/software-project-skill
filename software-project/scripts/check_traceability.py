@@ -5,7 +5,8 @@ Usage: python -I check_traceability.py <project-path>
 
 Reports, with file and line:
   - stories without acceptance criteria;
-  - acceptance criteria not cited by any test (only when test files exist);
+  - acceptance criteria not cited by any test or manual test case (only when
+    tests exist);
   - requirements not linked to any story;
   - identifiers defined more than once;
   - relative Markdown links whose target does not exist.
@@ -58,6 +59,7 @@ REQ_REF = re.compile(r"\b(NFR|RNF|FR|RF|IR|RI|BR|RN)-(\d{2,3})\b")
 AC_CITATION = re.compile(r"(?<![A-Za-z])(AC|PA)[-_]?(\d{2,3})[-_]?(\d{2,3})(?!\d)")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE = re.compile(r"^\s*(```|~~~)")
+MANUAL_CASE = re.compile(r"^#{1,6}\s+(?:Manual test case|Caso de prueba manual)\b", re.IGNORECASE)
 
 
 def canonical_id(prefix, *numbers):
@@ -144,6 +146,12 @@ def analyse(root):
             continue
         if extension != ".md":
             continue
+        if any(MANUAL_CASE.match(line) for line in lines):
+            # A manual test case (F9 template) is evidence for the criteria it cites.
+            test_files += 1
+            for line in lines:
+                for match in AC_CITATION.finditer(line):
+                    cited_criteria.add(canonical_id(*match.groups()))
 
         in_fence = False
         open_section = None  # (requirement key, heading level)

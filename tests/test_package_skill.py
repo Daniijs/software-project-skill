@@ -117,6 +117,20 @@ class SamplePackageTests(ProjectTestCase):
         self.assertIn("Usage", err.getvalue())
         self.assertIn("Not a folder", err.getvalue())
 
+    def test_build_output_inside_package_excluded_and_refused(self):
+        package = self.make_package()
+        inside = os.path.join(package, "release.zip")
+        packager.build(package, inside)
+        packager.build(package, inside)
+        with zipfile.ZipFile(inside) as archive:
+            names = archive.namelist()
+        self.assertNotIn("software-project/release.zip", names)
+        self.assertNotIn("software-project/release.zip.sha256", names)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(packager.main(["build", inside, package]), 2)
+        self.assertIn("outside the package folder", err.getvalue())
+
     def test_main_check_default_package_passes(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

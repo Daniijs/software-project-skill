@@ -123,6 +123,11 @@ def check(package):
     return problems
 
 
+def is_inside(path, folder):
+    path, folder = os.path.abspath(path), os.path.abspath(folder)
+    return os.path.commonpath([path, folder]) == folder
+
+
 def sha256_of(path):
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -134,8 +139,11 @@ def sha256_of(path):
 def build(package, output):
     """Write the zip with one top-level folder and return its SHA-256."""
     top = os.path.basename(os.path.normpath(package))
+    excluded = {os.path.abspath(output), os.path.abspath(output + ".sha256")}
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in package_files(package):
+            if os.path.abspath(path) in excluded:
+                continue
             relative = os.path.relpath(path, package).replace("\\", "/")
             info = zipfile.ZipInfo(top + "/" + relative, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -171,6 +179,9 @@ def main(argv=None):
         package = argv[1] if len(argv) == 2 else DEFAULT_PACKAGE
     if not os.path.isdir(package):
         print("Not a folder: %s" % package, file=sys.stderr)
+        return 2
+    if output and is_inside(output, package):
+        print("The zip must be written outside the package folder: %s" % output, file=sys.stderr)
         return 2
     problems = check(package)
     for problem in problems:

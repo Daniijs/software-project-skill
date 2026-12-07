@@ -106,6 +106,29 @@ class GapTests(ProjectTestCase):
         self.assertIn("No test files found", output)
 
 
+class ManualCaseTests(ProjectTestCase):
+    def setUp(self):
+        super().setUp()
+        self.write("docs/stories/E01-booking.md", STORY_FILE)
+        self.write("tests/test_booking.py", "def test_a_AC0101(): pass\ndef test_b_AC0201(): pass\n")
+
+    def test_analyse_manual_case_counts_as_evidence(self):
+        self.write("docs/testing/TC-01.md",
+                   "# Manual test case TC-01\n\n| Field | Value |\n| --- | --- |\n| Criterion | AC-01-02 |\n")
+        report = checker.analyse(self.root)
+        self.assertEqual(report["problems"], [])
+        self.assertEqual(report["counts"]["test files"], 2)
+
+    def test_analyse_matrix_mentioning_criterion_is_not_evidence(self):
+        self.write("docs/testing/matrix.md", "| Criterion | Test |\n| --- | --- |\n| AC-01-02 | planned |\n")
+        messages = [p[2] for p in checker.analyse(self.root)["problems"]]
+        self.assertIn("AC-01-02 is not cited by any test", messages)
+
+    def test_analyse_spanish_manual_case_counts(self):
+        self.write("docs/pruebas/CP-01.md", "# Caso de prueba manual CP-01\n\nCriterio: AC-01-02\n")
+        self.assertEqual(checker.analyse(self.root)["problems"], [])
+
+
 class LocalizedTests(ProjectTestCase):
     def test_analyse_spanish_prefixes_equivalent_AC12303(self):
         self.write("docs/historias.md",
