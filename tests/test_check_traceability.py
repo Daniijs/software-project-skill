@@ -81,6 +81,13 @@ class GapTests(ProjectTestCase):
         messages = [p[2] for p in checker.analyse(self.root)["problems"]]
         self.assertNotIn("NFR-01 is linked to no story", messages)
 
+    def test_analyse_non_gherkin_fence_example_not_a_criterion(self):
+        self.write("docs/s.md", "## US-01 — A\n\n```gherkin\nScenario: AC-01-01 real\n```\n\n"
+                                "```text\nScenario: AC-99-01 Example\n```\n")
+        report = checker.analyse(self.root)
+        self.assertEqual(report["counts"]["criteria"], 1)
+        self.assertEqual(report["problems"], [])
+
     def test_analyse_requirement_cited_on_story_card_linked(self):
         self.write("docs/req.md", "| ID | Rule |\n| --- | --- |\n| FR-01 | Book |\n| FR-02 | Export |\n")
         self.write("docs/stories.md", "# E01 — Booking\n\n## US-01 — A\n\n"

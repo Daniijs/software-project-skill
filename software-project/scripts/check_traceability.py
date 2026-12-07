@@ -58,7 +58,8 @@ STORY_REF = re.compile(r"\b(US|HU)-(\d{2,3})\b")
 REQ_REF = re.compile(r"\b(NFR|RNF|FR|RF|IR|RI|BR|RN)-(\d{2,3})\b")
 AC_CITATION = re.compile(r"(?<![A-Za-z])(AC|PA)[-_]?(\d{2,3})[-_]?(\d{2,3})(?!\d)")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(```|~~~)\s*([A-Za-z0-9_+-]*)")
+GHERKIN_FENCES = {"gherkin", "feature", "cucumber"}
 MANUAL_CASE = re.compile(r"^#{1,6}\s+(?:Manual test case|Caso de prueba manual)\b", re.IGNORECASE)
 
 
@@ -153,17 +154,20 @@ def analyse(root):
                 for match in AC_CITATION.finditer(line):
                     cited_criteria.add(canonical_id(*match.groups()))
 
-        in_fence = False
+        fence = None  # language of the open code fence; "" for a fence without one
         open_section = None  # (requirement key, heading level)
         open_story = None  # heading level of the story card being read
         for number, line in enumerate(lines, start=1):
-            if FENCE.match(line):
-                in_fence = not in_fence
+            fence_line = FENCE.match(line)
+            if fence_line:
+                fence = fence_line.group(2).lower() if fence is None else None
+                continue
             ac = AC_DEFINITION.match(line)
-            if ac:
+            if ac and (fence is None or fence in GHERKIN_FENCES):
+                # Criteria live in gherkin fences on story cards; other fences are examples.
                 define(criteria, canonical_id(*ac.groups()),
                        (display_id(*ac.groups()), relative, number))
-            if in_fence:
+            if fence is not None:
                 continue
 
             heading = HEADING.match(line)

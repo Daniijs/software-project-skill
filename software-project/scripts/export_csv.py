@@ -42,6 +42,8 @@ CRITERION = re.compile(
     r"^\s*(?:Scenario|Scenario Outline|Escenario|Esquema del escenario)\s*:\s*"
     r"((?:AC|PA)-\d{2,3}-\d{2,3})\s*(.*)$"
 )
+FENCE = re.compile(r"^\s*(?:```|~~~)\s*([A-Za-z0-9_+-]*)")
+GHERKIN_FENCES = {"gherkin", "feature", "cucumber"}
 BULLET_FIELD = re.compile(r"^\s*[-*]\s+\**([A-Za-zÁÉÍÓÚáéíóúñÑ ]+?)\**\s*:\s*(.+)$")
 TABLE_ROW = re.compile(r"^\s*\|(.+)\|\s*$")
 SEPARATOR_ROW = re.compile(r"^\s*\|?\s*:?-{3,}")
@@ -110,13 +112,31 @@ def read_markdown_files(root):
     return files, skipped
 
 
+def add_criterion(story, match):
+    text = match.group(1)
+    if match.group(2).strip():
+        text += " " + match.group(2).strip()
+    story["Criteria"].append(text)
+
+
 def parse_stories(relative, lines):
     """Return the stories defined in one file as dicts."""
     stories = []
     epic = ""
     current = None
     table_header = None
+    fence = None  # language of the open code fence; "" for a fence without one
     for line in lines:
+        fence_line = FENCE.match(line)
+        if fence_line:
+            fence = fence_line.group(1).lower() if fence is None else None
+            continue
+        if fence is not None:
+            # Criteria live in gherkin fences on story cards; other fences are examples.
+            criterion = CRITERION.match(line) if fence in GHERKIN_FENCES else None
+            if criterion and current is not None:
+                add_criterion(current, criterion)
+            continue
         epic_match = EPIC_HEADING.match(line)
         if epic_match:
             epic = epic_match.group(1)
@@ -138,10 +158,7 @@ def parse_stories(relative, lines):
             continue
         criterion = CRITERION.match(line)
         if criterion:
-            text = criterion.group(1)
-            if criterion.group(2).strip():
-                text += " " + criterion.group(2).strip()
-            current["Criteria"].append(text)
+            add_criterion(current, criterion)
             continue
         bullet = BULLET_FIELD.match(line)
         if bullet:

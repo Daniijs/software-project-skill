@@ -125,7 +125,11 @@ def check(package):
 
 def is_inside(path, folder):
     path, folder = os.path.abspath(path), os.path.abspath(folder)
-    return os.path.commonpath([path, folder]) == folder
+    try:
+        return os.path.commonpath([path, folder]) == folder
+    except ValueError:
+        # Different Windows drives: the path cannot be inside the folder.
+        return False
 
 
 def sha256_of(path):
