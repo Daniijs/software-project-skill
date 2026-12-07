@@ -106,7 +106,7 @@ if req_count.get("FR"):
 
 # Design records (Sprint 1): every story cited by a design record or an ADR, either by ID
 # or inside a range written "US-a to US-b". A range skips Won't stories; an explicit citation
-# of a Won't or unknown story is an error.
+# of a Won't or unknown story, or a range with an unknown or reversed endpoint, is an error.
 DESIGN_DOCS = [("design/c4.md", "C4"), ("design/models.md", "Models"),
                ("design/conversation-prototype.md", "Prototype"), ("design/threat-model.md", "Threat model"),
                ("design/cursor-spike.md", "Spike D-02")]
@@ -120,6 +120,11 @@ for rel, label in DESIGN_DOCS:
     text = "\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith(">"))
     cited = set()
     for a, b in re.findall(r"US-(\d+) to US-(\d+)", text):
+        bad = [f"US-{e}" for e in (a, b) if f"US-{int(e):02d}" not in by_id]
+        if bad or int(a) >= int(b):
+            errors.append(f"{rel}: invalid story range US-{a} to US-{b}"
+                          + (f" (unknown {', '.join(bad)})" if bad else ""))
+            continue
         cited |= {f"US-{n:02d}" for n in range(int(a), int(b) + 1)
                   if f"US-{n:02d}" in by_id and by_id[f"US-{n:02d}"]["prio"] != WONT}
     for s in re.findall(r"US-\d+", re.sub(r"US-\d+ to US-\d+", "", text)):
