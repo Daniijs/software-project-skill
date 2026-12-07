@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed. Becomes accepted when the product owner merges the Sprint 1 pull request |
+| Status | Accepted 2026-12-07 (Sprint 1 pull request #146 merged) |
 | Date | 2026-12-07 |
 | Decider | Product owner |
 | Affected requirements | NFR-08, NFR-17, NFR-05; BR-07, BR-08; US-08, US-122, US-123 |

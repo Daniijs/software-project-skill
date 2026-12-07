@@ -57,13 +57,13 @@ A story is done when:
 | Task | Issue | Output | State |
 | --- | --- | --- | --- |
 | S1-01 Classify requirements into FR, IR, BR and NFR | [#2](https://github.com/Daniijs/software-project-skill/issues/2) | [functional.md](../requirements/functional.md), [information.md](../requirements/information.md), [business-rules.md](../requirements/business-rules.md), [non-functional.md](../requirements/non-functional.md); requirements column of the [traceability matrix](../traceability.md) | Done (merged in #145) |
-| S1-02 C4 context and container diagrams of the skill (developer, host assistant, package, target project, GitHub, tracker) | [#3](https://github.com/Daniijs/software-project-skill/issues/3) | [c4.md](../design/c4.md) | In review |
-| S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | [docs/adr](../adr/README.md): ADR-0001 to ADR-0006 | In review |
-| S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | [models.md](../design/models.md) | In review |
-| S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | [conversation-prototype.md](../design/conversation-prototype.md); prototype skill in [evals/prototype](../../evals/prototype/) | In review |
-| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | [usability-trials.md](../design/usability-trials.md); raw results in [evals/prototype/results](../../evals/prototype/results/) | In review. Heuristic evaluation and scripted trials in two hosts done; sessions with people pending |
-| S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | [threat-model.md](../design/threat-model.md); NFR-18 to NFR-20 | In review |
-| S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | [cursor-spike.md](../design/cursor-spike.md) | In review. Answer documented; check in a real Cursor session pending |
+| S1-02 C4 context and container diagrams of the skill (developer, host assistant, package, target project, GitHub, tracker) | [#3](https://github.com/Daniijs/software-project-skill/issues/3) | [c4.md](../design/c4.md) | Done (merged in #146) |
+| S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | [docs/adr](../adr/README.md): ADR-0001 to ADR-0006 | Done (merged in #146) |
+| S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | [models.md](../design/models.md) | Done (merged in #146) |
+| S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | [conversation-prototype.md](../design/conversation-prototype.md); prototype skill in [evals/prototype](../../evals/prototype/) | Done (merged in #146) |
+| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | [usability-trials.md](../design/usability-trials.md); raw results in [evals/prototype/results](../../evals/prototype/results/) | Done (merged in #146). Sessions with people carry over to Sprint 2 |
+| S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | [threat-model.md](../design/threat-model.md); NFR-18 to NFR-20 | Done (merged in #146) |
+| S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | [cursor-spike.md](../design/cursor-spike.md) | Done (merged in #146). Check in a real Cursor session carries over to US-120 |
 
 ### Progress notes
 
@@ -73,7 +73,7 @@ A story is done when:
   - The containers are the orchestrator, the phase references, the templates, the helper scripts and the project records.
   - There is no component diagram: no container has interacting parts.
   - All diagrams were rendered with Mermaid 11 in a headless browser and inspected. Two layouts with overlapping labels were redrawn.
-- **S1-03 ADRs.** Six decisions, each with at least two alternatives (BR-19): ADR-0001 phase package, ADR-0002 localization, ADR-0003 standard-library scripts, ADR-0004 tracker neutrality, ADR-0005 security in every phase, ADR-0006 status record as the resume point. ADR-0006 was added because resuming (US-04) needed a decision with real alternatives. All are Proposed until this sprint's pull request is merged.
+- **S1-03 ADRs.** Six decisions, each with at least two alternatives (BR-19): ADR-0001 phase package, ADR-0002 localization, ADR-0003 standard-library scripts, ADR-0004 tracker neutrality, ADR-0005 security in every phase, ADR-0006 status record as the resume point. ADR-0006 was added because resuming (US-04) needed a decision with real alternatives. All six were accepted when this sprint's pull request (#146) was merged.
 - **S1-04 Models.**
   - The domain model splits the 32 information requirements into three class diagrams, with the reason for each multiplicity.
   - Two sequence diagrams of at most seven participants: start or resume, and an external action with a missing permission. The second is the case this project hit in Sprint 0.
@@ -105,7 +105,7 @@ A story is done when:
 | Every diagram renders and agrees with the text | Done: rendered and inspected; the walk-through of AC-04-03 agrees |
 | Threats reviewed and linked to requirements or tests | Done, with T-08 open and owned |
 | Prototype validated | Partly: heuristic evaluation and host trials done; sessions with people pending |
-| Product owner reviews and merges the Sprint 1 pull request | Pending |
+| Product owner reviews and merges the Sprint 1 pull request | Done: #146 merged on 2026-12-07; ADR-0001 to ADR-0006 accepted |
 
 ### Sprint 1 review (solo reflection)
 
