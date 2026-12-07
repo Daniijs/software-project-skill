@@ -40,6 +40,7 @@ Download and extract the ZIP. Install the entire `software-project` folder, incl
 | Codex | Install globally in `~/.codex/skills/`, or into `.agents/skills/` in one project. Ask “Use $software-project to prepare the complete project for …” |
 | Claude Code | Install globally in `~/.claude/skills/`, or into `.claude/skills/` in one project. Invoke `/software-project` and describe the outcome. |
 | Antigravity | Install globally in `~/.gemini/config/skills/`. Ask the assistant to use `software-project` and describe the outcome. |
+| Cursor | Not yet verified. Cursor 2.4 and later document skills in `.cursor/skills/` of a project; see the [Cursor spike](docs/design/cursor-spike.md). |
 | Other assistants | Use the skill importer if available. With repository access, point the assistant at `software-project/SKILL.md`. In a file-enabled chat, attach the instructions and relevant references. |
 
 The skill consists of Markdown files. It works with the team's language, stack and tracking tools. Its ability to edit files, run tests or deploy depends on the host environment and the user's authorization.
