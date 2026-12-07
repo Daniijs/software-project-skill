@@ -104,6 +104,38 @@ if req_count.get("FR"):
         if not any(r.startswith("FR-") for r in reqs_by_story[c["id"]]):
             errors.append(f"{c['id']}: no functional requirement")
 
+# Design records (Sprint 1): every story cited by a design record or an ADR, either by ID
+# or inside a range written "US-a to US-b". A range skips Won't stories; an explicit citation
+# of a Won't or unknown story is an error.
+DESIGN_DOCS = [("design/c4.md", "C4"), ("design/models.md", "Models"),
+               ("design/conversation-prototype.md", "Prototype"), ("design/threat-model.md", "Threat model"),
+               ("design/cursor-spike.md", "Spike D-02")]
+DESIGN_DOCS += [(f"adr/{p.name}", p.name[:4].join(("ADR-", ""))) for p in sorted((ROOT / "docs" / "adr").glob("0*.md"))]
+design_by_story = {c["id"]: [] for c in cards}
+for rel, label in DESIGN_DOCS:
+    path = ROOT / "docs" / rel
+    if not path.exists():
+        continue
+    # Quoted lines (starting with ">") are example messages about other projects, not citations.
+    text = "\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith(">"))
+    cited = set()
+    for a, b in re.findall(r"US-(\d+) to US-(\d+)", text):
+        cited |= {f"US-{n:02d}" for n in range(int(a), int(b) + 1)
+                  if f"US-{n:02d}" in by_id and by_id[f"US-{n:02d}"]["prio"] != WONT}
+    for s in re.findall(r"US-\d+", re.sub(r"US-\d+ to US-\d+", "", text)):
+        if s not in by_id:
+            errors.append(f"{rel}: unknown story {s}")
+        elif by_id[s]["prio"] == WONT:
+            errors.append(f"{rel}: cites Won't story {s}")
+        else:
+            cited.add(s)
+    for s in cited:
+        design_by_story[s].append(f"[{label}]({rel})")
+if any(design_by_story.values()):
+    for c in active:
+        if not design_by_story[c["id"]]:
+            errors.append(f"{c['id']}: no design record")
+
 if errors:
     print("ERRORS"); print("\n".join(errors)); sys.exit(1)
 
@@ -166,14 +198,15 @@ with (ROOT / "docs" / "planning" / "backlog.csv").open("w", newline="", encoding
                     "Sprint 2", "Backlog", " ".join(c["deps"]), c["story"].replace("**", ""), "; ".join(c["acs"])])
 
 t = ["# Traceability matrix", "",
-     "One row per story. Columns filled in later phases show their planned state. Generated from the story cards.", "",
-     "| Story | Issue | Acceptance criteria | Requirements | Design / ADR (Sprint 1) | Package element (Sprint 2) | Tests (Sprint 2) | Result |",
+     "One row per story. Columns filled in later phases show their planned state. Generated from the story cards, "
+     "the requirement catalogues and the design records by `python -I tools/build_backlog.py .`.", "",
+     "| Story | Issue | Acceptance criteria | Requirements | Design / ADR | Package element (Sprint 2) | Tests (Sprint 2) | Result |",
      "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 ORDER = {"FR": 0, "IR": 1, "BR": 2, "NFR": 3}
 for c in active:
     issue = f"[#{issue_map[c['id']]}]({ISSUES_URL}{issue_map[c['id']]})" if c["id"] in issue_map else "planned"
     reqs = sorted(reqs_by_story[c["id"]], key=lambda r: (ORDER[r.split("-")[0]], int(r.split("-")[1])))
-    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | planned | planned | planned | planned |")
+    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | {', '.join(design_by_story[c['id']]) or 'planned'} | planned | planned | planned |")
 (ROOT / "docs" / "traceability.md").write_text("\n".join(t) + "\n", encoding="utf-8", newline="\n")
 
 print(f"OK: {len(active)} stories in scope, {len(wont)} Won't, {sum(len(c['acs']) for c in active)} criteria, {total} SP, {len(epics)} epics")
