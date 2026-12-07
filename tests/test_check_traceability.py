@@ -81,6 +81,15 @@ class GapTests(ProjectTestCase):
         messages = [p[2] for p in checker.analyse(self.root)["problems"]]
         self.assertNotIn("NFR-01 is linked to no story", messages)
 
+    def test_analyse_requirement_cited_on_story_card_linked(self):
+        self.write("docs/req.md", "| ID | Rule |\n| --- | --- |\n| FR-01 | Book |\n| FR-02 | Export |\n")
+        self.write("docs/stories.md", "# E01 — Booking\n\n## US-01 — A\n\n"
+                                      "- Related rules and requirements: FR-01\n\nScenario: AC-01-01 x\n\n"
+                                      "## Notes\n\nFR-02 is discussed here.\n")
+        messages = [p[2] for p in checker.analyse(self.root)["problems"]]
+        self.assertNotIn("FR-01 is linked to no story", messages)
+        self.assertIn("FR-02 is linked to no story", messages)
+
     def test_analyse_criterion_of_undefined_story_reported(self):
         self.write("docs/s.md", "## US-01 — A\n\nScenario: AC-01-01 x\n\nScenario: AC-09-01 y\n")
         messages = [p[2] for p in checker.analyse(self.root)["problems"]]

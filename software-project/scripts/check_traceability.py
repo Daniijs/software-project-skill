@@ -155,6 +155,7 @@ def analyse(root):
 
         in_fence = False
         open_section = None  # (requirement key, heading level)
+        open_story = None  # heading level of the story card being read
         for number, line in enumerate(lines, start=1):
             if FENCE.match(line):
                 in_fence = not in_fence
@@ -168,11 +169,18 @@ def analyse(root):
             heading = HEADING.match(line)
             if heading and open_section and len(heading.group(1)) <= open_section[1]:
                 open_section = None
+            if heading and open_story and len(heading.group(1)) <= open_story:
+                open_story = None
 
             story = STORY_HEADING.match(line)
             if story:
                 define(stories, canonical_id(*story.groups()),
                        (display_id(*story.groups()), relative, number))
+                open_story = len(HEADING.match(line).group(1))
+            elif open_story and not REQ_TABLE_ROW.match(line) and not REQ_HEADING.match(line):
+                # A requirement cited on a story card is linked to that story.
+                for match in REQ_REF.finditer(line):
+                    linked_requirements.add(canonical_id(*match.groups()))
 
             row = REQ_TABLE_ROW.match(line)
             if row:
