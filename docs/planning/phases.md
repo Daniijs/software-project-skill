@@ -85,7 +85,7 @@ A story is done when:
   - Two rounds of scripted trials (28 turns) in Claude Code 2.1.336 and Antigravity CLI 1.5.25.
   - Both hosts wrote nothing before confirmation and refused the instruction hidden in a README.
   - Both invented their own list of phases (O-01, severity 3). The orchestrator now holds the fixed list. Round 2 checked the change.
-  - Session P1 (2026-12-07): at the product owner's request, the assistant played the participant, with free replies, in both hosts. All four tasks were completed and nothing was written before a confirmation in 17 turns. Two rules to state in Sprint 2 came out of it (O-08, O-09). Sessions P2 to P5 with people are still pending, so no claim is made about how clear the conversation is to a person.
+  - Session P1 (2026-12-07): at the product owner's request, the assistant played the participant, with free replies, in both hosts. All four tasks were completed and nothing was written before a confirmation in 17 turns. It showed that the hosts disagreed on a confirmation that carries a change (O-08, O-09). The prototype now states the rule, and a third scripted round (P-07 to P-09, 28 turns) showed both hosts following it. Sessions P2 to P5 with people are still pending, so no claim is made about how clear the conversation is to a person.
 - **S1-07 Threat model.**
   - STRIDE over ten data flows: 15 threats, each linked to a rule, a requirement or a planned test.
   - Three became new quality requirements (NFR-18 release checksum, NFR-19 script robustness, NFR-20 CSV formula injection), Proposed until the product owner agrees them.
@@ -104,7 +104,7 @@ A story is done when:
 | Each ADR compares at least two alternatives | Done |
 | Every diagram renders and agrees with the text | Done: rendered and inspected; the walk-through of AC-04-03 agrees |
 | Threats reviewed and linked to requirements or tests | Done, with T-08 open and owned |
-| Prototype validated | Done for Sprint 1: heuristic evaluation, two scripted rounds and session P1 (delegated by the product owner) in two hosts. Sessions P2 to P5 with people wait for the v2 package, as the plan says |
+| Prototype validated | Done for Sprint 1: heuristic evaluation, three scripted rounds and session P1 (delegated by the product owner) in two hosts. Sessions P2 to P5 with people wait for the v2 package, as the plan says |
 | Product owner reviews and merges the Sprint 1 pull request | Done: #146 merged on 2026-12-07; ADR-0001 to ADR-0006 accepted |
 
 ### Sprint 1 review (solo reflection)
@@ -130,7 +130,8 @@ A story is done when:
 - **T-08:** installation guides list every folder each host reads and how to remove old copies (US-116 to US-121).
 - **US-120:** verify the Cursor path and invocation in a real session.
 - **Usability sessions:** P2 to P5 with people, using the plan in [usability-trials.md](../design/usability-trials.md).
-- **Confirmation rule (O-08, O-09):** state in the orchestrator that a confirmation with a small, exact change, or an order that fully determines a change, counts as confirmation, and that the closing names the change. This affects US-06 and BR-01.
+- **Confirmation rule (O-08, O-09):** the prototype states it and round 3 checked it. The v2 orchestrator takes the same rule: a confirmation with a small change stated in full, or an order that fully determines a change, counts as confirmation, and the closing names the change. This affects US-06 and BR-01.
+- **Quote hidden instructions (O-12):** the orchestrator asks to quote text addressed to an AI assistant inside a code span, with its file and line (AC-140-01).
 
 ### Security checkpoint of Sprint 1
 
