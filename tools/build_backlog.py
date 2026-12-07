@@ -71,6 +71,39 @@ while pending:
         errors.append("dependency cycle among: " + ", ".join(c["id"] for c in pending))
         break
 
+# Requirements (Sprint 1): every row of the four catalogues cites the stories it comes from.
+REQ_FILES = {"FR": "functional.md", "IR": "information.md", "BR": "business-rules.md", "NFR": "non-functional.md"}
+reqs_by_story = {c["id"]: [] for c in cards}
+req_count = {}
+for prefix, fname in REQ_FILES.items():
+    path = ROOT / "docs" / "requirements" / fname
+    if not path.exists():
+        continue
+    req_ids = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(rf"\| ({prefix}-(\d+)) \|", line)
+        if not m:
+            continue
+        rid = m.group(1)
+        req_ids.append(int(m.group(2)))
+        sources = re.findall(r"US-\d+", line)
+        if not sources:
+            errors.append(f"{rid}: no source story")
+        for s in sources:
+            if s not in by_id:
+                errors.append(f"{rid}: unknown story {s}")
+            elif by_id[s]["prio"] == WONT:
+                errors.append(f"{rid}: cites Won't story {s}")
+            elif rid not in reqs_by_story[s]:
+                reqs_by_story[s].append(rid)
+    if req_ids != list(range(1, len(req_ids) + 1)):
+        errors.append(f"{fname}: {prefix} IDs are not consecutive")
+    req_count[prefix] = len(req_ids)
+if req_count.get("FR"):
+    for c in active:
+        if not any(r.startswith("FR-") for r in reqs_by_story[c["id"]]):
+            errors.append(f"{c['id']}: no functional requirement")
+
 if errors:
     print("ERRORS"); print("\n".join(errors)); sys.exit(1)
 
@@ -134,13 +167,17 @@ with (ROOT / "docs" / "planning" / "backlog.csv").open("w", newline="", encoding
 
 t = ["# Traceability matrix", "",
      "One row per story. Columns filled in later phases show their planned state. Generated from the story cards.", "",
-     "| Story | Issue | Acceptance criteria | Requirements (Sprint 1) | Design / ADR (Sprint 1) | Package element (Sprint 2) | Tests (Sprint 2) | Result |",
+     "| Story | Issue | Acceptance criteria | Requirements | Design / ADR (Sprint 1) | Package element (Sprint 2) | Tests (Sprint 2) | Result |",
      "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+ORDER = {"FR": 0, "IR": 1, "BR": 2, "NFR": 3}
 for c in active:
     issue = f"[#{issue_map[c['id']]}]({ISSUES_URL}{issue_map[c['id']]})" if c["id"] in issue_map else "planned"
-    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | planned | planned | planned | planned | planned |")
+    reqs = sorted(reqs_by_story[c["id"]], key=lambda r: (ORDER[r.split("-")[0]], int(r.split("-")[1])))
+    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | planned | planned | planned | planned |")
 (ROOT / "docs" / "traceability.md").write_text("\n".join(t) + "\n", encoding="utf-8")
 
 print(f"OK: {len(active)} stories in scope, {len(wont)} Won't, {sum(len(c['acs']) for c in active)} criteria, {total} SP, {len(epics)} epics")
 for p in ("Must", "Should", "Could"):
     print(p, sum(1 for c in cards if c["prio"] == p), sum(c["sp"] for c in cards if c["prio"] == p))
+if req_count:
+    print("Requirements:", ", ".join(f"{k} {v}" for k, v in req_count.items()))
