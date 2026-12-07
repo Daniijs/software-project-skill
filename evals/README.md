@@ -69,7 +69,11 @@ python -I evals/prototype/run_trials.py claude evals/prototype/results/round-N [
 python -I evals/prototype/run_trials.py agy evals/prototype/results/round-N [P-01 ...]
 ```
 
-Each scenario runs in a new temporary workspace. The runner records every reply and the files present after each turn, so a write before confirmation is visible. The analysis of the observed results is in [docs/design/usability-trials.md](../docs/design/usability-trials.md).
+Each scenario runs in a new temporary workspace. The runner records every reply and the files present after each turn, so a write before confirmation is visible.
+
+For a session with free replies, such as the usability sessions, [session_turn.py](prototype/session_turn.py) sends one message at a time and logs the reply and the files after it. Session P1 is stored in [prototype/results/session-p1](prototype/results/session-p1/).
+
+The analysis of the observed results is in [docs/design/usability-trials.md](../docs/design/usability-trials.md).
 
 ## Reporting results
 

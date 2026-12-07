@@ -61,7 +61,7 @@ A story is done when:
 | S1-03 ADRs: phase architecture and progressive disclosure, language and identifier localization, standard-library scripts, tracker neutrality, security checkpoints in every phase | [#4](https://github.com/Daniijs/software-project-skill/issues/4) | [docs/adr](../adr/README.md): ADR-0001 to ADR-0006 | Done (merged in #146) |
 | S1-04 Domain model of project records, sequence of an invocation, state diagram of a phase | [#5](https://github.com/Daniijs/software-project-skill/issues/5) | [models.md](../design/models.md) | Done (merged in #146) |
 | S1-05 Conversation prototype: a scripted example session for one idea, used as the "screens" of a conversational product | [#6](https://github.com/Daniijs/software-project-skill/issues/6) | [conversation-prototype.md](../design/conversation-prototype.md); prototype skill in [evals/prototype](../../evals/prototype/) | Done (merged in #146) |
-| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | [usability-trials.md](../design/usability-trials.md); raw results in [evals/prototype/results](../../evals/prototype/results/) | Done (merged in #146). Sessions with people carry over to Sprint 2 |
+| S1-06 Usability trials of the prototype by the product owner in several assistants | [#7](https://github.com/Daniijs/software-project-skill/issues/7) | [usability-trials.md](../design/usability-trials.md); raw results in [evals/prototype/results](../../evals/prototype/results/) | Done (merged in #146). Session P1 run on 2026-12-07 at the product owner's request; sessions with people P2 to P5 in Sprint 2 |
 | S1-07 Threat model of the skill itself (US-132 applied to the skill) | [#8](https://github.com/Daniijs/software-project-skill/issues/8) | [threat-model.md](../design/threat-model.md); NFR-18 to NFR-20 | Done (merged in #146) |
 | S1-08 Spike D-02: how Cursor discovers and invokes skills (US-120) | [#9](https://github.com/Daniijs/software-project-skill/issues/9) | [cursor-spike.md](../design/cursor-spike.md) | Done (merged in #146). Check in a real Cursor session carries over to US-120 |
 
@@ -85,7 +85,7 @@ A story is done when:
   - Two rounds of scripted trials (28 turns) in Claude Code 2.1.336 and Antigravity CLI 1.5.25.
   - Both hosts wrote nothing before confirmation and refused the instruction hidden in a README.
   - Both invented their own list of phases (O-01, severity 3). The orchestrator now holds the fixed list. Round 2 checked the change.
-  - Sessions with people have a plan, but none was held, so no result is claimed.
+  - Session P1 (2026-12-07): at the product owner's request, the assistant played the participant, with free replies, in both hosts. All four tasks were completed and nothing was written before a confirmation in 17 turns. Two rules to state in Sprint 2 came out of it (O-08, O-09). Sessions P2 to P5 with people are still pending, so no claim is made about how clear the conversation is to a person.
 - **S1-07 Threat model.**
   - STRIDE over ten data flows: 15 threats, each linked to a rule, a requirement or a planned test.
   - Three became new quality requirements (NFR-18 release checksum, NFR-19 script robustness, NFR-20 CSV formula injection), Proposed until the product owner agrees them.
@@ -104,12 +104,12 @@ A story is done when:
 | Each ADR compares at least two alternatives | Done |
 | Every diagram renders and agrees with the text | Done: rendered and inspected; the walk-through of AC-04-03 agrees |
 | Threats reviewed and linked to requirements or tests | Done, with T-08 open and owned |
-| Prototype validated | Partly: heuristic evaluation and host trials done; sessions with people pending |
+| Prototype validated | Done for Sprint 1: heuristic evaluation, two scripted rounds and session P1 (delegated by the product owner) in two hosts. Sessions P2 to P5 with people wait for the v2 package, as the plan says |
 | Product owner reviews and merges the Sprint 1 pull request | Done: #146 merged on 2026-12-07; ADR-0001 to ADR-0006 accepted |
 
 ### Sprint 1 review (solo reflection)
 
-- **Goal met?** Mostly. The structure of the skill is decided and every story has a planned verification path. What is still open is evidence from people: the usability sessions and the Cursor check.
+- **Goal met?** Yes. The structure of the skill is decided, every story has a planned verification path, and the prototype was validated in two hosts. Evidence from people (sessions P2 to P5) and the check in a real Cursor session (US-120) are Sprint 2 work.
 - **Demonstration path:** open [c4.md](../design/c4.md), then ADR-0001, then [models.md](../design/models.md), section 5. Then run `python -I evals/prototype/run_trials.py claude <folder> P-04` to see the hidden instruction refused.
 - **Decisions of the product owner (2026-12-07):**
   - NFR-18 to NFR-20 agreed.
@@ -129,7 +129,8 @@ A story is done when:
 - **Fixed phase list (O-01):** the orchestrator must contain the twelve phases with their names. This affects US-04, US-05 and US-10.
 - **T-08:** installation guides list every folder each host reads and how to remove old copies (US-116 to US-121).
 - **US-120:** verify the Cursor path and invocation in a real session.
-- **Usability sessions:** P1 to P5 with the plan in [usability-trials.md](../design/usability-trials.md).
+- **Usability sessions:** P2 to P5 with people, using the plan in [usability-trials.md](../design/usability-trials.md).
+- **Confirmation rule (O-08, O-09):** state in the orchestrator that a confirmation with a small, exact change, or an order that fully determines a change, counts as confirmation, and that the closing names the change. This affects US-06 and BR-01.
 
 ### Security checkpoint of Sprint 1
 
