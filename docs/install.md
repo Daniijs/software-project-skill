@@ -1,6 +1,6 @@
 # Install software-project
 
-The skill is one folder, `software-project`, with 41 files: `SKILL.md`, 14 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
+The skill is one folder, `software-project`, with 43 files: `SKILL.md`, 16 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
 
 ## 1. Download and check the release
 
@@ -83,7 +83,7 @@ Point the assistant at `software-project/SKILL.md` and let it open the reference
 
 ## 4. Check the installation
 
-Count the files of the installed folder. The result must be 41.
+Count the files of the installed folder. The result must be 43.
 
 ```powershell
 (Get-ChildItem -Recurse -File <folder>\software-project).Count
