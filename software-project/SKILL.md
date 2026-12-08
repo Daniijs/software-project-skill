@@ -1,6 +1,9 @@
 ---
 name: software-project
 description: Guides a software project from an idea to a verified release, one confirmed phase at a time - problem analysis, user stories and backlog, classified requirements, interaction design, architecture and decisions, sprint planning, repository, implementation, testing, CI/CD and review, with security in every phase. Use when the user has an app or product idea and asks where to start, or wants to start, structure, resume or continue a software project, write user stories, acceptance criteria, requirements or a product backlog, plan or refine a backlog, run one of these phases, add a feature to an existing codebase or plan a defect fix. Spanish triggers - empezar o estructurar un proyecto de software, historias de usuario, requisitos, sprint, backlog. Not for isolated code edits such as renaming a variable.
+license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Software project

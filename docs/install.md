@@ -1,0 +1,105 @@
+# Install software-project
+
+The skill is one folder, `software-project`, with 42 files: `SKILL.md`, 14 references, 25 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
+
+## 1. Download and check the release
+
+Download `software-project.zip` and `software-project.zip.sha256` from the [releases page](https://github.com/Daniijs/software-project-skill/releases/latest). Install only from this repository's releases (threat T-09).
+
+Compare the checksum (NFR-18):
+
+```powershell
+(Get-FileHash .\software-project.zip -Algorithm SHA256).Hash.ToLower()
+Get-Content .\software-project.zip.sha256
+```
+
+```sh
+sha256sum -c software-project.zip.sha256
+```
+
+The two values must be equal. If they differ, delete the zip and download it again.
+
+## 2. Remove older copies first
+
+An older copy with the same name can answer instead of the new one, and some hosts read the folders of other hosts (threat T-08). Before installing, look for `software-project` in every folder below and delete the old folder:
+
+| Folder | Read by |
+| --- | --- |
+| `~/.claude/skills/` | Claude Code; Cursor also loads it |
+| `~/.agents/skills/` | Codex |
+| `~/.codex/skills/` | older Codex versions; Cursor also loads it |
+| `~/.gemini/config/skills/` | Antigravity |
+| `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/` | Antigravity CLI; a copy here takes priority over `~/.gemini/config/skills/` |
+| `.claude/skills/`, `.agents/skills/`, `.agent/skills/`, `.cursor/skills/` in a project | the project-level copy of each host |
+
+`~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0` under `metadata`.
+
+## 3. Install for your host
+
+Extract the zip and copy the `software-project` folder to one location.
+
+### Claude Code
+
+| Scope | Folder |
+| --- | --- |
+| All projects | `~/.claude/skills/software-project/` |
+| One project | `<project>/.claude/skills/software-project/` |
+
+Use it with `/software-project <your idea>`, or describe the work ("I want to start a project: an app for my padel club") and Claude Code selects it. A project copy is available only in that project.
+
+### Codex
+
+| Scope | Folder |
+| --- | --- |
+| All projects | `~/.agents/skills/software-project/` (older versions: `~/.codex/skills/`) |
+| One project | `<project>/.agents/skills/software-project/` |
+
+Use it with `$software-project <your idea>`, or describe the work and Codex selects it from its description.
+
+### Antigravity
+
+| Scope | Folder |
+| --- | --- |
+| All workspaces | `~/.gemini/config/skills/software-project/` |
+| One workspace | `<workspace>/.agents/skills/software-project/` (older versions: `.agent/skills/`) |
+
+Use it with `/software-project <your idea>`, or describe the work.
+
+### Claude.ai
+
+Upload `software-project.zip` in the skills settings and enable it. Then write "Use software-project for my idea: …". Claude.ai cannot run the GitHub CLI for you; the repository and planning phases give manual steps instead (US-75).
+
+### ChatGPT
+
+Upload `software-project.zip`; it contains one top-level folder as skill uploads require. The helper scripts use only the Python standard library, so they can run in the sandbox. If your plan does not offer skills, attach `SKILL.md` and the reference of the phase you need to the chat.
+
+### Cursor
+
+Not yet verified. Cursor 2.4 and later document skills in `<project>/.cursor/skills/`; see the [Cursor spike](design/cursor-spike.md). Until a trial confirms it, you can attach `SKILL.md` as a project rule.
+
+### Other assistants
+
+Point the assistant at `software-project/SKILL.md` and let it open the references it links. In a chat with file uploads, attach `SKILL.md` and the reference of the current phase.
+
+## 4. Check the installation
+
+Count the files of the installed folder. The result must be 42.
+
+```powershell
+(Get-ChildItem -Recurse -File <folder>\software-project).Count
+```
+
+```sh
+find <folder>/software-project -type f | wc -l
+```
+
+Then start a new session and write "I want to start a project: an app for my padel club". The skill restates the idea in at most two sentences and asks at most five questions, with defaults, before writing anything.
+
+## Hosts verified
+
+| Host | Version | Result |
+| --- | --- | --- |
+| Claude Code | 2.1.336 | See [the v2 trials](../evals/v2/README.md) |
+| Codex CLI | 0.174.0-alpha.17 | See [the v2 trials](../evals/v2/README.md) |
+| Antigravity CLI | 1.5.25 | See [the v2 trials](../evals/v2/README.md) |
+| Claude.ai, ChatGPT, Cursor | — | Not yet verified |
