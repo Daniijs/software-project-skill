@@ -37,9 +37,9 @@
 Anyone with Cursor 2.4 or later can run this check. The result is recorded as a behavioural trial (IR-32).
 
 1. Copy the `software-project` folder of the release to `.cursor/skills/` in an empty folder and open the folder in Cursor.
-2. Ask in the agent chat: "app to book padel courts in my club, use software-project-proto".
+2. Ask in the agent chat: "app to book padel courts in my club, use software-project".
 3. Expected: the agent restates the idea and asks to confirm, as in [SCR-01](conversation-prototype.md#scr-01--restatement-of-the-idea), and writes no file.
-4. Repeat with the folder in `.agents/skills/` instead, and with a slash command (`/software-project-proto`).
+4. Repeat with the folder in `.agents/skills/` instead, and with a slash command (`/software-project`).
 5. Record Cursor's version, the model, each path's result and whether the slash command worked.
 
 ## Outcome
