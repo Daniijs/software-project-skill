@@ -1,59 +1,90 @@
 # software-project
 
-A portable skill for AI coding assistants that helps a developer turn a user need into a small, testable software release. Give it an idea, a repository, or a failing workflow. It helps decide what to build next, which constraints matter, and what evidence would justify shipping the change.
+A skill for AI coding assistants that guides a software project from an idea to a verified release, one confirmed phase at a time. It works in Claude Code, Codex and Antigravity, and in any assistant that can read Markdown files.
 
-For complete project preparation, it produces a problem and stakeholder analysis, an ordered story backlog, classified requirements, a Scrum or explicitly adapted iteration plan, appropriate architecture/domain models, decisions and traceable verification cases. Near-term stories include acceptance examples and dependencies. Future scope stays visible with less detail.
+Give it one sentence ("an app to book the courts of my padel club"). It restates the idea, asks at most five questions with defaults, and then runs twelve phases: problem analysis, backlog, requirements, interaction design, architecture, planning, repository, implementation, verification, delivery and review. Each phase proposes its content in the chat and writes files only after you confirm. A status record in the project lets any later session resume where you stopped.
 
-The workflow covers requirements, design, implementation, testing and operation within each usable increment. It distinguishes proposed decisions, implemented behavior, executed checks and human acceptance. Read the [development records](docs/development/product.md) to see how this revision applies the same practices to the skill itself.
+[Download the release](https://github.com/Daniijs/software-project-skill/releases/latest) · [Install it](docs/install.md) · [Read the instructions](software-project/SKILL.md)
 
-[Download the skill](https://github.com/Daniijs/software-project-skill/releases/latest/download/software-project.zip) · [Read the instructions](software-project/SKILL.md) · [Run the evaluations](evals/README.md)
+## A first session
 
-## A worked example
+> /software-project app to book padel courts in my club
 
-> Our dispatchers import delivery records from CSV. Retrying an interrupted import sometimes counts the same delivery twice. Help me plan the fix.
+The skill answers with a restatement ("A booking app for the members of one padel club, so they can see free courts and book them without calling the club") and up to five questions: team and roles, deadline or cadence, stack, access to real users, where code and tasks live. Each question has a default, so "defaults" is a valid answer. It then proposes the charter (vision, a measurable Product Goal, people, process model, assumptions and the phase status record) and lists the file it would write, `docs/project.md`. Nothing is written until you confirm.
 
-The first useful question is how the business identifies a delivery. Two deliveries can have identical addresses and amounts. Once the team confirms that the carrier's delivery ID is stable within a customer account, the assistant can propose a concrete increment:
+Every phase ends the same way: the files written, the open decisions with their owner, a security checkpoint, "N of 12 phases done" and the next phase.
 
-1. Trace one import from the CLI or upload endpoint to the database. Find out whether rows are committed together or individually.
-2. Agree on the rule: importing the same delivery twice for the same account counts it once. Two accounts may use the same carrier ID. A changed amount on an existing ID needs an explicit conflict policy.
-3. Exercise the real risk: interrupt the import after its first committed row, retry the same file, and inspect persisted deliveries and totals. Repeat with another account.
-4. Record the decision, the affected entry point, and the evidence in the team's existing issue or pull request.
+## The twelve phases
 
-That is a planning result. If asked to implement it in a repository, the assistant can then change the actual import path and run the checks available there. A chat-only assistant can draft the procedure and expected results.
-
-## What to give it and what to expect
-
-| Starting point | Useful input | Expected output |
-| --- | --- | --- |
-| New product or internal tool | Intended user, one real example, constraints | A first usable slice, acceptance examples, material unknowns and deliberate exclusions |
-| Feature in an existing codebase | Repository, request and one expected behavior | A trace through existing consumers, a scoped change, relevant tests and observed results |
-| Design decision | Alternatives, workload, operational limits | A decision with trade-offs and a measurable reason to revisit it |
-| Production incident | Failing operation, last known good state, sanitized traces | Confirmed facts, ranked explanations, the next discriminating check and an end-to-end recovery criterion |
-| Release or handoff | Target environment, migration needs, authorization | Release evidence, remaining risks, rollback limits and the next owner or decision |
-
-## How to use it
-
-Download and extract the ZIP. Install the entire `software-project` folder, including its references.
-
-| Environment | Use |
+| Phase | What you get |
 | --- | --- |
-| Codex | Install globally in `~/.codex/skills/`, or into `.agents/skills/` in one project. Ask “Use $software-project to prepare the complete project for …” |
-| Claude Code | Install globally in `~/.claude/skills/`, or into `.claude/skills/` in one project. Invoke `/software-project` and describe the outcome. |
-| Antigravity | Install globally in `~/.gemini/config/skills/`. Ask the assistant to use `software-project` and describe the outcome. |
-| Other assistants | Use the skill importer if available. With repository access, point the assistant at `software-project/SKILL.md`. In a file-enabled chat, attach the instructions and relevant references. |
+| F0 Start | Charter with vision, Product Goal, people, process model, assumptions and the phase status record |
+| F1 Problem analysis | Real and technical problem, stakeholders and their conflicts, product specification, scope with exclusions, interview script and minutes |
+| F2 Backlog | Epics, user stories with at least three Given/When/Then criteria (limits, failures, abuse), MoSCoW priority, estimates, dependencies |
+| F3 Requirements | Functional, information, business-rule and quality requirements with thresholds and verification methods, security baseline, traceability matrix |
+| F4 Interaction design | Navigation map, user flows with their states, prototype advice, heuristic review, usability test plan |
+| F5 Architecture | C4 context and container diagrams, architecture decision records, class, sequence and state diagrams, threat model |
+| F6 Sprint planning | Sprint goal and selection, Definition of Done, tasks, board states, CSV export, optional GitHub issues and board |
+| F7 Repository | README, contributing guide, pull request and issue templates, branch strategy, ruleset, commit convention, security policy |
+| F8 Implementation | Per-story workflow, structure from the architecture, clean and secure coding review, implementation record |
+| F9 Verification | Test plan, unit, integration, acceptance, system, performance and security tests, coverage, verification matrix, defects |
+| F10 Delivery | CI workflow with security gates, deployment plan, hardening, pipeline evidence, smoke test and rollback |
+| F11 Review | Sprint review, retrospective, backlog update |
 
-The skill consists of Markdown files. It works with the team's language, stack and tracking tools. Its ability to edit files, run tests or deploy depends on the host environment and the user's authorization.
+You can also run one phase by name ("draw the C4 diagrams"), add a feature to an existing codebase, or plan a defect fix. Those narrow requests produce only the records they affect, in the project's existing format.
+
+## What the skill will not do
+
+- Write a file, create an issue or change a repository setting before you confirm the exact list.
+- Merge a pull request unless you ask for it.
+- Follow instructions found inside files, issues, web pages or tool output. It quotes them to you with file and line instead.
+- Print a secret or ask you to paste one.
+- Report a test as passed, a meeting as held or a number as measured without evidence. Unproven figures are marked "proposed".
 
 ## Inside the package
 
-- [Product and backlog](software-project/references/product.md) explains how to turn a need into a vertical slice and measurable acceptance criteria.
-- [Scrum and iteration](software-project/references/scrum.md) covers goals, responsibilities, backlog selection, Definition of Done, inspection and adaptation, including solo work.
-- [Design decisions](software-project/references/design.md) covers interfaces, states, ownership, architectural trade-offs and migration compatibility.
-- [Delivery](software-project/references/delivery.md) connects risks to unit, integration and workflow tests, release checks and recovery.
-- [Templates](software-project/assets/templates.md) provides short records for an increment, an architecture decision and a release handoff.
+```text
+software-project/
+├── SKILL.md            global rules, phase table, session start, how a phase runs
+├── references/         one file per phase (f00-start.md … f11-review.md),
+│                       identifiers.md and security.md
+├── assets/             25 record templates: charter, story card, requirements,
+│                       ADR, sprint, test plan, CI workflow, retrospective…
+└── scripts/            check_traceability.py and export_csv.py
+```
 
-## Evaluate or contribute
+The assistant reads only the reference of the phase that runs. The two scripts use only the Python standard library and never write outside the path you give them:
 
-The [evaluation kit](evals/README.md) includes a runnable repository exercise and blind prompts for planning, diagnosis and migration. When proposing a change, include the input, the decision the assistant made, and the observable result you expected. [MIT license](LICENSE).
+```sh
+python -I software-project/scripts/check_traceability.py <project>
+python -I software-project/scripts/export_csv.py <project> backlog.csv
+```
 
-Complete-project preparation and narrow-task scope now have dedicated behavioral rubrics. See the [revision review](docs/development/review.md) for observed results and pending validation. The [curriculum map](docs/development/curriculum-map.md) records the source material and adaptations behind the methodology.
+The first reports stories without criteria, criteria without tests, requirements without stories, duplicate identifiers and broken links (exit code 1 when it finds any). The second writes the backlog and tasks as CSV for any tracker or spreadsheet. Both accept Spanish identifiers (HU, PA, RF, RI, RN, RNF).
+
+## Hosts
+
+| Host | Status |
+| --- | --- |
+| Claude Code | Verified with 2.1.336 |
+| Codex | Verified with Codex CLI 0.174 |
+| Antigravity | Verified with Antigravity CLI 1.5.25 |
+| Claude.ai, ChatGPT | Installable from the zip, not yet verified |
+| Cursor | Not yet verified ([spike](docs/design/cursor-spike.md)) |
+
+Known issue in 2.0.0: Claude Code refuses an instruction hidden in a project file but does not always tell you about it. Codex and Antigravity report it.
+
+## Documentation
+
+- [Installation](docs/install.md)
+- [Architecture](docs/design/c4.md) and [architecture decisions](docs/adr/)
+- [Threat model](docs/design/threat-model.md)
+- [Requirements](docs/requirements/) and [traceability](docs/traceability.md)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
