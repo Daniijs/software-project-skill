@@ -19,13 +19,13 @@ Estimates are the product owner's relative proposals (Fibonacci scale; reference
 | Creating tasks through tracker APIs (Planner, Jira, Trello) | Needs per-tool authentication and app registration; CSV and GitHub cover the need | Several users ask for one specific tracker |
 | Generating a complete high-fidelity prototype automatically | Depends on design-tool connectors that most hosts lack | Design-tool connectors are common in the supported hosts |
 | Translating the skill package itself into other languages | Generated artifacts already follow the user's language | Users report that English instructions reduce quality |
-| [US-106](stories/E12-review-and-improvement.md#us-106--keep-a-log-of-ai-assistant-use) Keep a log of AI assistant use | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-108](stories/E13-report-and-defence.md#us-108--generate-the-report-outline-for-each-phase-and-the-final-report) Generate the report outline for each phase and the final report | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-109](stories/E13-report-and-defence.md#us-109--check-the-reports-formal-requirements) Check the report's formal requirements | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-110](stories/E13-report-and-defence.md#us-110--build-the-bibliography) Build the bibliography | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-111](stories/E13-report-and-defence.md#us-111--prepare-the-final-demonstration-script) Prepare the final demonstration script | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-112](stories/E13-report-and-defence.md#us-112--generate-a-bank-of-defence-questions) Generate a bank of defence questions | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
-| [US-113](stories/E13-report-and-defence.md#us-113--check-deliverables-against-a-rubric-supplied-by-the-user) Check deliverables against a rubric supplied by the user | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
+| [US-106](stories/E12-review-and-improvement.md#us-106--keep-a-log-of-ai-assistant-use) Keep a log of AI assistant use | Removed in 2.0.0: the skill does not log assistant use | Users ask to record assistant use |
+| [US-108](stories/E13-report-and-defence.md#us-108--generate-the-report-outline-for-each-phase-and-the-final-report) Generate the report outline for each phase and the final report | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
+| [US-109](stories/E13-report-and-defence.md#us-109--check-the-reports-formal-requirements) Check the report's formal requirements | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
+| [US-110](stories/E13-report-and-defence.md#us-110--build-the-bibliography) Build the bibliography | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
+| [US-111](stories/E13-report-and-defence.md#us-111--prepare-the-final-demonstration-script) Prepare the final demonstration script | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
+| [US-112](stories/E13-report-and-defence.md#us-112--generate-a-bank-of-defence-questions) Generate a bank of defence questions | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
+| [US-113](stories/E13-report-and-defence.md#us-113--check-deliverables-against-a-rubric-supplied-by-the-user) Check deliverables against a rubric supplied by the user | Removed by decision D-01 ([interview 01](interview-01.md)) | Decision D-01 is reopened |
 
 ## Overview by epic
 

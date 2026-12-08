@@ -171,8 +171,10 @@ lines += ["", "Estimates are the product owner's relative proposals (Fibonacci s
           "| Creating tasks through tracker APIs (Planner, Jira, Trello) | Needs per-tool authentication and app registration; CSV and GitHub cover the need | Several users ask for one specific tracker |",
           "| Generating a complete high-fidelity prototype automatically | Depends on design-tool connectors that most hosts lack | Design-tool connectors are common in the supported hosts |",
           "| Translating the skill package itself into other languages | Generated artifacts already follow the user's language | Users report that English instructions reduce quality |"]
+WONT_REASON = {"US-106": ("Removed in 2.0.0: the skill does not log assistant use", "Users ask to record assistant use")}
 for c in wont:
-    lines.append(f"| [{c['id']}]({anchor(c).replace('requirements/', '')}) {c['title']} | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |")
+    reason, again = WONT_REASON.get(c["id"], ("Removed by decision D-01 ([interview 01](interview-01.md))", "Decision D-01 is reopened"))
+    lines.append(f"| [{c['id']}]({anchor(c).replace('requirements/', '')}) {c['title']} | {reason} | {again} |")
 lines += ["", "## Overview by epic", ""]
 for eid, name, fname, cs in epics:
     lines += [f"### [{eid} — {name}](stories/{fname}) · {sum(1 for c in cs if c['prio'] != WONT)} stories in scope · {sum(c['sp'] for c in cs if c['prio'] != WONT)} SP", "",
