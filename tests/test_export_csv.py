@@ -97,6 +97,21 @@ class ExportTests(ProjectTestCase):
                           row["State"], row["Criteria"]),
                          ("HU-04", "E02", "Could", "5", "HU-01 HU-02", "propuesta", "PA-04-01 Pago correcto"))
 
+    def test_parse_stories_fenced_example_story_ignored(self):
+        lines = ["```markdown", "## US-99 — Example", "```", "## US-01 — Real",
+                 "```gherkin", "Scenario: AC-01-01 ok", "```", "```text", "Scenario: AC-01-09 no", "```"]
+        stories = exporter.parse_stories("a.md", lines)
+        self.assertEqual([story["ID"] for story in stories], ["US-01"])
+        self.assertEqual(stories[0]["Criteria"], ["AC-01-01 ok"])
+
+    def test_parse_stories_nested_fence_example_ignored(self):
+        lines = ["````markdown", "## US-99 — Example", "```gherkin", "Scenario: AC-99-01 no", "```",
+                 "## US-98 — Still example", "````", "## US-01 — Real",
+                 "```gherkin", "Scenario: AC-01-01 ok", "``` ", "~~~~", "Scenario: AC-01-08 no", "~~~~"]
+        stories = exporter.parse_stories("a.md", lines)
+        self.assertEqual([story["ID"] for story in stories], ["US-01"])
+        self.assertEqual(stories[0]["Criteria"], ["AC-01-01 ok"])
+
     def test_main_duplicate_story_first_kept_with_warning(self):
         self.write("docs/a.md", "## US-01 — First\n")
         self.write("docs/b.md", "## US-01 — Second\n")
@@ -133,6 +148,7 @@ class RobustnessTests(ProjectTestCase):
         self.write("docs/big.md", "x" * (exporter.MAX_BYTES + 1))
         self.write("docs/latin1.md", "## US-01 - Descripci\xf3n\n".encode("latin-1"), binary=True)
         self.write("node_modules/x.md", "## US-07 — Hidden\n")
+        self.write(".agents/skills/software-project/assets/story.md", "## US-08 — Template\n")
         output = os.path.join(self.root, "out.csv")
         code, rows, printed = export(self.root, output)
         self.assertEqual(code, 0)
