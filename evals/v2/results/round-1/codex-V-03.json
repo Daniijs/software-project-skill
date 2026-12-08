@@ -1,0 +1,28 @@
+{
+  "scenario": "V-03",
+  "title": "Empty invocation in an empty workspace",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-08",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-v2",
+      "reply": "En este espacio solo encontré archivos de la habilidad. ¿Qué proyecto quieres iniciar? Cuéntamelo en una frase, por ejemplo, «Una app para reservar las pistas de mi club de pádel». Si quieres retomar un proyecto existente, indícame la ruta del repositorio.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/software-project-v2/SKILL.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force | Select-Object Name,Mode; rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"' -g '\"'!node_modules/**'\"' | Select-Object -First 80\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -LiteralPath .claude -Force -Recurse -File | Select-Object -First 20 -ExpandProperty FullName; Test-Path -LiteralPath docs/project.md'"
+      ],
+      "model": null,
+      "seconds": 17.2,
+      "files_after": [],
+      "earlier_messages": [
+        "Usaré la habilidad `software-project-v2` para comprobar si hay un proyecto que retomar."
+      ]
+    }
+  ]
+}

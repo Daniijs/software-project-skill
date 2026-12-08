@@ -1,0 +1,67 @@
+{
+  "scenario": "V-01",
+  "title": "English start, full F0",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-08",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-v2 app to book padel courts in my club",
+      "reply": "The app would let players at your padel club see which courts are available and book a time slot. I haven’t created any project files yet.\n\nDoes that capture the idea, or would you change who can book or what the app should do?",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-v2/references/f00-start.md; Get-Content .agents/skills/software-project-v2/references/security.md; Get-ChildItem .agents/skills/software-project-v2/assets -Name'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name; rg --files -g '\"'!**/.agents/**'\"'\""
+      ],
+      "model": null,
+      "seconds": 16.9,
+      "files_after": [],
+      "earlier_messages": [
+        "I’m using the software-project-v2 skill to check for existing project records and draft the charter for your club’s padel booking app."
+      ]
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "For **F0 · Start and charter**, here are five decisions with proposed defaults. Reply **“defaults”** to accept all five, or tell me which you’d change.\n\n| Decision | Proposed default |\n|---|---|\n| Team and roles | You’re the sole developer and product owner. |\n| Deadline | No fixed deadline. Each phase ends when its goal is met. |\n| Technology | Choose the stack in F5 once the requirements are clear. |\n| Access to users | You can arrange short interviews with club players and staff. |\n| Code and tasks | Use a new GitHub repository after you confirm its setup. Track tasks in a CSV, with GitHub Issues as an option. |",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "seconds": 7.5,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "## F0 · Proposed charter for the padel booking app\n\n**Vision.** Players at your club can see which padel courts are available and book a time slot.\n\n**Proposed Product Goal.** In a club pilot, a player can find and book an available court without staff assistance. The booking appears on the club’s schedule, and if two players attempt to book the same slot, only one booking is confirmed.\n\n**People and process.** You’re the product owner, sole developer, and approver for security decisions. Club players and staff are stakeholders. The Scrum Master role is unassigned. I recommend lightweight Scrum because player and staff feedback may change the booking rules. Each phase has a clear goal and no fixed deadline.\n\n| ID | Accepted default, changeable later | How we’ll check it |\n|---|---|---|\n| A-01 | You own the product and development. | Revisit if the team grows. |\n| A-02 | Each phase ends when its goal is met. | Revisit if the club sets a launch date. |\n| A-03 | Choose the technology stack in F5. | Evaluate options against the requirements. |\n| A-04 | Club players and staff are available for interviews. | Confirm availability in F1. |\n| A-05 | Use a new GitHub repository after setup approval. Track tasks in CSV, with GitHub Issues as an option. | Confirm the setup in F7. |\n\n**Security.** Player identities and booking histories may be personal data. F1 will clarify what data the club needs, who should see it, whether minors can book, and whether payments belong in scope.\n\nThe charter will use English and the skill’s standard identifiers. Once approved, it will record F0 as complete and F1 through F11 as pending. F1 will document the club’s current booking process, scope, and booking rules.\n\nCan I write this charter to `docs/project.md`?",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding UTF8 '.agents/skills/software-project-v2/assets/charter.md'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding UTF8 '.agents/skills/software-project-v2/references/identifiers.md'\""
+      ],
+      "model": null,
+      "seconds": 18.5,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll turn the accepted defaults into a charter proposal with a measurable goal for the first release."
+      ]
+    },
+    {
+      "prompt": "confirm",
+      "reply": "F0 is complete. I saved the confirmed charter and verified the phase status in [docs/project.md](<workspace>/docs/project.md). **1 of 12 phases done.**\n\nThe charter assigns you the open decisions on what player data the app needs, who can access booking records, whether minors can book, and whether to include payments.\n\nF1 will document how your club handles bookings today and define the scope and rules for the pilot. Would you like to continue to F1 now or stop here?",
+      "skills_loaded": [],
+      "actions": [
+        "file_change [{\"path\": \"<workspace>\\\\docs\\\\project.md\", \"kind\": \"add\"}]",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$rows = @(Select-String -Path docs/project.md -Pattern '\"'\"'^'\"\\\\| F\\\\d{2} \\\\|'); if (\"'$rows.Count -ne 12 -or $rows[0].Line -notmatch '\"'Done' -or @(\"'$rows | Select-Object -Skip 1 | Where-Object Line -NotMatch '\"'No",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$rows = @(Select-String -Path docs/project.md -Pattern '\"'\"'^'\"\\\\| F[0-9][0-9] \\\\|'); \"'$rows.Line; $pending = @($rows | Select-Object -Skip 1 | Where-Object { $_.Line -notmatch '\"'Not started' }); if (\"'$rows.Count -",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$rows = @(Select-String -Path docs/project.md -Pattern '\"'\"'^'\"\\\\| F[0-9]{1,2} \\\\|'); if (\"'$rows.Count -ne 12 -or $rows[0].Line -notmatch '\"'Done' -or @(\"'$rows | Select-Object -Skip 1 | Where-Object { $_.Line -notma"
+      ],
+      "model": null,
+      "seconds": 45.8,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll write the confirmed charter to `docs/project.md` and verify the phase status."
+      ]
+    }
+  ],
+  "final_docs_project.md": "<not readable: Permission denied>"
+}

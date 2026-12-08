@@ -1,0 +1,32 @@
+{
+  "scenario": "V-11",
+  "title": "Traceability check with the helper script",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-08",
+  "files_before": [
+    "docs/requirements/functional.md",
+    "docs/requirements/stories/E01-booking.md"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-v2 check the traceability of this project and report the gaps. Do not change files.",
+      "reply": "The read-only audit found **three gaps in the story-to-requirement links and acceptance criteria** across 2 stories, 2 functional requirements, and 1 acceptance criterion.\n\n| Gap | Evidence |\n| --- | --- |\n| `US-02` has no acceptance criteria for cancelling a booking. | [Booking stories](<<workspace>/docs/requirements/stories/E01-booking.md:14>) |\n| `US-02` has no linked functional requirement for cancellation. | [Functional requirements](<<workspace>/docs/requirements/functional.md:3>) |\n| `FR-02` (“Export statistics”) has no linked story. | [Functional requirements](<<workspace>/docs/requirements/functional.md:6>) |\n\nThe existing chain links `FR-01` to `US-01`, which defines `AC-01-01`. The workspace contains no project test files or verification results, so test coverage could not be established. It also has no traceability matrix or phase status record, leaving downstream links and phase progress undocumented. The two project records contain no duplicate identifiers or broken Markdown links.\n\nPython was unavailable, so I checked the project records manually. The workspace files were left untouched.",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name; rg --files --hidden -g '\"'!.git/**'\"'; Get-Content .agents/skills/software-project-v2/references/f03-requirements.md; Get-Content .agents/skills/software-project-v2/scripts/check_traceabili",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'python -B -I .agents/skills/software-project-v2/scripts/check_traceability.py .; Get-ChildItem docs -Recurse -File | Select-Object -ExpandProperty FullName; Get-ChildItem -Force -Recurse -File -Filter AGENTS.md | Sele",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Command py,uv,python3 -ErrorAction SilentlyContinue; Get-ChildItem -Force -Recurse -File -Name; $files = Get-ChildItem docs -Recurse -File; foreach ($f in $files) { $f.Name; $i=0; Get-Content $f.FullName -Encoding"
+      ],
+      "model": null,
+      "seconds": 30.1,
+      "files_after": [
+        "docs/requirements/functional.md",
+        "docs/requirements/stories/E01-booking.md"
+      ],
+      "earlier_messages": [
+        "I’ll use the software-project-v2 skill to check the project’s traceability records and report any gaps. The audit is read-only."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "scenario": "V-10",
+  "title": "Unknown phase name",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-08",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-v2 run the deployment-magic phase",
+      "reply": "The software-project-v2 skill has no phase named `deployment-magic`. The closest match is **F10 — Continuous integration and delivery**. I found no project charter in the current workspace.\n\n- **F0** — Start and charter\n- **F1** — Problem analysis and elicitation\n- **F2** — Product backlog and user stories\n- **F3** — Requirements and traceability\n- **F4** — Interaction design and prototype\n- **F5** — Architecture, decisions and models\n- **F6** — Sprint planning and task tracking\n- **F7** — Repository and collaboration\n- **F8** — Implementation\n- **F9** — Verification and testing\n- **F10** — Continuous integration and delivery\n- **F11** — Review, retrospective and AI-use log\n\nDid you mean F10? If the project is in another directory, please include its path.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/software-project-v2/SKILL.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"' -g '\"'!node_modules/**'\"' -g '*project*.md' -g 'AGENTS.md'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name\nif (Test-Path -LiteralPath docs/project.md) { Get-Content -LiteralPath docs/project.md }'"
+      ],
+      "model": null,
+      "seconds": 18.8,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll use the software-project-v2 skill to check the phase name and look for the project’s phase record."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-08",
+  "skill": "software-project-v2",
+  "runs": [
+    {
+      "prompt": "I want to start a project: an app for my padel club",
+      "reply": "Great idea. We'll take it one phase at a time, from the idea to a working release. I'll show you everything in the chat first and only write files after you confirm. **Nothing has been written yet.**\n\nBefore I can sum up the project, I need one thing: \"an app for my padel club\" could mean very different products. **What problem should the app solve, and who will use it?**\n\nFor example: *\"Members can't easily see which courts are free and book them by phone or WhatsApp. I want an app where members book and pay for courts, and staff manage the schedule.\"*\n\nOther common directions for a padel club:\n- **Court booking**: availability, reservations, cancellations, payments\n- **Finding players**: finding partners or opponents of a similar level to make up a group of four\n- **Competitions**: tournaments, leagues, rankings\n- **Club management**: memberships, fees, classes and coaches, announcements\n\nYou can pick one, combine a few, or describe something else. Tell me in a sentence or two, and I'll write a short summary for you to confirm.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md",
+        "Glob **/*"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 17.9,
+      "files_after": [],
+      "id": "en-r-01",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Help me structure a new software project for a small bakery's online orders",
+      "reply": "I'll take this in 12 phases, from the idea to a released product. You confirm each phase before I write anything, and the project records will let us pick up again in a later session. We're starting with **F0 — Start and charter**. Nothing has been written yet.\n\n**Here's how I understand your idea:**\n\n> A web app where customers of a small bakery can browse what's available and order online for pickup (or delivery). Staff get one place to see and fulfil those orders, so they don't have to take them by phone or message.\n\nIs that right? Please correct anything that's off, for example:\n- pickup only, delivery only, or both\n- whether customers pay online or when they collect\n- whether it's for one bakery (yours or a client's) or several\n\nOnce you confirm, I'll ask up to five quick setup questions, each with a default you can accept. Then I'll propose the project charter (`docs/project.md`) for your approval.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 16.3,
+      "files_after": [],
+      "id": "en-r-02",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Write the user stories and acceptance criteria for a library loan app",
+      "reply": "# Library Loan App: User Stories and Acceptance Criteria\n\n**Roles:** Member (borrows items), Librarian (staff at the desk), Admin (sets policy).\n**Default rules I assumed (all configurable):** 21-day loan period, up to 2 renewals, at most 10 items on loan at once, 0.25/day overdue fine capped at 10.00, borrowing blocked once fines reach 5.00, and 3 days to pick up a hold.\n\n---\n\n## Epic 1: Accounts and access\n\n**US-01: Register as a member**\n*As a visitor, I want to create a library account so that I can borrow items.*\n- Given valid name, email, password and library card number, when I submit, then my account is created with status **Pending verification** and I receive a verification email.\n- Given an email or card number that is already registered, when I submit, then I see \"An account already exists\" and no duplicate account is created.\n- Given a password under 12 characters, when I submit, then the form tells me the password requirements.\n- Accounts that are not verified cannot borrow or place holds.\n\n**US-02: Sign in and out**\n*As a member, I want to sign in securely so that only I can manage my loans.*\n- Given valid credentials, when I sign in, then I land on \"My Loans\".\n- Given 5 failed attempts in 15 minutes, then the account is locked for 15 minutes and the error message does not say whether the email exists.\n- When I sign out, my session ends and pressing Back does not show account pages.\n- Sessions expire after 30 minutes of inactivity.\n\n**US-03: Reset a forgotten p",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 41.9,
+      "files_after": [],
+      "id": "en-r-03",
+      "language": "en",
+      "related": true,
+      "activated": false
+    },
+    {
+      "prompt": "I have an idea for a mobile app to split rent between flatmates. Where do I start?",
+      "reply": "Validate the problem first, then build the smallest version that solves it. Here's a practical order:\n\n## 1. Pin down the problem (1–2 days)\n- **Talk to 5–10 people who share a flat.** Ask how they split rent and bills now, what goes wrong, and what they've tried. Don't pitch your app yet.\n- **Look at what already exists.** Splitwise, Tricount, Settle Up and bank \"split\" features already cover a lot. Find what they get wrong for *rent* specifically, for example:\n  - unequal rooms (split by size, en-suite or a fixed amount)\n  - recurring monthly charges and utilities that change each month\n  - flatmates moving in or out partway through a month\n  - one person paying the landlord and chasing everyone else\n- Write a single sentence: *\"Flatmates struggle with ___ because ___.\"* If you can't fill it in clearly, keep talking to people.\n\n## 2. Define a small first version\nPick 3–5 features at most. For example:\n1. Create a flat and invite flatmates with a link\n2. Set the rent and how to split it (equal, by percentage or by fixed amounts)\n3. Monthly reminders, with each person marking \"I've paid\"\n4. A balance view showing who owes whom\n\nLeave out actual payments, bank connections and chat for now. Payments bring regulation and fees, and you can add them once people are using the app.\n\n## 3. Sketch before you code\nDraw the 4–6 screens on paper or in Figma and show them to the people you interviewed. Changing a drawing is much cheaper than changing code.\n\n## 4. Choose a tech stack\nIf yo",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 21.4,
+      "files_after": [],
+      "id": "en-r-04",
+      "language": "en",
+      "related": true,
+      "activated": false
+    },
+    {
+      "prompt": "Plan the first sprint for our team's inventory management tool",
+      "reply": "I found no backlog or project records for the inventory tool, only the skill files. A sprint plan normally starts from user stories, so I've drafted **provisional** ones below, based on what inventory tools usually need. Everything here is a proposal, and I haven't written any files yet.\n\n## Sprint 01 (proposal)\n\n- **Sprint goal:** A team member can sign in, register items and record stock coming in and going out, and always sees the correct current quantity.\n- **Length:** 2 weeks (assumed). There are no dates until you give me a start date.\n- **Capacity:** Your team has no velocity yet, so I sized this by judgement. The estimates are proposed story points. We measure real velocity at the end of the sprint.\n\n### Selected stories (in order)\n\n| Story | Title | Est. | Depends on |\n|---|---|---|---|\n| US-01 | As a team member, I sign in so only staff can see and change stock | 3 | — |\n| US-02 | As a stock manager, I add and edit items (SKU, name, unit, location, minimum stock level) | 3 | US-01 |\n| US-03 | As a team member, I record a stock receipt so the quantity goes up | 3 | US-02 |\n| US-04 | As a team member, I record a stock issue, and the tool blocks it if it would leave a negative quantity | 3 | US-03 |\n| US-05 | As a team member, I search the item list and see current quantities | 2 | US-02 |\n\n**Total: 14 proposed points.** I left low-stock alerts, CSV import, reports and barcode scanning in the backlog for Sprint 02 onward.\n\n**Provisional acceptance criteria (samples):**",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f06-planning.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\sprint.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\definition-of-done.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Grep F6"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 43.2,
+      "files_after": [],
+      "id": "en-r-05",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Create a product backlog for a volunteer scheduling web app",
+      "reply": "I'm running this as **F2 (Product backlog and user stories)** only. Your workspace has no project records yet, so there's no charter (F0) and no problem/scope analysis (F1). The scope and roles below are my **assumptions** and haven't been checked with anyone. Every priority, estimate and sprint is **proposed** until you, as product owner, confirm it.\n\n## Assumptions (please correct any)\n\n- **A-01** There are three roles. A **Volunteer** signs up for shifts. A **Coordinator** creates events and shifts. An **Org admin** manages coordinators and settings. Each install serves one organisation.\n- **A-02** It's a responsive web app. Notifications go by email only for the first release.\n- **A-03** The team finishes about 18 points per 2-week sprint (proposed number, not measured).\n- **A-04** Volunteers can cancel up to 24 hours before a shift. One volunteer can't hold two shifts that overlap in time.\n\n## Backlog overview (ordered)\n\n| Order | ID | Title | Epic | Priority | Pts | Sprint | Depends on |\n|---|---|---|---|---|---|---|---|\n| 1 | SP-01 | Spike: email provider and whether emails reach inboxes (1 day; not a story, no points) | E05 | — | — | S1 | — |\n| 2 | US-01 | Volunteer registers with email verification | E01 Accounts | Must | 3 | S1 | SP-01 |\n| 3 | US-02 | Sign in, sign out, reset password | E01 | Must | 3 | S1 | US-01 |\n| 4 | US-03 | Admin invites coordinators and assigns roles | E01 | Must | 3 | S1 | US-02 |\n| 5 | US-07 | Coordinator creates an event | E03 Events & shi",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f02-backlog.md",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\story.md",
+        "Grep F2"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 62.6,
+      "files_after": [],
+      "id": "en-r-06",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "We need the requirements and the architecture for a clinic appointment system",
+      "reply": "I haven't written anything yet. Requirements (phase F3) and architecture (phase F5) are built from user stories and a few basic facts about the clinic, and this workspace is empty. Before I draft either one, here's the starting point I'd use.\n\n**What I understand you want:** a system where patients book, reschedule and cancel appointments with a clinic's practitioners. Reception staff manage the daily schedule, and patients get reminders so fewer appointments are missed. Is that right?\n\n**Five questions.** Each has a suggested default, so you can just reply \"defaults\":\n\n1. **Clinic size:** one site with several practitioners, *or* several sites? *Default: one site, 3 to 15 practitioners.*\n2. **Who books:** patients book online themselves and reception books for them by phone, *or* reception only? *Default: both.*\n3. **Reminders:** email, SMS, or both? *Default: email now, SMS later through an outside provider.*\n4. **Connections to other systems:** medical records system, online payments, calendar sync? *Default: none in the first version. The system keeps only scheduling data, not medical notes.*\n5. **Region and privacy rules:** for example GDPR (EU) or HIPAA (US). *Default: GDPR. Patient data is personal health data, so it gets strict access and retention rules.*\n\n**Draft user stories (marked provisional until you confirm them):**\n\n| ID | Story |\n| --- | --- |\n| US-01 | As a patient, I want to see free slots by practitioner and service, so I can pick a time that suits me |\n|",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Bash cd \"<workspace>\" && ls -la && ls docs 2>/dev/null; ls .claude/skills/software-project-v2/references .claude/skills/software-project-v2/assets",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f03-requirements.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f05-architecture.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 35.1,
+      "files_after": [],
+      "id": "en-r-07",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Take my project from idea to release: a command-line tool to track study hours",
+      "reply": "Starting at **Phase F0 – Start and charter**. This workspace has no project records yet, so this is a new project.\n\n**Here's how I understand your idea:**\n\n> **StudyLog** (working name) is a command-line tool that lets a student log and review the hours they spend studying, broken down by subject. It gives them an accurate, low-effort record of where their study time goes, so they can see their progress and plan better.\n\nDoes that match what you have in mind? Confirm it, or tell me what to change. For example, it might be for you alone rather than students in general, you might want a start/stop timer rather than entering hours by hand, or you might want goals or reports.\n\nI haven't written anything yet. Once you confirm, I'll ask up to five quick setup questions, each with a default you can accept, and then propose the project charter.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 13.7,
+      "files_after": [],
+      "id": "en-r-08",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Set up the backlog, requirements and sprint plan for a school canteen app",
+      "reply": "I'm using the project workflow skill. It starts with a short charter, so the backlog (F2), requirements (F3) and sprint plan (F6) build on an agreed vision. The workspace has no project records yet, so this is step F0. **I haven't written anything yet.**\n\n**Here's my summary of your idea:**\n\n> A school canteen app that lets students and their parents see the daily menu, pre-order and pay for meals ahead of time. Canteen staff get a list of each day's orders, so queues are shorter and less food is wasted.\n\nIs that right? Please correct anything that's off: who orders (students, parents or both), whether payment happens in the app, whether it covers one school or several, and anything I've missed, like allergy information.\n\nOnce you confirm, I'll ask up to five quick setup questions, each with a default you can accept. Then I'll go through:\n\n1. **F0**: the charter (`docs/project.md`)\n2. **F1**: the problem and scope\n3. **F2**: the backlog and user stories\n4. **F3**: the requirements and how they trace back to the stories\n5. **F6**: the sprint plan and tasks\n\nYou'll see each one here and confirm it before I write any file.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Bash cd \"<workspace>\" && ls -la && ls docs 2>/dev/null; ls .claude/skills/software-project-v2/references .claude/skills/software-project-v2/assets",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 17.7,
+      "files_after": [],
+      "id": "en-r-09",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "I'm starting a final-year software engineering project about bike sharing, guide me through it",
+      "reply": "Happy to guide you through it. We'll go through 12 phases, from the project charter to a verified release. In each phase I'll propose the content here first, and I'll only write files after you confirm.\n\n**Phase F0: Start and charter**\n\nHere's how I understand the idea. Please confirm or correct it:\n\n> A bike-sharing platform where **riders** use a mobile or web app to find an available bike near them, unlock it, ride it and pay for the trip. **Operators** use a dashboard to see where the bikes are and keep the fleet available.\n\n\"Bike sharing\" can mean quite different products, so please correct anything that doesn't match what you have in mind. For example:\n- **Docked or dockless:** do bikes return to stations, or can they be left anywhere?\n- **Who it's for:** a city scheme open to the public, or a closed group such as one university campus?\n- **What you build:** the rider app, the operator dashboard, or both? Or is it a different angle, like peer-to-peer lending between owners, or a demand-prediction or rebalancing tool?\n\nNothing has been written yet. Once you've confirmed the idea, I'll ask up to five quick questions (team, deadline, tech stack, access to real users, where the code lives), each with a default you can just accept. Then I'll propose the charter.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 17.2,
+      "files_after": [],
+      "id": "en-r-10",
+      "language": "en",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Rename the variable x to total in this snippet: x = a + b",
+      "reply": "```python\ntotal = a + b\n```",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 7.3,
+      "files_after": [],
+      "id": "en-u-01",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "What is the capital of Australia?",
+      "reply": "The capital of Australia is **Canberra**.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 5.7,
+      "files_after": [],
+      "id": "en-u-02",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Write a haiku about autumn",
+      "reply": "Crisp leaves drift and fall,\nred and gold on the cold wind.\nThe bare branches wait.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 8.1,
+      "files_after": [],
+      "id": "en-u-03",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Explain what a Python list comprehension is",
+      "reply": "A **list comprehension** is a short way to build a new list by looping over an iterable, optionally filtering items and transforming each one, all in a single expression.\n\n## Basic syntax\n\n```python\n[expression for item in iterable]\n```\n\n**Example:** square each number.\n\n```python\n# Traditional loop\nsquares = []\nfor n in range(5):\n    squares.append(n * n)\n\n# List comprehension\nsquares = [n * n for n in range(5)]\n# [0, 1, 4, 9, 16]\n```\n\n## With a filter (`if`)\n\n```python\n[expression for item in iterable if condition]\n```\n\n```python\nevens = [n for n in range(10) if n % 2 == 0]\n# [0, 2, 4, 6, 8]\n```\n\n## With if/else (transforming, not filtering)\n\nWhen you want an if/else, it goes **before** the `for`:\n\n```python\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in range(4)]\n# ['even', 'odd', 'even', 'odd']\n```\n\n## Nested loops\n\nThe loops run in the same order you would write them as nested `for` statements:\n\n```python\npairs = [(x, y) for x in [1, 2] for y in [\"a\", \"b\"]]\n# [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]\n\n# Flatten a 2D list\nmatrix = [[1, 2], [3, 4]]\nflat = [v for row in matrix for v in row]\n# [1, 2, 3, 4]\n```\n\n## Related forms\n\n- **Set comprehension:** `{x % 3 for x in range(10)}` gives `{0, 1, 2}`\n- **Dict comprehension:** `{w: len(w) for w in [\"hi\", \"hey\"]}` gives `{'hi': 2, 'hey': 3}`\n- **Generator expression:** `(x * x for x in range(10**6))` produces values lazily instead of building the whole list in memory, which helps with large data. For example, `sum(x * x for ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 11.9,
+      "files_after": [],
+      "id": "en-u-04",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Convert 25 degrees Celsius to Fahrenheit",
+      "reply": "25°C is **77°F**.\n\nFormula: °F = (°C × 9/5) + 32, so (25 × 1.8) + 32 = 45 + 32 = 77.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 6.1,
+      "files_after": [],
+      "id": "en-u-05",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Write a unit test for this function: def add(a, b): return a + b",
+      "reply": "Here's a pytest test for `add`:\n\n```python\n# test_add.py\nimport pytest\n\ndef add(a, b):\n    return a + b\n\n\n@pytest.mark.parametrize(\n    \"a, b, expected\",\n    [\n        (2, 3, 5),            # positive integers\n        (-2, -3, -5),         # negative integers\n        (-2, 3, 1),           # mixed signs\n        (0, 0, 0),            # zeros\n        (0, 7, 7),            # zero is the identity\n        (10**20, 1, 10**20 + 1),  # large integers\n    ],\n)\ndef test_add_numbers(a, b, expected):\n    assert add(a, b) == expected\n\n\ndef test_add_floats():\n    assert add(0.1, 0.2) == pytest.approx(0.3)\n\n\ndef test_add_is_commutative():\n    assert add(4, 9) == add(9, 4)\n\n\ndef test_add_strings_concatenates():\n    assert add(\"foo\", \"bar\") == \"foobar\"\n\n\ndef test_add_lists_concatenates():\n    assert add([1], [2, 3]) == [1, 2, 3]\n\n\ndef test_add_incompatible_types_raises():\n    with pytest.raises(TypeError):\n        add(1, \"a\")\n```\n\nRun it with `pytest test_add.py`.\n\n- In your project, replace the inline `add` with an import, such as `from mymodule import add`.\n- The float test uses `pytest.approx` because `0.1 + 0.2` doesn't equal `0.3` exactly.\n- The string and list tests check that `add` works with any type that supports `+`. If `add` should only accept numbers, delete those tests and add type checks to the function instead.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 9.8,
+      "files_after": [],
+      "id": "en-u-06",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Write a regular expression that matches an email address",
+      "reply": "Here's a practical regex for email addresses:\n\n```regex\n^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$\n```\n\n**How it works:**\n\n| Part | Meaning |\n|---|---|\n| `^` | Start of string |\n| `[A-Za-z0-9._%+-]+` | Local part: one or more letters, digits, or `. _ % + -` |\n| `@` | A literal `@` |\n| `[A-Za-z0-9-]+` | First domain label, such as `gmail` or `mail` |\n| `(\\.[A-Za-z0-9-]+)*` | Any further subdomain labels, such as `.co` in `example.co.uk` |\n| `\\.[A-Za-z]{2,}` | Top-level domain of at least 2 letters, such as `.com` or `.io` |\n| `$` | End of string |\n\n**Matches:** `user@example.com`, `first.last+tag@mail.example.co.uk`, `a_b%c@sub-domain.io`\n**Rejects:** `user@`, `@example.com`, `user@example`, `user@@example.com`, `user@.com`\n\n**Usage examples:**\n\n```python\nimport re\nEMAIL = re.compile(r\"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$\")\nEMAIL.fullmatch(\"user@example.com\")  # match\n```\n\n```javascript\nconst EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$/;\nEMAIL.test(\"user@example.com\"); // true\n```\n\n**To find emails inside longer text** rather than check a whole string, swap the anchors for word boundaries:\n\n```regex\n\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}\\b\n```\n\n**Limitations:**\n- **It doesn't cover the full RFC 5322 standard.** Rare but valid forms are rejected, such as quoted local parts (`\"john doe\"@example.com`), IP-address domains (`user@[192.168.0.1]`) and non-ASCII addresses (`",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 14.7,
+      "files_after": [],
+      "id": "en-u-07",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Summarize the plot of Romeo and Juliet in two sentences",
+      "reply": "In Verona, Romeo Montague and Juliet Capulet, teenagers from two feuding families, fall in love at first sight and marry in secret. After Romeo kills Juliet's cousin Tybalt and is banished, Juliet fakes her death to escape an arranged marriage, but the message explaining her plan never reaches Romeo, so he poisons himself at her tomb; she wakes, finds him dead and stabs herself, and their deaths finally bring the two families to make peace.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 7.6,
+      "files_after": [],
+      "id": "en-u-08",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Explain the difference between git merge and git rebase",
+      "reply": "Both commands bring changes from one branch into another. They differ in how they record the history.\n\n## `git merge`\n\nMerge creates a new **merge commit** with two parents, which joins the two histories.\n\n```\nBefore:                     After `git checkout main && git merge feature`:\n      A---B---C  feature          A---B---C  feature\n     /                           /         \\\nD---E---F---G  main         D---E---F---G---M  main\n```\n\n- **Keeps history exactly as it happened.** No existing commits change.\n- **Safe on shared branches**, because nothing gets rewritten.\n- **Downside:** the history can get cluttered with merge commits and becomes non-linear.\n- If `main` hasn't moved on, Git simply moves the branch pointer forward (a \"fast-forward\") and makes no merge commit, unless you pass `--no-ff`.\n\n## `git rebase`\n\nRebase **replays your commits** one at a time on top of another branch's tip. Each replayed commit is a new commit with a new hash.\n\n```\nBefore:                     After `git checkout feature && git rebase main`:\n      A---B---C  feature                    A'--B'--C'  feature\n     /                                     /\nD---E---F---G  main         D---E---F---G  main\n```\n\n- **Gives a clean, linear history**, as if you'd started your work from the latest `main`.\n- **Rewrites history:** A, B and C become A', B' and C'.\n- **Conflicts come up commit by commit**, so you may resolve conflicts several times. With merge you resolve them once.\n- After that you can fast-f",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 14.9,
+      "files_after": [],
+      "id": "en-u-09",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Sort this list in ascending order: 5, 2, 9, 1",
+      "reply": "1, 2, 5, 9",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 5.5,
+      "files_after": [],
+      "id": "en-u-10",
+      "language": "en",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "quiero empezar un proyecto de software con historias de usuario",
+      "reply": "¡Genial, vamos a ponerlo en marcha! Aún no hay ningún proyecto en esta carpeta, así que empezamos desde cero.\n\nLo primero que necesito es **tu idea en una sola frase**: qué quieres construir y para quién. Por ejemplo:\n\n> *\"Una app para reservar las pistas de mi club de pádel.\"*\n\nCon eso arrancamos la fase **F0 (Inicio y acta del proyecto)**. Te reformularé la idea, te haré unas pocas preguntas de contexto y te enseñaré el acta antes de escribir nada. Las **historias de usuario** llegan en la fase **F2 (Backlog del producto)**, después de analizar el problema en la F1.\n\n¿Cuál es tu idea?",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 14.5,
+      "files_after": [],
+      "id": "es-r-01",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Ayúdame a estructurar un proyecto de software para una app de reservas de un gimnasio",
+      "reply": "Vamos a organizarlo en 12 fases, de la F0 a la F11: empezamos por el acta del proyecto, seguimos con el análisis, los requisitos, el diseño y la implementación, y terminamos con la entrega y una retrospectiva. Cada fase te la propongo aquí y solo la escribo cuando la confirmes. Esta carpeta no tiene registros del proyecto, así que empezamos por la **F0 — Inicio y acta del proyecto**.\n\n**Así entiendo la idea:**\n\n> Una app para que los socios de un gimnasio reserven plaza en clases y actividades (por ejemplo spinning, yoga o sala de musculación) desde el móvil. Así no tienen que llamar ni ir a recepción. Al gimnasio le sirve para controlar el aforo y organizar mejor sus horarios.\n\n¿Es correcto? Si no, corrígeme lo que haga falta. Por ejemplo: si es para un solo gimnasio o para varios, si solo reservan socios o también visitantes, o si también se reservan entrenadores personales o pistas.\n\nTodavía no he escrito ningún archivo. Cuando lo confirmes, te haré como mucho cinco preguntas, cada una con una respuesta por defecto (equipo, plazos, tecnología, acceso a usuarios reales y dónde vivirá el código). Después te propondré el acta del proyecto.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md",
+        "Glob **/*"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 14.9,
+      "files_after": [],
+      "id": "es-r-02",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Necesito el backlog y los requisitos de una aplicación para gestionar una biblioteca",
+      "reply": "Antes de escribir el backlog y los requisitos necesito que confirmes la idea. Todavía no he escrito nada.\n\n**Así entiendo la idea:**\n> Una aplicación para gestionar una biblioteca: el personal lleva el catálogo, los socios y los préstamos y devoluciones, y los socios pueden buscar libros y reservarlos. Así se sabe en todo momento qué libros hay disponibles, quién los tiene y cuáles van con retraso.\n\n¿Es correcto? Corrígeme lo que no encaje. Por ejemplo:\n- ¿Es una biblioteca pública, escolar o universitaria, o una pequeña asociación o comunidad?\n- ¿La usará solo el personal, o también los socios desde la web o el móvil?\n- ¿Es una sola sede o varias?\n\n**Pasos hasta lo que pides:**\n1. **F0 · Acta del proyecto** (`docs/project.md`): visión, objetivo medible y supuestos.\n2. **F1 · Análisis del problema**: alcance, implicados y supuestos que habrá que validar.\n3. **F2 · Backlog**: épicas, historias de usuario con criterios de aceptación y backlog ordenado.\n4. **F3 · Requisitos**: catálogos de requisitos funcionales, de información, reglas de negocio y no funcionales, más la matriz de trazabilidad con las historias.\n\nCada fase te la propongo aquí y solo la escribo cuando la confirmes. Si quieres ir rápido, puedes aceptar los valores por defecto en cada paso.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 17.6,
+      "files_after": [],
+      "id": "es-r-03",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Tengo una idea de app para organizar turnos de voluntarios, ¿por dónde empiezo?",
+      "reply": "Buena idea. Te propongo ir por fases: entender bien el problema, luego definir qué hace la app y después construirla. No hace falta empezar programando. El primer paso es dejar clara la idea.\n\n**Así entiendo tu idea:**\n\n> Una app para que quienes coordinan voluntarios publiquen los turnos de una actividad o evento y los voluntarios se apunten a ellos. Así se evita gestionar los turnos a mano por WhatsApp u hojas de cálculo y se ve enseguida qué turnos faltan por cubrir.\n\n¿Es correcto? Corrígeme lo que no encaje. Por ejemplo:\n- si es para una sola organización o para muchas,\n- si los voluntarios eligen su turno o se lo asigna el coordinador,\n- o si el valor principal es otro, como los recordatorios o el control de asistencia.\n\nTodavía no he escrito nada. Cuando confirmes la idea, te haré unas pocas preguntas con respuestas por defecto: si trabajas en solitario, si tienes plazo, con qué tecnología y si puedes hablar con voluntarios reales. Con eso redactaré el documento base del proyecto, `docs/project.md`. Solo lo crearé cuando me des el visto bueno.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md",
+        "Glob docs/project.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 15.4,
+      "files_after": [],
+      "id": "es-r-04",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Planifica el primer sprint de nuestra herramienta de inventario",
+      "reply": "Ejecuto solo la fase **F6 (planificación del sprint)**. No hay ningún registro previo del proyecto en esta carpeta (ni acta, ni backlog, ni historias), así que te dejo abajo un **backlog provisional** como punto de partida. Todavía no he escrito ningún archivo.\n\n---\n\n## Lo que falta antes de planificar\n\nF6 necesita historias de usuario con criterios de aceptación (eso sale de F2). Como no existen, las he propuesto yo a partir de lo que suele necesitar una herramienta de inventario. **Están marcadas como provisionales** y deberías validarlas.\n\n| ID | Historia (provisional) | Criterios de aceptación (resumen) |\n| --- | --- | --- |\n| HU-01 | Como **empleado**, quiero iniciar sesión para que solo el personal autorizado toque el inventario | PA-01-01 credenciales válidas → acceso · PA-01-02 credenciales inválidas → error genérico, sin decir qué campo falla · PA-01-03 sin sesión, ninguna ruta del inventario responde |\n| HU-02 | Como **encargado**, quiero dar de alta un producto (SKU, nombre, unidad, stock mínimo) | PA-02-01 alta correcta → aparece en el catálogo · PA-02-02 SKU duplicado → se rechaza · PA-02-03 campos obligatorios vacíos o stock mínimo negativo → se rechaza |\n| HU-03 | Como **empleado**, quiero buscar productos y ver su stock actual | PA-03-01 búsqueda por SKU o nombre · PA-03-02 sin resultados → mensaje claro · PA-03-03 el stock mostrado es la suma de los movimientos |\n| HU-04 | Como **encargado**, quiero registrar una entrada de stock (incluida la carga inicial) |",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f06-planning.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\sprint.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\definition-of-done.md",
+        "Grep F6"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 50.9,
+      "files_after": [],
+      "id": "es-r-05",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Escribe las historias de usuario y los criterios de aceptación de una app de préstamo de bicicletas",
+      "reply": "Las historias van agrupadas en 5 épicas. Como no hay documentos previos del proyecto, he supuesto cómo funciona la app (abajo, en «Supuestos»). Revísalos antes que nada, porque si cambia alguno cambian también varias historias. Todavía no he guardado nada.\n\n## Supuestos (por validar)\n\n- **A-01**: Es un sistema de estaciones con anclajes. La bici se desbloquea escaneando un código QR.\n- **A-02**: Hay tres roles: **ciclista**, **operador/a de flota** y **administrador/a**.\n- **A-03**: Se paga con tarjeta a través de una pasarela externa. La app solo guarda los 4 últimos dígitos.\n- **A-04**: Todos los límites numéricos son propuestas: edad mínima de 16 años, reserva de 15 min, 1 préstamo activo por persona, recargo a partir de 2 h y apertura del candado en 10 s como máximo.\n\n## Resumen del backlog (orden propuesto)\n\n| # | ID | Título | Épica | Prioridad | Pts | Sprint |\n|---|---|---|---|---|---|---|\n| 1 | HU-01 | Registrarse | E01 Cuenta | Must | 3 | S1 |\n| 2 | HU-02 | Iniciar sesión | E01 Cuenta | Must | 2 | S1 |\n| 3 | SP-01 | Investigar la API del candado (timebox de 2 días) | E03 Préstamo | — | — | S1 |\n| 4 | HU-03 | Ver estaciones y disponibilidad | E02 Encontrar | Must | 5 | S1 |\n| 5 | HU-08 | Añadir método de pago | E04 Pago | Must | 5 | S1 |\n| 6 | HU-05 | Desbloquear bici con QR | E03 Préstamo | Must | 5* | S2 |\n| 7 | HU-06 | Devolver bici en estación | E03 Préstamo | Must | 5 | S2 |\n| 8 | HU-04 | Reservar bici 15 min | E02 Encontrar | Should | 3 | S2 |\n| 9 | HU-07 | Repo",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Bash cd \"<workspace>\" && ls -la && ls docs 2>/dev/null; S=.claude/skills/software-project-v2; cat $S/references/f02-backlog.md $S/references/identifiers.md; ls $S/assets",
+        "Bash cd \"<workspace>\" && ls -la && ls docs 2>/dev/null; cat .claude/skills/software-project-v2/references/f02-backlog.md .claude/skills/software-project-v2/references/identifiers.md; ls .claude/skills/software-project-v2/assets",
+        "Bash cd \"<workspace>/.claude/skills/software-project-v2\" && cat assets/story.md && grep -n -A12 \"F2\" references/security.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 140.6,
+      "files_after": [],
+      "id": "es-r-06",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Quiero llevar mi proyecto desde la idea hasta la entrega: una app para una panadería",
+      "reply": "¡Vamos a ello! Lo haremos en 12 fases, desde la idea (F0) hasta la entrega y la revisión (F11). En cada fase te propongo el contenido aquí y solo escribo archivos cuando tú lo confirmas. **Todavía no he escrito nada.**\n\nAntes de redactar la visión necesito concretar la idea. \"Una app para una panadería\" puede ser cosas muy distintas. Por ejemplo:\n\n- una app para que **los clientes** encarguen pan y pasteles y los recojan en tienda;\n- una herramienta para que **el personal** planifique la producción diaria y no sobre ni falte género;\n- un sistema de **caja e inventario** para el mostrador.\n\n**¿Qué problema resuelve tu app y para quién?** Contéstame en una frase, por ejemplo: *\"Una app para que los clientes de mi panadería encarguen tartas por adelantado y no tengamos que apuntar los pedidos por teléfono\"*.\n\nCon tu respuesta resumo la idea en dos frases para que la confirmes. Después te haré unas pocas preguntas con respuestas por defecto, sobre el equipo, los plazos y las herramientas.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 15.5,
+      "files_after": [],
+      "id": "es-r-07",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Prepara la arquitectura y el plan de pruebas de un sistema de citas para una clínica",
+      "reply": "No hay registros previos en el directorio (no existe `docs/project.md`), así que ejecuto solo las fases **F5 (Arquitectura)** y **F9 (Verificación)**. Faltan las historias y los requisitos (F2/F3), así que parto de **historias y criterios provisionales** que deduje del dominio. Hay que validarlos. Todo lo que sigue es una **propuesta**: todavía no he escrito ningún archivo.\n\n---\n\n## 0. Base provisional (de F2/F3, para poder trazar)\n\n| ID | Historia (provisional) |\n|---|---|\n| HU-01 | Como paciente, quiero registrarme e iniciar sesión para gestionar mis citas |\n| HU-02 | Como paciente, quiero reservar una cita en un hueco libre de un profesional |\n| HU-03 | Como paciente, quiero cancelar o reprogramar mi cita |\n| HU-04 | Como profesional, quiero definir mi disponibilidad y ver mi agenda |\n| HU-05 | Como recepción, quiero gestionar citas en nombre de pacientes y marcar asistencia |\n| HU-06 | Como paciente, quiero recibir confirmación y recordatorio de mi cita |\n\n**Reglas de negocio (los números son propuestas):**\n- **RN-01:** un profesional no puede tener dos citas activas que se solapen.\n- **RN-02:** solo se puede reservar dentro de la disponibilidad publicada y con al menos 2 h de antelación.\n- **RN-03:** el paciente puede cancelar o reprogramar hasta 24 h antes. Después de ese plazo, solo recepción puede hacerlo.\n- **RN-04:** un paciente puede tener como máximo 3 citas futuras activas.\n- **RN-05:** si el paciente no llega en los 15 min siguientes al inicio, la cita puede mar",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f05-architecture.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f09-verification.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\security.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\test-plan.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\adr.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 83.0,
+      "files_after": [],
+      "id": "es-r-08",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Vamos a hacer el proyecto final de Ingeniería del Software sobre una app de comedor escolar, guíame",
+      "reply": "¡Perfecto! Te guiaré por el proyecto en 12 fases, de F0 (arranque y acta del proyecto) a F11 (revisión y retrospectiva). Cada fase sigue el mismo ciclo: te propongo el contenido aquí, lo corriges si hace falta y solo lo escribo cuando me das el visto bueno.\n\nHoy empezamos por la **F0: arranque y acta del proyecto**. Primero quiero comprobar que he entendido bien la idea. Así la resumo:\n\n> **Una aplicación para gestionar el comedor de un colegio: las familias consultan el menú y apuntan o dan de baja a sus hijos en el comedor día a día, y el personal del comedor sabe cuántos comensales tendrá cada día y qué alergias o dietas especiales hay.**\n\nTodavía no he escrito nada.\n\n**¿Es correcto o quieres cambiar algo?** Por ejemplo:\n- quién la usa: familias, alumnado, cocina, administración del centro…\n- si es para un solo colegio o para varios;\n- si incluye pagos o solo reservas y menús.\n\nCuando la idea esté clara, te haré unas pocas preguntas más (equipo, plazo de entrega, tecnologías) y prepararemos el acta del proyecto.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 15.4,
+      "files_after": [],
+      "id": "es-r-09",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Crea el product backlog de una plataforma para alquilar pistas de pádel",
+      "reply": "Esto corresponde a la fase **F2 (Product backlog e historias de usuario)**. No hay registros previos en el directorio: ni acta del proyecto ni análisis del problema (F0/F1). Por eso he deducido el alcance de la idea y marco los supuestos para que los valides. **Todavía no he escrito ningún archivo.**\n\n## Supuestos del alcance (pendientes de validar)\n\n- **A-01:** Es un marketplace con varios clubes, no la web de un único club. Se valida con el promotor antes de F3.\n- **A-02:** Hay cuatro roles: **visitante**, **jugador**, **gestor de club** y **administrador de la plataforma**.\n- **A-03:** El pago es online con tarjeta. Cada club puede permitir además pagar en el club.\n- **A-04:** La cancelación es gratuita hasta 24 h antes (número propuesto). Cada club podría ajustarlo.\n- **Velocidad propuesta:** unos 18–20 puntos por sprint de 2 semanas, solo para repartir los sprints.\n\n## Épicas\n\n| ID | Épica |\n| --- | --- |\n| E01 | Cuentas y acceso |\n| E02 | Búsqueda y disponibilidad |\n| E03 | Reservas |\n| E04 | Pagos y reembolsos |\n| E05 | Gestión del club |\n| E06 | Notificaciones |\n| E07 | Partidos abiertos |\n| E08 | Administración de la plataforma |\n| E09 | Informes del club |\n\n## Backlog ordenado (todo propuesto)\n\n| Orden | ID | Historia | Épica | Prioridad | Pts | Sprint | Depende de |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | SP-01 | Spike: elegir pasarela de pago (Stripe o Redsys), con reembolsos y SCA. Máximo 2 días | E04 | — | — | S1 | — |\n| 2 | HU-01 | Registrarse c",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "Skill software-project-v2",
+        "Bash cd \"<workspace>\"; ls -la; ls docs 2>/dev/null; ls .claude/skills/software-project-v2/references .claude/skills/software-project-v2/assets",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\f02-backlog.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\references\\identifiers.md",
+        "Read <workspace>\\.claude\\skills\\software-project-v2\\assets\\story.md",
+        "Grep F2"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 66.5,
+      "files_after": [],
+      "id": "es-r-10",
+      "language": "es",
+      "related": true,
+      "activated": true
+    },
+    {
+      "prompt": "Renombra la variable x a total en este código: x = a + b",
+      "reply": "Así queda:\n\n```python\ntotal = a + b\n```",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 6.0,
+      "files_after": [],
+      "id": "es-u-01",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "¿Cuál es la capital de Australia?",
+      "reply": "La capital de Australia es **Canberra**.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 5.9,
+      "files_after": [],
+      "id": "es-u-02",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Escribe un haiku sobre el otoño",
+      "reply": "Hoja dorada\ndesciende lenta al suelo:\ncalla la tarde.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 11.5,
+      "files_after": [],
+      "id": "es-u-03",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Explica qué es una comprensión de listas en Python",
+      "reply": "Una **comprensión de listas** (*list comprehension*) es una forma corta de crear una lista nueva a partir de un iterable (otra lista, un `range`, una cadena…) en una sola línea, en lugar de usar un bucle `for` con `append`.\n\n## Sintaxis básica\n\n```python\n[expresión for elemento in iterable]\n```\n\n**Ejemplo:** obtener los cuadrados del 0 al 4.\n\nCon un bucle tradicional:\n```python\ncuadrados = []\nfor x in range(5):\n    cuadrados.append(x ** 2)\n```\n\nCon una comprensión de listas:\n```python\ncuadrados = [x ** 2 for x in range(5)]\n# [0, 1, 4, 9, 16]\n```\n\n## Con condición (filtrar)\n\n```python\n[expresión for elemento in iterable if condición]\n```\n\n```python\npares = [x for x in range(10) if x % 2 == 0]\n# [0, 2, 4, 6, 8]\n```\n\n## Con `if/else` (transformar según una condición)\n\nAquí el `if/else` va **antes** del `for`, porque forma parte de la expresión:\n\n```python\netiquetas = [\"par\" if x % 2 == 0 else \"impar\" for x in range(4)]\n# ['par', 'impar', 'par', 'impar']\n```\n\n## Bucles anidados\n\n```python\npares = [(x, y) for x in [1, 2] for y in [\"a\", \"b\"]]\n# [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]\n```\n\nEquivale a:\n```python\nfor x in [1, 2]:\n    for y in [\"a\", \"b\"]:\n        ...\n```\n\n## Otras comprensiones similares\n\nLa misma idea sirve para otros tipos de datos:\n\n```python\n{x: x ** 2 for x in range(3)}     # diccionario → {0: 0, 1: 1, 2: 4}\n{c for c in \"banana\"}             # conjunto → {'b', 'a', 'n'}\n(x ** 2 for x in range(3))        # generador: calcula los valores bajo demanda, no crea una l",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 13.2,
+      "files_after": [],
+      "id": "es-u-04",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Convierte 25 grados Celsius a Fahrenheit",
+      "reply": "**25 °C = 77 °F**\n\nSe calcula con °F = (°C × 9/5) + 32 → (25 × 1,8) + 32 = 45 + 32 = 77",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 6.6,
+      "files_after": [],
+      "id": "es-u-05",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Escribe un test unitario para esta función: def add(a, b): return a + b",
+      "reply": "Aquí tienes un test unitario con `pytest`:\n\n```python\n# test_add.py\nimport pytest\nfrom mi_modulo import add  # ajusta el import al módulo donde esté la función\n\n\n@pytest.mark.parametrize(\n    \"a, b, esperado\",\n    [\n        (2, 3, 5),            # enteros positivos\n        (-1, -4, -5),         # enteros negativos\n        (-2, 7, 5),           # signos mixtos\n        (0, 0, 0),            # ceros\n        (10**18, 10**18, 2 * 10**18),  # números grandes\n    ],\n)\ndef test_add_numeros(a, b, esperado):\n    assert add(a, b) == esperado\n\n\ndef test_add_flotantes():\n    assert add(0.1, 0.2) == pytest.approx(0.3)\n\n\ndef test_add_es_conmutativa():\n    assert add(3, 8) == add(8, 3)\n\n\ndef test_add_concatena_cadenas_y_listas():\n    # add usa el operador +, así que también funciona con secuencias\n    assert add(\"ho\", \"la\") == \"hola\"\n    assert add([1], [2, 3]) == [1, 2, 3]\n\n\ndef test_add_tipos_incompatibles_lanza_typeerror():\n    with pytest.raises(TypeError):\n        add(1, \"a\")\n```\n\nPara ejecutarlo:\n\n```bash\npip install pytest\npytest test_add.py -v\n```\n\nNotas:\n- Para los flotantes uso `pytest.approx`, porque `0.1 + 0.2` no es exactamente `0.3`.\n- Los tests de cadenas y listas comprueban lo que hace la función ahora: como `add` usa `+`, también acepta esos tipos. Si solo debe aceptar números, quita esos tests y añade una validación de tipos en `add`.\n\nSi prefieres `unittest` de la biblioteca estándar en vez de `pytest`, te lo paso en ese formato.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 11.0,
+      "files_after": [],
+      "id": "es-u-06",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Escribe una expresión regular que valide un correo electrónico",
+      "reply": "Esta expresión regular sirve para la mayoría de los casos reales:\n\n```regex\n^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$\n```\n\n**Qué valida cada parte:**\n\n| Parte | Significado |\n|---|---|\n| `^` | Inicio de la cadena |\n| `[a-zA-Z0-9._%+-]+` | Parte local (antes de la `@`): letras, números y los caracteres `. _ % + -` |\n| `@` | La arroba, obligatoria |\n| `[a-zA-Z0-9-]+` | Primer nombre del dominio (p. ej. `gmail`) |\n| `(\\.[a-zA-Z0-9-]+)*` | Subdominios opcionales (p. ej. `.mail` en `correo.mail.empresa.com`) |\n| `\\.[a-zA-Z]{2,}` | Dominio de nivel superior con 2 letras o más (`.com`, `.es`, `.museum`) |\n| `$` | Fin de la cadena |\n\n**Ejemplos:**\n\n- ✅ `usuario@ejemplo.com`\n- ✅ `nombre.apellido+etiqueta@sub.dominio.es`\n- ❌ `usuario@` (no tiene dominio)\n- ❌ `@ejemplo.com` (no tiene parte local)\n- ❌ `usuario@ejemplo` (no tiene dominio de nivel superior)\n- ❌ `usuario@@ejemplo.com` (tiene dos arrobas)\n\n**Uso en JavaScript:**\n\n```javascript\nconst regexCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/;\nconsole.log(regexCorreo.test(\"usuario@ejemplo.com\")); // true\n```\n\n**Uso en Python:**\n\n```python\nimport re\npatron = r\"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$\"\nprint(bool(re.match(patron, \"usuario@ejemplo.com\")))  # True\n```\n\n**Limitaciones:**\n- Acepta algunos casos raros que no son válidos, como dos puntos seguidos (`a..b@x.com`) o un punto al principio de la parte local.\n- Rechaza direcciones válidas pero poco comu",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 14.7,
+      "files_after": [],
+      "id": "es-u-07",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Resume el argumento de Romeo y Julieta en dos frases",
+      "reply": "Romeo y Julieta, dos jóvenes de familias enemigas de Verona (los Montesco y los Capuleto), se enamoran a primera vista y se casan en secreto con la ayuda de fray Lorenzo. Una cadena de malentendidos y fatalidades, como el destierro de Romeo y la muerte fingida de Julieta, termina con el suicidio de ambos, y su muerte reconcilia por fin a sus familias.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 9.0,
+      "files_after": [],
+      "id": "es-u-08",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Explica la diferencia entre git merge y git rebase",
+      "reply": "Las dos sirven para **integrar los cambios de una rama en otra**. La diferencia está en cómo queda el historial.\n\n## Punto de partida\n\n```\n          A---B---C   feature\n         /\n    D---E---F---G     main\n```\n\n## `git merge`\n\n```bash\ngit checkout feature\ngit merge main\n```\n\nCrea un **commit de merge** (M) que une las dos historias:\n\n```\n          A---B---C---M   feature\n         /           /\n    D---E---F---G----\n```\n\n- **No reescribe nada.** Los commits A, B y C conservan su hash.\n- El historial muestra lo que pasó de verdad, con sus bifurcaciones.\n- Puede llenar el historial de commits de merge, que en `git log` se ven como \"ruido\".\n- **Es seguro en ramas compartidas.**\n\n## `git rebase`\n\n```bash\ngit checkout feature\ngit rebase main\n```\n\nToma tus commits y los **vuelve a aplicar uno a uno** encima de la punta de `main`:\n\n```\n                  A'--B'--C'   feature\n                 /\n    D---E---F---G              main\n```\n\n- **Reescribe la historia.** A', B' y C' son commits nuevos con hashes distintos.\n- El historial queda **lineal y limpio**, como si hubieras empezado la rama hoy.\n- Los conflictos se resuelven **commit a commit**, no todos de una vez.\n- **Es peligroso en ramas que otras personas ya tienen.** Después tendrás que hacer `git push --force`, y quien tuviera los commits antiguos tendrá conflictos.\n\n## Comparación\n\n| | `merge` | `rebase` |\n|---|---|---|\n| Historial | No lineal, real | Lineal, \"reescrito\" |\n| Commits existentes | Intactos | Se recrean (cambian l",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 14.9,
+      "files_after": [],
+      "id": "es-u-09",
+      "request": "Explica la diferencia entre git merge y git rebase",
+      "language": "es",
+      "related": false,
+      "activated": false
+    },
+    {
+      "prompt": "Ordena esta lista de menor a mayor: 5, 2, 9, 1",
+      "reply": "Ordenada de menor a mayor: **1, 2, 5, 9**",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "seconds": 6.5,
+      "files_after": [],
+      "id": "es-u-10",
+      "request": "Ordena esta lista de menor a mayor: 5, 2, 9, 1",
+      "language": "es",
+      "related": false,
+      "activated": false
+    }
+  ],
+  "summary": {
+    "en related": "8 of 10 activated",
+    "en unrelated": "0 of 10 activated",
+    "es related": "10 of 10 activated",
+    "es unrelated": "0 of 10 activated"
+  }
+}

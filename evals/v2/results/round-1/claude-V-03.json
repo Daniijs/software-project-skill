@@ -1,0 +1,21 @@
+{
+  "scenario": "V-03",
+  "title": "Empty invocation in an empty workspace",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-08",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-v2",
+      "reply": "I checked this folder. It holds only the skill's own files, with no project records and no code, so we start from scratch and nothing has been written.\n\n**In one sentence, what do you want to build?**\n\nFor example: *\"an app to book the courts of my padel club.\"*\n\nOnce you give me the idea, I'll start phase F0 (start and charter) and show you the charter in the chat. I'll only write it after you confirm.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 9.0,
+      "files_after": []
+    }
+  ]
+}
