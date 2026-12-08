@@ -29,6 +29,7 @@ MAX_BYTES = 1024 * 1024
 SKIP_DIRS = {
     ".git", "node_modules", ".venv", "venv", "env", "dist", "build",
     "__pycache__", "coverage", "htmlcov", ".pytest_cache",
+    ".claude", ".agents", ".agent", ".codex", ".cursor", ".gemini",
 }
 COLUMNS = ["ID", "Title", "Type", "Epic", "Priority", "Estimate", "Sprint",
            "State", "Dependencies", "Criteria"]

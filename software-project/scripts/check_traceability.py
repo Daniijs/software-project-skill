@@ -28,6 +28,8 @@ MAX_BYTES = 1024 * 1024
 SKIP_DIRS = {
     ".git", "node_modules", ".venv", "venv", "env", "dist", "build",
     "__pycache__", "coverage", "htmlcov", ".pytest_cache", ".idea", ".vscode",
+    # Skills installed for an assistant, including this one, are not project records.
+    ".claude", ".agents", ".agent", ".codex", ".cursor", ".gemini",
 }
 CODE_EXTENSIONS = {
     ".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".java", ".kt",
