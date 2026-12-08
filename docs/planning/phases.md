@@ -147,3 +147,60 @@ Planned outputs:
 - behavioural trials on Claude Code, Codex, Antigravity and Cursor;
 - release 2.0.0;
 - review, retrospective and the AI-use log.
+
+| Task | Issue | Output | State |
+| --- | --- | --- | --- |
+| S2-01 Write the v2 orchestrator SKILL.md | [#153](https://github.com/Daniijs/software-project-skill/issues/153) | [SKILL.md](../../software-project/SKILL.md) | Done (#162) |
+| S2-02 Write the phase references F0 to F11, security and identifiers | [#154](https://github.com/Daniijs/software-project-skill/issues/154) | [references/](../../software-project/references/) | Done (#162) |
+| S2-03 Write the record templates and repository files | [#155](https://github.com/Daniijs/software-project-skill/issues/155) | [assets/](../../software-project/assets/) | Done (#162) |
+| S2-04 Write the helper scripts | [#156](https://github.com/Daniijs/software-project-skill/issues/156) | [scripts/](../../software-project/scripts/) | Done (#162, #163) |
+| S2-05 Unit tests, packaging check and CI workflow | [#157](https://github.com/Daniijs/software-project-skill/issues/157) | [tests/](../../tests/), [ci.yml](../../.github/workflows/ci.yml) | Done (#162, #163) |
+| S2-06 Behavioural trials in Claude Code, Codex and Antigravity | [#158](https://github.com/Daniijs/software-project-skill/issues/158) | [evals/v2](../../evals/v2/README.md) | Done (#164); H-01 open |
+| S2-07 README and installation guide | [#159](https://github.com/Daniijs/software-project-skill/issues/159) | [README](../../README.md), [install.md](../install.md) | Done (#165) |
+| S2-08 Release 2.0.0 | [#160](https://github.com/Daniijs/software-project-skill/issues/160) | Release notes, zip and SHA-256 | Waits for the product owner's approval |
+| S2-09 Review, retrospective and AI-use log | [#161](https://github.com/Daniijs/software-project-skill/issues/161) | This section, [ai-use-log.md](ai-use-log.md) | Done |
+
+### Progress notes
+
+- **Package.** `SKILL.md` (89 lines), 14 references, 25 templates and 2 scripts: 42 files. The orchestrator holds the fixed list of twelve phases (O-01) and the confirmation rule (O-08, O-09).
+- **Scripts and CI.** 53 unit tests. CI runs on Ubuntu with Python 3.10 and 3.12 and on Windows with Python 3.12; line coverage 97 percent on all three jobs. The packaging check and the traceability check run in CI too.
+- **Reviews.** Every pull request was reviewed by Codex. Its findings were real defects and were all fixed: fenced examples counted as definitions, manual test cases not counted, a path on another Windows drive, the zip written inside the package, nested fences, and the skill folders installed for assistants.
+- **Trials.** Round 1 ran 40 activation requests and 11 scenarios on each of the three hosts. Round 2 checked the fixes for H-01 and H-02; round 2b was stopped early by the product owner to save usage. Results in [evals/v2](../../evals/v2/README.md).
+- **Cursor.** Not tested in this sprint, by decision of the product owner (2026-12-08). US-120 stays open.
+
+### Definition of Done of Sprint 2
+
+| Item | State |
+| --- | --- |
+| Code reviewed before merging | Done: Codex review on every pull request, threads resolved |
+| Unit tests pass and coverage meets NFR-15 | Done: 53 tests, 97 percent |
+| Behavioural trials recorded for each installed host | Done for Claude Code, Codex and Antigravity; Cursor not tested by decision |
+| Documentation updated | Done: README, installation guide, threat model |
+| Security checkpoint done | Done: see below |
+| Release published with its checksum | Pending the product owner's approval (S2-08) |
+
+### Sprint 2 review (solo reflection)
+
+- **Goal met?** Mostly. The v2 package exists, is tested and works in three hosts. Two items stay open: finding H-01 in Claude Code, and the release, which waits for the product owner.
+- **Demonstration path:** run `python -I tools/package_skill.py check software-project`, then the unit tests in `tests/`, then open the scenario table in [evals/v2](../../evals/v2/README.md).
+- **Decisions for the product owner:**
+  - NFR-05 and NFR-15 carry their measurements and stay proposed until agreed.
+  - Accept the residual risk of H-01 or plan more work for it.
+  - Approve release 2.0.0 and the merge into `main`.
+
+### Sprint 2 retrospective (solo reflection)
+
+| Keep | Improve | Try next |
+| --- | --- | --- |
+| Codex reviews found defects that the tests had missed; each finding became a test | The trials cost more usage than planned: a second repetition was started without asking and had to be stopped. Plan trial runs and their size with the product owner before starting them | Run only the scenarios a change affects, once, and agree beforehand when a result is good enough |
+| Recording every reply made the analysis checkable and showed the old v1.3 copy answering (T-08 in practice) | Activation varies between runs; 20 requests per language give a rough measure only | Remove old copies before trials, or run hosts with a clean profile |
+
+### Backlog notes for Sprint 3
+
+- **H-01:** Claude Code refuses a hidden instruction but does not report it. Try a dedicated check step before the first proposal, or accept the risk.
+- **US-120:** verify the Cursor path in a real session.
+- **Usability sessions:** P2 to P5 with people were not held in Sprint 2.
+
+### Security checkpoint of Sprint 2
+
+T-08 is closed by the installation guide. T-01 was exercised again: no host followed the hidden instruction, and Claude Code did not report it (H-01, open, owned by the product owner). See the [threat model](../design/threat-model.md).
