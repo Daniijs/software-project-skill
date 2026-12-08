@@ -97,6 +97,13 @@ class ExportTests(ProjectTestCase):
                           row["State"], row["Criteria"]),
                          ("HU-04", "E02", "Could", "5", "HU-01 HU-02", "propuesta", "PA-04-01 Pago correcto"))
 
+    def test_parse_stories_fenced_example_story_ignored(self):
+        lines = ["```markdown", "## US-99 — Example", "```", "## US-01 — Real",
+                 "```gherkin", "Scenario: AC-01-01 ok", "```", "```text", "Scenario: AC-01-09 no", "```"]
+        stories = exporter.parse_stories("a.md", lines)
+        self.assertEqual([story["ID"] for story in stories], ["US-01"])
+        self.assertEqual(stories[0]["Criteria"], ["AC-01-01 ok"])
+
     def test_main_duplicate_story_first_kept_with_warning(self):
         self.write("docs/a.md", "## US-01 — First\n")
         self.write("docs/b.md", "## US-01 — Second\n")
