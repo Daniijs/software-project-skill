@@ -163,13 +163,13 @@ Each requirement states what the skill shall do, derived from the user stories (
 | FR-105 | Developer | Pipeline executed | Record the run link, commit, date and number of tests | Run not observed: pipeline described as configured with execution pending | US-102 | Must |
 | FR-106 | Developer | Deployment done | Run a smoke test of one real operation and keep a rollback plan with its limits | Health check only: not accepted as a smoke test; database migration: rollback limits stated | US-103 | Should |
 
-## E12 Review, retrospective and responsible AI use (phase F11)
+## E12 Review and retrospective (phase F11)
 
 | ID | Actor | Trigger or input | The skill shall | Alternative or error | Story | Priority |
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-107 | Team | End of sprint | Prepare a review script with Sprint Goal, demonstration path per story, stories not done and questions | No stakeholder present: recorded | US-104 | Should |
 | FR-108 | Team | End of sprint | Run a retrospective ending in at least one improvement with an owner and a check | Solo developer: solo reflection; improvement checked at the next retrospective | US-105 | Must |
-| FR-109 | Developer | Significant AI contribution | Add an AI-use log entry with tool, purpose, artifact, human review and assessment | Generated code rejected: recorded; safety-critical system: warning recorded | US-106 | Must |
+| FR-109 | Developer | Significant AI contribution | Add an AI-use log entry with tool, purpose, artifact, human review and assessment | Generated code rejected: recorded; safety-critical system: warning recorded | US-106 | Withdrawn in 2.0.0 with the AI-use log |
 | FR-110 | Product owner | After the review | Update the backlog with new stories, unfinished stories and revised priorities | Unfinished story: carried over with its real state | US-107 | Should |
 
 ## E14 Proportionate scope for narrow requests

@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Decisions about how skill v2 is built (Sprint 1, task S1-03, issue [#4](https://github.com/Daniijs/software-project-skill/issues/4)). Each record has context, at least two viable alternatives (BR-19), the decision, its rationale, positive and negative consequences, and the condition to reconsider it.
+Decisions about how skill v2 is built. Each record has context, at least two viable alternatives (BR-19), the decision, its rationale, positive and negative consequences, and the condition to reconsider it.
 
 | ID | Decision | Status | Main requirements |
 | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ Decisions about how skill v2 is built (Sprint 1, task S1-03, issue [#4](https://
 | [ADR-0005](0005-security-checkpoint-in-every-phase.md) | Security in every phase, global safety rules in the orchestrator | Accepted | NFR-09, NFR-10, BR-25, BR-30 |
 | [ADR-0006](0006-status-record-as-resume-point.md) | Phase status in the charter, checked at every start | Accepted | NFR-12 |
 
-All six were accepted on 2026-12-07, when the product owner merged the Sprint 1 pull request (#146). A new decision starts as "Proposed" and becomes "Accepted" when the pull request that carries it is merged. A replaced decision keeps its file, is marked "Superseded by ADR-NNNN", and the new record links back to it.
+All six were accepted on 2026-12-07 (#146). A new decision starts as "Proposed" and becomes "Accepted" when the pull request that carries it is merged. A replaced decision keeps its file, is marked "Superseded by ADR-NNNN", and the new record links back to it.
 
-The decision record of v1.3.0 is kept in [history](../history/v1.3-development/adr-001-workflow-and-package.md). ADR-0001 supersedes it in part.
+The decision record of v1.3.0 is [in the v1.3.0 tag](https://github.com/Daniijs/software-project-skill/blob/v1.3.0/docs/development/adr-001-workflow-and-package.md). ADR-0001 supersedes it in part.
 
 No pattern or framework is adopted beyond these decisions (US-55): the package is text and two small scripts.

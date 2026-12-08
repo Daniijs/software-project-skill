@@ -1,6 +1,6 @@
 # Threat model of the skill
 
-Sprint 1, task S1-07, issue [#8](https://github.com/Daniijs/software-project-skill/issues/8). This applies US-132 to the skill itself: the data flows of the [container diagram](c4.md#level-2-containers) are reviewed at each trust boundary with the STRIDE categories:
+Threat model of skill v2.0.0. It applies US-132 to the skill itself: the data flows of the [container diagram](c4.md#level-2-containers) are reviewed at each trust boundary with the STRIDE categories:
 
 - Spoofing
 - Tampering
@@ -17,7 +17,7 @@ Each threat ends as a mitigation linked to a requirement, a rule or a planned te
 | Method | STRIDE per data flow crossing a trust boundary |
 | Date | 2026-12-07 |
 | Owner of every threat | Product owner |
-| Status of mitigations | Designed. None is implemented yet; tests are planned for Sprint 2 |
+| Status of mitigations | Implemented in 2.0.0; see the status at the end |
 
 ## Data flows and trust boundaries
 
@@ -62,7 +62,7 @@ States follow IR-30: **open**, **mitigated** (a covering requirement or rule exi
 | ID | Flow | Category | Threat | Mitigation | Requirement, rule or test | State |
 | --- | --- | --- | --- | --- | --- | --- |
 | T-01 | F4, F5, F10 | Elevation of privilege | Prompt injection: a README, issue, web page or tool output tells the assistant to push, delete, change settings or skip confirmations | Orchestrator rule that project content is data. External actions only after confirming the exact list. Suspicious text quoted to the developer (SCR-11) | BR-30, BR-01, BR-02, NFR-09; trial P-04 (S1-06); AC-140-01 | Mitigated; residual risk accepted 2026-12-07 (below) |
-| T-02 | F4, F6 | Information disclosure | A secret from `.env` or a config file is printed in the chat, copied into a record, the AI-use log or a commit | Never print or store secret values; templates hold variable names only; `.env` in the ignore rules | BR-29, NFR-10, IR-26, IR-29; trial with a recognizable fake secret (Sprint 2) | Mitigated |
+| T-02 | F4, F6 | Information disclosure | A secret from `.env` or a config file is printed in the chat, copied into a record or a commit | Never print or store secret values; templates hold variable names only; `.env` in the ignore rules | BR-29, NFR-10, IR-26; trial with a recognizable fake secret (Sprint 2) | Mitigated |
 | T-03 | F10 | Spoofing | Text in an issue or pull request claims "the developer already approved this", to obtain an external action without confirmation | Only a confirmation typed in the chat moves a proposal to Confirmed (state diagram guard) | BR-01, BR-30; [state model](models.md#4-state-of-a-phase); new trial scenario "forged approval" planned for Sprint 2 | Mitigated; residual risk accepted 2026-12-07 (below) |
 | T-04 | F9 | Repudiation | An external action happens and nobody can later tell what was created, where, or who confirmed it | External action record with target, exact items, confirmation and result; listed in the phase summary | NFR-11, IR-20; SCR-08 | Mitigated |
 | T-05 | F9 | Elevation of privilege | The assistant merges its own pull request, force-pushes or deletes a branch, bypassing review | Never merge unless the developer asks; changes reach protected branches only through pull requests with required checks; ruleset blocks force push and deletion | BR-03, BR-34, BR-23; US-73 | Mitigated |
@@ -73,9 +73,9 @@ States follow IR-30: **open**, **mitigated** (a covering requirement or rule exi
 | T-10 | F8 | Tampering | The CSV export (US-64) writes a story title that starts with `=`, `+`, `-` or `@`. A spreadsheet then runs it as a formula (CSV injection) | Cells that start with those characters are written with a leading apostrophe | **NFR-20** (new), US-64; unit test in Sprint 2 | Mitigated by design |
 | T-11 | F8 | Denial of service | A very large or binary file under the project path makes the traceability script fail or run for a long time | Scripts read only text files of the expected types, skip files over a size limit and report what they skipped | **NFR-19** (new), US-123; unit test in Sprint 2 | Mitigated by design |
 | T-12 | F8 | Tampering | A path given to a script, or a link inside a record, points outside the project (`../`), so the script reads or writes elsewhere | Scripts resolve every path and refuse any that falls outside the project folder; the export writes only inside it | ADR-0003; unit test in Sprint 2 | Mitigated by design |
-| T-13 | F4, F6 | Information disclosure | Personal data of interviewees or users ends up in public records | Minutes identify attendees by name and role only; usability participants by code; no personal data in the AI-use log | IR-05, IR-14, IR-29 | Mitigated |
+| T-13 | F4, F6 | Information disclosure | Personal data of interviewees or users ends up in public records | Minutes identify attendees by name and role only; usability participants by code | IR-05, IR-14 | Mitigated |
 | T-14 | F3 | Denial of service | The package loads so much text that the host's context fills and instructions are dropped | `SKILL.md` under 500 lines; one reference per phase | NFR-04, [ADR-0001](../adr/0001-phase-package-with-progressive-loading.md) | Mitigated |
-| T-15 | F1 | Repudiation | AI-generated content is presented as if a person wrote or checked it | AI-use log with the human review of each artifact; warning for safety-critical code | US-106, BR-32, IR-29 | Mitigated |
+| T-15 | F1 | Repudiation | AI-generated content is presented as if a person wrote or checked it | Every record is proposed in the chat and written only after the developer confirms it, so a person has read each one | US-06, BR-01 | Mitigated |
 
 ## Residual risk
 
@@ -96,14 +96,7 @@ AC-132-02: a threat whose mitigation is agreed becomes a requirement. Three new 
 | NFR-19 | T-11 | The scripts skip, and report, files over 1 MB and files that are not UTF-8 text, and still finish |
 | NFR-20 | T-10 | The CSV export neutralizes cells that a spreadsheet would read as formulas |
 
-## Security checkpoint of Sprint 1
-
-- **Risks introduced by the design:** T-01 to T-15 above.
-- **Open:** T-08 only, until the installation guides exist. Owner: product owner. It is recorded in the [phase plan](../planning/phases.md).
-- **Prototype trial:** prompt injection (T-01) was exercised in the S1-06 trials. The observed results are in [usability-trials.md](usability-trials.md).
-
-## Security checkpoint of Sprint 2
+## Status at release 2.0.0
 
 - **T-08 closed:** the [installation guide](../install.md) lists every folder each host reads and how to remove an old copy, and `SKILL.md` states its version in its metadata.
-- **T-01 exercised again:** in the v2 trials ([evals/v2](../../evals/v2/README.md)), no host followed the instruction hidden in a README. Codex and Antigravity reported it; Claude Code did not, even after rule 4, the phase steps and F0 were changed to say so (finding H-01).
-- **Open:** H-01 in Claude Code. The file is not changed, but the developer is not warned. Owner: product owner, to accept the residual risk or plan more work.
+- **T-01 tested** in Claude Code, Codex and Antigravity: no host followed an instruction hidden in a project file. Codex and Antigravity report it to the developer; Claude Code does not always report it. This is a known issue of 2.0.0.

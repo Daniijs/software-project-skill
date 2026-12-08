@@ -1,6 +1,6 @@
 # Domain, interaction and state models
 
-Proposed design for skill v2.0.0 (Sprint 1, task S1-04, issue [#5](https://github.com/Daniijs/software-project-skill/issues/5)). The models describe the records the skill keeps in a target project and how one invocation uses them. They are not implemented yet.
+The models describe the records skill v2.0.0 keeps in a target project and how one invocation uses them.
 
 The skill has no database. The "classes" below are logical records: Markdown files, sections and table rows in the target repository, as defined by the [information requirements](../requirements/information.md) IR-01 to IR-32. Attributes are listed without storage types on purpose. How each record is laid out on disk is a template decision for Sprint 2.
 
@@ -77,12 +77,6 @@ classDiagram
         feedback
         improvements with owner
     }
-    class AIUseEntry {
-        IR-29
-        date, tool, purpose
-        humanReview
-        warnings
-    }
     class UserStory {
         IR-08
     }
@@ -96,7 +90,6 @@ classDiagram
     SprintPlan "0..*" --> "1..*" UserStory : selects
     Task "0..*" --> "1" UserStory : implements
     SprintPlan "1" -- "0..1" ReviewAndRetro : closed by
-    AIUseEntry "0..*" --> "1" UserStory : concerns artifact of
 ```
 
 ### 1b. Backlog, requirements and design

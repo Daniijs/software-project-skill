@@ -1,4 +1,4 @@
-"""Validate story cards and generate backlog.md, backlog.csv and traceability.md (Sprint 0)."""
+"""Validate the story cards and generate backlog.md, backlog.csv and traceability.md."""
 import csv
 import re
 import sys
@@ -86,6 +86,9 @@ for prefix, fname in REQ_FILES.items():
             continue
         rid = m.group(1)
         req_ids.append(int(m.group(2)))
+        if "Withdrawn in" in line:
+            # A withdrawn requirement keeps its ID, so IDs are never reused, but has no story.
+            continue
         sources = re.findall(r"US-\d+", line)
         if not sources:
             errors.append(f"{rid}: no source story")
@@ -168,8 +171,10 @@ lines += ["", "Estimates are the product owner's relative proposals (Fibonacci s
           "| Creating tasks through tracker APIs (Planner, Jira, Trello) | Needs per-tool authentication and app registration; CSV and GitHub cover the need | Several users ask for one specific tracker |",
           "| Generating a complete high-fidelity prototype automatically | Depends on design-tool connectors that most hosts lack | Design-tool connectors are common in the supported hosts |",
           "| Translating the skill package itself into other languages | Generated artifacts already follow the user's language | Users report that English instructions reduce quality |"]
+WONT_REASON = {"US-106": ("Removed in 2.0.0: the skill does not log assistant use", "Users ask to record assistant use")}
 for c in wont:
-    lines.append(f"| [{c['id']}]({anchor(c).replace('requirements/', '')}) {c['title']} | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |")
+    reason, again = WONT_REASON.get(c["id"], ("Removed by decision D-01 ([interview 01](interview-01.md))", "Decision D-01 is reopened"))
+    lines.append(f"| [{c['id']}]({anchor(c).replace('requirements/', '')}) {c['title']} | {reason} | {again} |")
 lines += ["", "## Overview by epic", ""]
 for eid, name, fname, cs in epics:
     lines += [f"### [{eid} — {name}](stories/{fname}) · {sum(1 for c in cs if c['prio'] != WONT)} stories in scope · {sum(c['sp'] for c in cs if c['prio'] != WONT)} SP", "",
@@ -189,12 +194,12 @@ for i, c in enumerate(order, 1):
 # Optional map from story ID to GitHub issue number, written when the issues are created.
 ISSUES_URL = "https://github.com/Daniijs/software-project-skill/issues/"
 issue_map = {}
-map_file = ROOT / "docs" / "planning" / "issue-map.csv"
+map_file = ROOT / "docs" / "requirements" / "issue-map.csv"
 if map_file.exists():
     with map_file.open(encoding="utf-8") as f:
         issue_map = {r["ID"]: r["Issue"] for r in csv.DictReader(f)}
 
-with (ROOT / "docs" / "planning" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
+with (ROOT / "docs" / "requirements" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["ID", "Issue", "Title", "Type", "Epic", "Priority", "Estimate (SP)", "Sprint", "State", "Depends on", "Story", "Acceptance criteria"])
     for c in order:

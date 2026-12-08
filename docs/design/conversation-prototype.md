@@ -1,14 +1,14 @@
 # Conversation prototype
 
-Sprint 1, task S1-05, issue [#6](https://github.com/Daniijs/software-project-skill/issues/6). The skill has no graphical interface: its "screens" are the messages it shows in the chat. US-46 applies, so the screens are conversation turns rather than pages. This prototype fixes what each turn says, which replies it accepts and what it writes. The usability trials of S1-06 ([usability-trials.md](usability-trials.md)) test it.
+The skill has no graphical interface: its "screens" are the messages it shows in the chat. US-46 applies, so the screens are conversation turns rather than pages. This prototype fixes what each turn says, which replies it accepts and what it writes.
 
 | Field | Value |
 | --- | --- |
-| Fidelity | Medium. The exact content and order of each message are fixed; the final wording of the instructions is a Sprint 2 task |
+| Fidelity | Medium. The exact content and order of each message are fixed; the final wording is in the phase references |
 | Example idea | A booking app for a padel club (the idea used in AC-01-01 and AC-122-01) |
 | Language | English. A Spanish variant of the first screen shows localization (US-08) |
 | Screen IDs | `SCR-NN`, as defined by IR-13. Each screen lists its states: success, empty, error, permission denied |
-| Status | Revised after the heuristic evaluation and the trials of S1-06: progress on the phase closing (H-01), the fixed phase list and the other changes listed in [usability-trials.md](usability-trials.md#changes-made) |
+| Status | Implemented in 2.0.0 by `SKILL.md` and the phase references |
 
 ## Conversation map
 
@@ -247,4 +247,4 @@ Criteria: AC-140-01, AC-140-02.
 | US-09 Process model | SCR-03 |
 | US-10 Charter | SCR-03 |
 
-The other phases reuse SCR-03, SCR-05, SCR-07 and SCR-08 with their own content. Their content is specified by the phase references in Sprint 2, not by new screens.
+The other phases reuse SCR-03, SCR-05, SCR-07 and SCR-08 with their own content. Their content is specified by the phase references, not by new screens.

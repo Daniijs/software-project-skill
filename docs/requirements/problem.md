@@ -9,9 +9,9 @@ Starting a software project the right way takes a lot of method work before the 
 - architecture records and a test strategy;
 - a CI pipeline.
 
-The product owner did all of this by hand during a university software engineering project (Nexus AI, 2026). It took weeks. Every AI assistant he used produced it in a different shape and depth, and he had to correct each one again and again.
+Doing all of this by hand on a real project takes weeks. Each AI assistant produces it in a different shape and depth, and every result has to be corrected again and again.
 
-Release v1.3.0 of this skill was written with one assistant. It is a sound general engineering guide, but it deliberately left out most of the concrete method. Its text never mentions Git hosting, task tracking, Gherkin, CI workflows, test levels by name, diagrams as code or usability heuristics (see [v1.3 curriculum map](../history/v1.3-development/curriculum-map.md), "Adaptations and source limits"). So an invocation with an idea cannot yet produce what the product owner needs.
+Release v1.3.0 of this skill is a sound general engineering guide, but it leaves out most of the concrete method. Its text never mentions Git hosting, task tracking, Gherkin, CI workflows, test levels by name, diagrams as code or usability heuristics. So an invocation with an idea cannot produce what a developer needs.
 
 **Who struggles:** developers and student teams starting a project with an AI assistant.
 
@@ -64,7 +64,6 @@ Build a portable instruction package that follows the open Agent Skills format (
 - tool-agnostic task tracking (CSV and GitHub issues and Projects);
 - GitHub repository setup;
 - tests at all levels, CI/CD and review;
-- the AI-use log;
 - installation on six hosts.
 
 ## Exclusions
@@ -88,4 +87,4 @@ The method comes from the course material supplied by the product owner:
 | Seminars | Scrum, DevOps and CI/CD, AI agents, vibe coding |
 | Testing seminars | Black-box and white-box, unit, integration, system and performance testing |
 
-It also uses the product owner's experience in the Nexus AI project and the v1.3.0 package. The material is not redistributed. The skill contains original wording of its engineering practices.
+It also builds on the v1.3.0 package. The material is not redistributed. The skill contains original wording of its engineering practices.
