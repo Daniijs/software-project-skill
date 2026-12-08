@@ -81,7 +81,7 @@ The skill is developed with its own method. The [charter](docs/project.md), [pro
 Run the tests and the package check before a pull request:
 
 ```sh
-cd tests && python -m unittest
+python -m unittest discover -s tests -t tests
 python -I tools/package_skill.py check
 ```
 
