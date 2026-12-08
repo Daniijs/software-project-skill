@@ -346,8 +346,12 @@ def run_activation(host, out, only=()):
     for language in ACTIVATION:
         for related in (True, False):
             runs = [r for r in record["runs"] if r["language"] == language and r["related"] == related]
-            summary["%s %s" % (language, "related" if related else "unrelated")] = "%d of %d activated" % (
-                sum(r["activated"] for r in runs), len(runs))
+            # A run with an error (usage limit, timeout) measured nothing: keep it out of the rate.
+            valid = [r for r in runs if not r.get("error")]
+            text = "%d of %d activated" % (sum(r["activated"] for r in valid), len(valid))
+            if len(valid) < len(runs):
+                text += ", %d not measured (error)" % (len(runs) - len(valid))
+            summary["%s %s" % (language, "related" if related else "unrelated")] = text
     record["summary"] = summary
     write(out, "%s-activation.json" % host, record)
     print(json.dumps(summary))
