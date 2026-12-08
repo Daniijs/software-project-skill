@@ -29,6 +29,7 @@ An older copy with the same name can answer instead of the new one, and some hos
 | `~/.agents/skills/` | Codex |
 | `~/.codex/skills/` | older Codex versions; Cursor also loads it |
 | `~/.gemini/config/skills/` | Antigravity |
+| `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/` | Antigravity CLI; a copy here takes priority over `~/.gemini/config/skills/` |
 | `.claude/skills/`, `.agents/skills/`, `.agent/skills/`, `.cursor/skills/` in a project | the project-level copy of each host |
 
 `~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0` under `metadata`.
