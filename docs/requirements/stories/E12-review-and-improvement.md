@@ -1,6 +1,6 @@
 # E12 — Review and retrospective (phase F11)
 
-Epic goal: each sprint ends by inspecting the increment and the process, adapting the plan, and recording honestly how AI assistants were used.
+Epic goal: each sprint ends by inspecting the increment and the process and adapting the plan.
 
 ## US-104 — Prepare the sprint review and demonstration
 
