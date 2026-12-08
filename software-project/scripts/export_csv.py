@@ -43,7 +43,7 @@ CRITERION = re.compile(
     r"^\s*(?:Scenario|Scenario Outline|Escenario|Esquema del escenario)\s*:\s*"
     r"((?:AC|PA)-\d{2,3}-\d{2,3})\s*(.*)$"
 )
-FENCE = re.compile(r"^\s*(?:```|~~~)\s*([A-Za-z0-9_+-]*)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 GHERKIN_FENCES = {"gherkin", "feature", "cucumber"}
 BULLET_FIELD = re.compile(r"^\s*[-*]\s+\**([A-Za-zÁÉÍÓÚáéíóúñÑ ]+?)\**\s*:\s*(.+)$")
 TABLE_ROW = re.compile(r"^\s*\|(.+)\|\s*$")
@@ -113,6 +113,23 @@ def read_markdown_files(root):
     return files, skipped
 
 
+def step_fence(fence, line):
+    """Track code fences; return (open fence or None, whether the line opened or closed one).
+
+    An open fence is (character, length, language). Only a run of the same character,
+    at least as long and with no info string, closes it, so fences can nest examples.
+    """
+    match = FENCE.match(line)
+    if not match:
+        return fence, False
+    run, info = match.group(1), match.group(2).strip()
+    if fence is None:
+        return (run[0], len(run), info.split()[0].lower() if info else ""), True
+    if run[0] == fence[0] and len(run) >= fence[1] and not info:
+        return None, True
+    return fence, False
+
+
 def add_criterion(story, match):
     text = match.group(1)
     if match.group(2).strip():
@@ -126,15 +143,14 @@ def parse_stories(relative, lines):
     epic = ""
     current = None
     table_header = None
-    fence = None  # language of the open code fence; "" for a fence without one
+    fence = None  # (character, length, language) of the open code fence
     for line in lines:
-        fence_line = FENCE.match(line)
-        if fence_line:
-            fence = fence_line.group(1).lower() if fence is None else None
+        fence, delimiter = step_fence(fence, line)
+        if delimiter:
             continue
         if fence is not None:
             # Criteria live in gherkin fences on story cards; other fences are examples.
-            criterion = CRITERION.match(line) if fence in GHERKIN_FENCES else None
+            criterion = CRITERION.match(line) if fence[2] in GHERKIN_FENCES else None
             if criterion and current is not None:
                 add_criterion(current, criterion)
             continue

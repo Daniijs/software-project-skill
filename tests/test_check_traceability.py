@@ -115,6 +115,14 @@ class GapTests(ProjectTestCase):
         self.assertEqual(report["counts"]["stories"], 0)
         self.assertEqual(report["counts"]["requirements"], 0)
 
+    def test_analyse_nested_fence_example_closed_only_by_matching_fence(self):
+        self.write("docs/guide.md", "````markdown\n## US-99 — Example\n```gherkin\n"
+                                    "Scenario: AC-99-01 Example\n```\n## US-98 — Still example\n````\n"
+                                    "## US-01 — Real\n\n~~~gherkin\nScenario: AC-01-01 ok\n~~~\n")
+        report = checker.analyse(self.root)
+        self.assertEqual((report["counts"]["stories"], report["counts"]["criteria"]), (1, 1))
+        self.assertEqual(report["problems"], [])
+
     def test_main_no_test_files_skips_criteria_check(self):
         self.write("docs/stories/E01-booking.md", STORY_FILE)
         code, output = run(self.root)

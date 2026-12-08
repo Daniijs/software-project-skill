@@ -104,6 +104,14 @@ class ExportTests(ProjectTestCase):
         self.assertEqual([story["ID"] for story in stories], ["US-01"])
         self.assertEqual(stories[0]["Criteria"], ["AC-01-01 ok"])
 
+    def test_parse_stories_nested_fence_example_ignored(self):
+        lines = ["````markdown", "## US-99 — Example", "```gherkin", "Scenario: AC-99-01 no", "```",
+                 "## US-98 — Still example", "````", "## US-01 — Real",
+                 "```gherkin", "Scenario: AC-01-01 ok", "``` ", "~~~~", "Scenario: AC-01-08 no", "~~~~"]
+        stories = exporter.parse_stories("a.md", lines)
+        self.assertEqual([story["ID"] for story in stories], ["US-01"])
+        self.assertEqual(stories[0]["Criteria"], ["AC-01-01 ok"])
+
     def test_main_duplicate_story_first_kept_with_warning(self):
         self.write("docs/a.md", "## US-01 — First\n")
         self.write("docs/b.md", "## US-01 — Second\n")
