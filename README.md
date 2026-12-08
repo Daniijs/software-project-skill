@@ -4,7 +4,7 @@ A skill for AI coding assistants that guides a software project from an idea to 
 
 Give it one sentence ("an app to book the courts of my padel club"). It restates the idea, asks at most five questions with defaults, and then runs twelve phases: problem analysis, backlog, requirements, interaction design, architecture, planning, repository, implementation, verification, delivery and review. Each phase proposes its content in the chat and writes files only after you confirm. A status record in the project lets any later session resume where you stopped.
 
-[Download the release](https://github.com/Daniijs/software-project-skill/releases/latest) · [Install it](docs/install.md) · [Read the instructions](software-project/SKILL.md) · [See the trials](evals/v2/README.md)
+[Download the release](https://github.com/Daniijs/software-project-skill/releases/latest) · [Install it](docs/install.md) · [Read the instructions](software-project/SKILL.md)
 
 ## A first session
 
@@ -29,7 +29,7 @@ Every phase ends the same way: the files written, the open decisions with their 
 | F8 Implementation | Per-story workflow, structure from the architecture, clean and secure coding review, implementation record |
 | F9 Verification | Test plan, unit, integration, acceptance, system, performance and security tests, coverage, verification matrix, defects |
 | F10 Delivery | CI workflow with security gates, deployment plan, hardening, pipeline evidence, smoke test and rollback |
-| F11 Review | Sprint review, retrospective, backlog update, AI-use log |
+| F11 Review | Sprint review, retrospective, backlog update |
 
 You can also run one phase by name ("draw the C4 diagrams"), add a feature to an existing codebase, or plan a defect fix. Those narrow requests produce only the records they affect, in the project's existing format.
 
@@ -66,23 +66,25 @@ The first reports stories without criteria, criteria without tests, requirements
 
 | Host | Status |
 | --- | --- |
-| Claude Code | Verified, with one open finding: a hidden instruction is refused but not reported (H-01); see [the v2 trials](evals/v2/README.md) |
-| Codex | Verified, see [the v2 trials](evals/v2/README.md) |
-| Antigravity | Verified, see [the v2 trials](evals/v2/README.md) |
+| Claude Code | Verified with 2.1.336 |
+| Codex | Verified with Codex CLI 0.174 |
+| Antigravity | Verified with Antigravity CLI 1.5.25 |
 | Claude.ai, ChatGPT | Installable from the zip, not yet verified |
 | Cursor | Not yet verified ([spike](docs/design/cursor-spike.md)) |
 
-## How this skill is built
+Known issue in 2.0.0: Claude Code refuses an instruction hidden in a project file but does not always tell you about it. Codex and Antigravity report it.
 
-The skill is developed with its own method. The [charter](docs/project.md), [problem analysis](docs/requirements/problem.md), [backlog](docs/requirements/backlog.md), [requirements](docs/requirements/), [architecture decisions](docs/adr/), [design](docs/design/) and [phase plan](docs/planning/phases.md) are in `docs/`. Version 1.3 and its records are kept in [docs/history](docs/history/v1.3-development/product.md).
+## Documentation
 
-## Contribute
+- [Installation](docs/install.md)
+- [Architecture](docs/design/c4.md) and [architecture decisions](docs/adr/)
+- [Threat model](docs/design/threat-model.md)
+- [Requirements](docs/requirements/) and [traceability](docs/traceability.md)
 
-Run the tests and the package check before a pull request:
+## Contributing
 
-```sh
-python -m unittest discover -s tests -t tests
-python -I tools/package_skill.py check
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-CI runs both on every pull request to `main` and `develop`. When you propose a change to the instructions, include the request, the decision the assistant made and the behaviour you expected. [MIT license](LICENSE).
+## License
+
+[MIT](LICENSE)

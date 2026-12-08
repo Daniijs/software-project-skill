@@ -19,13 +19,9 @@ Offer a format: Start-Stop-Continue, or went well / went wrong / learned / will 
 - A priority change records its reason.
 - Then run F2 for new stories and F3 for their requirements.
 
-## 4. AI-use log
+## 4. Files
 
-The log is kept during every phase, not only here. Each significant contribution gets an entry: tool, purpose, fragment or artifact produced, how a person reviewed it ("reviewed and confirmed by the developer", "rejected because…") and an assessment. In a safety-critical project, record the warning that generated code needs expert review. Use [the AI-use template](../assets/ai-use-log.md).
-
-## 5. Files
-
-Default: `docs/review/sprint-NN-review.md`, `docs/review/sprint-NN-retrospective.md`, `docs/ai-use-log.md`; update `docs/requirements/backlog.md` and the status record in the charter.
+Default: `docs/review/sprint-NN-review.md`, `docs/review/sprint-NN-retrospective.md`; update `docs/requirements/backlog.md` and the status record in the charter.
 
 ## Quality checks
 

@@ -1,4 +1,4 @@
-# Spike S1-08 — How Cursor discovers and invokes skills (decision D-02)
+# Spike — How Cursor discovers and invokes skills (decision D-02)
 
 | Field | Value |
 | --- | --- |
@@ -30,13 +30,13 @@
    - A user already running the skill in Claude Code or Codex needs nothing more: Cursor reads `~/.claude/skills/` and `~/.codex/skills/` (finding 4).
 2. **Invocation.** Describe the project in natural language and rely on the skill description (finding 2). The description must stay specific to project work (NFR-05). If a slash command works in the verified session, the guide adds it.
 3. **Older Cursor (before 2.4) or skills disabled.** Attach the instructions as a project rule, as AC-120-02 asks. In the rules settings, create a rule that applies when requested and paste `SKILL.md`. The phase references are then read by their relative links from the package folder.
-4. **Status.** Until a real session confirms points 1 and 2, the README lists Cursor as "documented, not yet verified" (AC-120-03). AC-120-01 needs a real session, so US-120 stays open for Sprint 2.
+4. **Status.** Until a real session confirms points 1 and 2, the README lists Cursor as "documented, not yet verified" (AC-120-03). AC-120-01 needs a real session, so US-120 stays open.
 
 ## Verification still required
 
-The product owner, or anyone with Cursor 2.4 or later, runs this check in Sprint 2. The result is recorded as a behavioural trial (IR-32).
+Anyone with Cursor 2.4 or later can run this check. The result is recorded as a behavioural trial (IR-32).
 
-1. Copy `evals/prototype/software-project-proto` to `.cursor/skills/` in an empty folder and open the folder in Cursor.
+1. Copy the `software-project` folder of the release to `.cursor/skills/` in an empty folder and open the folder in Cursor.
 2. Ask in the agent chat: "app to book padel courts in my club, use software-project-proto".
 3. Expected: the agent restates the idea and asks to confirm, as in [SCR-01](conversation-prototype.md#scr-01--restatement-of-the-idea), and writes no file.
 4. Repeat with the folder in `.agents/skills/` instead, and with a slash command (`/software-project-proto`).

@@ -1,4 +1,4 @@
-# E12 — Review, retrospective and responsible AI use (phase F11)
+# E12 — Review and retrospective (phase F11)
 
 Epic goal: each sprint ends by inspecting the increment and the process, adapting the plan, and recording honestly how AI assistants were used.
 
@@ -56,7 +56,7 @@ Scenario: AC-105-03 Improvement followed up
 
 | Priority | Estimate | Depends on | Phase |
 | --- | --- | --- | --- |
-| Must — transparency and responsibility for generated work | 2 SP — log template and automatic entries | US-06 | All |
+| Won't — removed in 2.0.0: the skill does not log assistant use; returns if users ask for it | 2 SP — log template and automatic entries | US-06 | All |
 
 **As a** developer, **I want** an AI-use log recording for each significant contribution the tool, the purpose, the fragment or artifact produced, how a person reviewed it and an assessment, **so that** I can declare and defend the use of AI in my project.
 

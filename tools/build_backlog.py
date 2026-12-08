@@ -1,4 +1,4 @@
-"""Validate story cards and generate backlog.md, backlog.csv and traceability.md (Sprint 0)."""
+"""Validate the story cards and generate backlog.md, backlog.csv and traceability.md."""
 import csv
 import re
 import sys
@@ -86,6 +86,9 @@ for prefix, fname in REQ_FILES.items():
             continue
         rid = m.group(1)
         req_ids.append(int(m.group(2)))
+        if "Withdrawn in" in line:
+            # A withdrawn requirement keeps its ID, so IDs are never reused, but has no story.
+            continue
         sources = re.findall(r"US-\d+", line)
         if not sources:
             errors.append(f"{rid}: no source story")
@@ -189,12 +192,12 @@ for i, c in enumerate(order, 1):
 # Optional map from story ID to GitHub issue number, written when the issues are created.
 ISSUES_URL = "https://github.com/Daniijs/software-project-skill/issues/"
 issue_map = {}
-map_file = ROOT / "docs" / "planning" / "issue-map.csv"
+map_file = ROOT / "docs" / "requirements" / "issue-map.csv"
 if map_file.exists():
     with map_file.open(encoding="utf-8") as f:
         issue_map = {r["ID"]: r["Issue"] for r in csv.DictReader(f)}
 
-with (ROOT / "docs" / "planning" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
+with (ROOT / "docs" / "requirements" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["ID", "Issue", "Title", "Type", "Epic", "Priority", "Estimate (SP)", "Sprint", "State", "Depends on", "Story", "Acceptance criteria"])
     for c in order:

@@ -6,7 +6,7 @@
 | Date | 2026-12-07 |
 | Decider | Product owner |
 | Affected requirements | NFR-04, NFR-14, NFR-05, NFR-12; US-04, US-05, US-114, US-115, US-125; BR-31 |
-| Supersedes | In part, [v1.3 ADR-001](../history/v1.3-development/adr-001-workflow-and-package.md) (topic references instead of phase references) |
+| Supersedes | In part, [v1.3 ADR-001](https://github.com/Daniijs/software-project-skill/blob/v1.3.0/docs/development/adr-001-workflow-and-package.md) (topic references instead of phase references) |
 
 ## Context
 

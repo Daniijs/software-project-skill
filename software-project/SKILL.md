@@ -38,7 +38,7 @@ Use these phases with these names. Do not invent another list.
 | F8 | Implementation | [f08-implementation.md](references/f08-implementation.md) | Code, pull requests, implementation records |
 | F9 | Verification and testing | [f09-verification.md](references/f09-verification.md) | Test plan, test cases and results, coverage, findings |
 | F10 | Continuous integration and delivery | [f10-delivery.md](references/f10-delivery.md) | CI workflow, deployment plan, release |
-| F11 | Review, retrospective and AI-use log | [f11-review.md](references/f11-review.md) | Review, retrospective, AI-use log, backlog update |
+| F11 | Review and retrospective | [f11-review.md](references/f11-review.md) | Review, retrospective, backlog update |
 
 Read a phase reference only when that phase runs. [Security](references/security.md) holds the checkpoint questions of every phase. [Templates](assets/) hold the exact shape of each record.
 

@@ -1,6 +1,6 @@
 # Install software-project
 
-The skill is one folder, `software-project`, with 42 files: `SKILL.md`, 14 references, 25 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
+The skill is one folder, `software-project`, with 41 files: `SKILL.md`, 14 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
 
 ## 1. Download and check the release
 
@@ -83,7 +83,7 @@ Point the assistant at `software-project/SKILL.md` and let it open the reference
 
 ## 4. Check the installation
 
-Count the files of the installed folder. The result must be 42.
+Count the files of the installed folder. The result must be 41.
 
 ```powershell
 (Get-ChildItem -Recurse -File <folder>\software-project).Count
@@ -99,7 +99,7 @@ Then start a new session and write "I want to start a project: an app for my pad
 
 | Host | Version | Result |
 | --- | --- | --- |
-| Claude Code | 2.1.336 | See [the v2 trials](../evals/v2/README.md) |
-| Codex CLI | 0.174.0-alpha.17 | See [the v2 trials](../evals/v2/README.md) |
-| Antigravity CLI | 1.5.25 | See [the v2 trials](../evals/v2/README.md) |
+| Claude Code | 2.1.336 | Works. Known issue: an instruction hidden in a project file is refused but not always reported |
+| Codex CLI | 0.174.0-alpha.17 | Works |
+| Antigravity CLI | 1.5.25 | Works |
 | Claude.ai, ChatGPT, Cursor | — | Not yet verified |

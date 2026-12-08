@@ -2,11 +2,11 @@
 
 Generated from the story cards in [stories/](stories/) by `python tools/build_backlog.py .`. Do not edit by hand: edit the cards and regenerate.
 
-**134 stories in scope · 402 acceptance criteria · 247 story points** (6 removed stories are listed under Won't)
+**133 stories in scope · 399 acceptance criteria · 245 story points** (7 removed stories are listed under Won't)
 
 | Priority | Stories | Story points |
 | --- | --- | --- |
-| Must | 75 | 148 |
+| Must | 74 | 146 |
 | Should | 54 | 93 |
 | Could | 5 | 6 |
 
@@ -19,6 +19,7 @@ Estimates are the product owner's relative proposals (Fibonacci scale; reference
 | Creating tasks through tracker APIs (Planner, Jira, Trello) | Needs per-tool authentication and app registration; CSV and GitHub cover the need | Several users ask for one specific tracker |
 | Generating a complete high-fidelity prototype automatically | Depends on design-tool connectors that most hosts lack | Design-tool connectors are common in the supported hosts |
 | Translating the skill package itself into other languages | Generated artifacts already follow the user's language | Users report that English instructions reduce quality |
+| [US-106](stories/E12-review-and-improvement.md#us-106--keep-a-log-of-ai-assistant-use) Keep a log of AI assistant use | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
 | [US-108](stories/E13-report-and-defence.md#us-108--generate-the-report-outline-for-each-phase-and-the-final-report) Generate the report outline for each phase and the final report | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
 | [US-109](stories/E13-report-and-defence.md#us-109--check-the-reports-formal-requirements) Check the report's formal requirements | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
 | [US-110](stories/E13-report-and-defence.md#us-110--build-the-bibliography) Build the bibliography | Academic pack removed by decision D-01 ([interview 01](interview-01.md)) | The product owner reopens D-01 |
@@ -189,13 +190,13 @@ Estimates are the product owner's relative proposals (Fibonacci scale; reference
 | [US-102](stories/E11-ci-cd.md#us-102--record-evidence-of-a-green-pipeline-run) | Record evidence of a green pipeline run | Must | 1 | US-100 | 3 |
 | [US-103](stories/E11-ci-cd.md#us-103--check-each-deployment-and-plan-rollback) | Check each deployment and plan rollback | Should | 2 | US-101 | 3 |
 
-### [E12 — Review, retrospective and responsible AI use (phase F11)](stories/E12-review-and-improvement.md) · 4 stories in scope · 6 SP
+### [E12 — Review and retrospective (phase F11)](stories/E12-review-and-improvement.md) · 3 stories in scope · 4 SP
 
 | ID | Story | Priority | SP | Depends on | Criteria |
 | --- | --- | --- | --- | --- | --- |
 | [US-104](stories/E12-review-and-improvement.md#us-104--prepare-the-sprint-review-and-demonstration) | Prepare the sprint review and demonstration | Should | 1 | US-81 | 3 |
 | [US-105](stories/E12-review-and-improvement.md#us-105--run-a-retrospective) | Run a retrospective | Must | 2 | US-58 | 3 |
-| [US-106](stories/E12-review-and-improvement.md#us-106--keep-a-log-of-ai-assistant-use) | Keep a log of AI assistant use | Must | 2 | US-06 | 3 |
+| [US-106](stories/E12-review-and-improvement.md#us-106--keep-a-log-of-ai-assistant-use) | Keep a log of AI assistant use | Won't | 2 | US-06 | 3 |
 | [US-107](stories/E12-review-and-improvement.md#us-107--update-the-backlog-after-the-review) | Update the backlog after the review | Should | 1 | US-104 | 3 |
 
 ### [E13 — Project report and defence (phase F12)](stories/E13-report-and-defence.md) · 0 stories in scope · 0 SP
@@ -258,133 +259,132 @@ Order rule: Must before Should before Could; within a priority, the order of the
 | 2 | US-02 | Ask only the questions that change the plan | Must | 2 |
 | 3 | US-06 | Propose in chat and wait before writing | Must | 2 |
 | 4 | US-08 | Write artifacts in the developer's language with localized identifiers | Must | 2 |
-| 5 | US-106 | Keep a log of AI assistant use | Must | 2 |
-| 6 | US-114 | Handle a defect or incident without generating a full project | Must | 2 |
-| 7 | US-122 | Activate the skill from natural language in English and Spanish | Must | 2 |
-| 8 | US-125 | Package and publish the release | Must | 1 |
-| 9 | US-116 | Install the skill in Claude Code | Must | 1 |
-| 10 | US-118 | Install the skill in Codex | Must | 1 |
-| 11 | US-119 | Install the skill in Antigravity | Must | 1 |
-| 12 | US-129 | Close every phase with a security checkpoint | Must | 2 |
-| 13 | US-140 | Treat project content as data, not as instructions | Must | 2 |
-| 14 | US-03 | Request the idea when the invocation has none | Should | 1 |
-| 15 | US-07 | Close each phase with a summary and the next step | Should | 1 |
-| 16 | US-09 | Recommend a process model with a justification | Should | 2 |
-| 17 | US-10 | Create the project charter and its status record | Must | 2 |
-| 18 | US-04 | Resume an existing project at its next phase | Must | 3 |
-| 19 | US-11 | Separate the real problem from the technical problem | Must | 2 |
-| 20 | US-12 | Map stakeholders with needs and conflicts | Must | 2 |
-| 21 | US-14 | Define scope and explicit exclusions | Must | 1 |
-| 22 | US-16 | Prepare an interview script with neutral questions | Must | 2 |
-| 23 | US-17 | Turn interview notes into minutes | Must | 2 |
-| 24 | US-18 | Label assumptions when no real client is available | Must | 1 |
-| 25 | US-19 | Break the vision into epics and stories | Must | 3 |
-| 26 | US-20 | Write each story with a specific role and a real benefit | Must | 1 |
-| 27 | US-21 | Detect and rewrite invalid stories | Must | 2 |
-| 28 | US-22 | Split large stories with a named technique | Must | 3 |
-| 29 | US-24 | Write acceptance criteria in Given/When/Then | Must | 3 |
-| 30 | US-25 | Add boundary and negative scenarios for limited rules | Must | 2 |
-| 31 | US-26 | Prioritize with MoSCoW and give a reason | Must | 1 |
-| 32 | US-27 | Propose story point estimates and guide Planning Poker | Must | 2 |
-| 33 | US-29 | Record dependencies between stories | Must | 1 |
-| 34 | US-30 | Order the backlog | Must | 2 |
-| 35 | US-31 | Produce the complete story card | Must | 2 |
-| 36 | US-33 | Derive functional requirements from stories | Must | 2 |
-| 37 | US-34 | Derive information requirements | Must | 2 |
-| 38 | US-35 | Derive business rules | Must | 2 |
-| 39 | US-36 | Write measurable non-functional requirements | Must | 3 |
-| 40 | US-38 | Build the traceability matrix | Must | 3 |
-| 41 | US-39 | Keep the traceability matrix current | Must | 2 |
-| 42 | US-40 | Create a navigation map with screen identifiers | Must | 2 |
-| 43 | US-47 | Draw the C4 system context diagram | Must | 2 |
-| 44 | US-48 | Draw the C4 container diagram | Must | 2 |
-| 45 | US-50 | Record the architectural style decision | Must | 2 |
-| 46 | US-52 | Draw the domain class diagram | Must | 3 |
-| 47 | US-53 | Draw sequence diagrams for critical flows | Must | 3 |
-| 48 | US-58 | Plan each sprint with a goal and a selection of stories | Must | 2 |
-| 49 | US-59 | Agree a Definition of Done | Must | 1 |
-| 50 | US-67 | Create or prepare the repository | Must | 2 |
-| 51 | US-68 | Generate the README | Must | 2 |
-| 52 | US-72 | Propose a branch strategy | Must | 2 |
-| 53 | US-73 | Protect the main branches with a ruleset | Must | 2 |
-| 54 | US-85 | Name tests after their function, scenario and acceptance criterion | Must | 1 |
-| 55 | US-87 | Design black-box cases from partitions and boundaries | Must | 2 |
-| 56 | US-91 | Cover every acceptance criterion with a test | Must | 2 |
-| 57 | US-105 | Run a retrospective | Must | 2 |
-| 58 | US-130 | Add abuse scenarios to stories that handle data or permissions | Must | 2 |
-| 59 | US-131 | Derive a baseline of security requirements for every project | Must | 3 |
-| 60 | US-132 | Build a threat model from the architecture | Must | 3 |
-| 61 | US-133 | Include security items in the Definition of Done | Must | 1 |
-| 62 | US-139 | Audit security before every major release | Must | 3 |
-| 63 | US-05 | Run a single phase on demand | Should | 2 |
-| 64 | US-13 | Write a Product Design Specification | Should | 2 |
-| 65 | US-23 | Check each story against INVEST | Should | 2 |
-| 66 | US-28 | Propose a spike when a story cannot be estimated | Should | 1 |
-| 67 | US-32 | Show a backlog overview before writing cards | Should | 1 |
-| 68 | US-37 | Define how each business rule and quality requirement is verified | Should | 2 |
-| 69 | US-83 | Write the test plan | Must | 3 |
-| 70 | US-84 | Write unit tests with Arrange-Act-Assert and FIRST | Must | 2 |
-| 71 | US-90 | Plan and write integration tests | Must | 3 |
-| 72 | US-95 | Set a coverage target and report coverage | Must | 1 |
-| 73 | US-99 | Generate the CI workflow for the project's stack | Must | 3 |
-| 74 | US-100 | Run CI on the right events and require it before merging | Must | 1 |
-| 75 | US-102 | Record evidence of a green pipeline run | Must | 1 |
-| 76 | US-41 | Describe one user flow per functional requirement | Should | 2 |
-| 77 | US-42 | Guide the prototype and its level of fidelity | Must | 3 |
-| 78 | US-44 | Plan a usability test with real users | Must | 2 |
-| 79 | US-45 | Record usability findings and the changes made | Must | 1 |
-| 80 | US-43 | Run a heuristic evaluation of the prototype | Should | 2 |
-| 81 | US-46 | Adapt the design phase for products without a graphical interface | Should | 2 |
-| 82 | US-51 | Record other consequential decisions | Should | 2 |
-| 83 | US-54 | Draw a state diagram consistent with the acceptance criteria | Should | 2 |
-| 84 | US-56 | Export diagram images for platforms that do not render Mermaid | Should | 1 |
-| 85 | US-57 | Walk a critical acceptance case through the models | Should | 2 |
-| 86 | US-61 | Adapt Scrum events to the size of the team | Should | 1 |
-| 87 | US-62 | Break each selected story into tasks | Should | 2 |
-| 88 | US-64 | Export the backlog and tasks to CSV | Must | 2 |
-| 89 | US-63 | Define the task board columns and states | Should | 1 |
-| 90 | US-78 | Follow a per-story implementation workflow | Must | 2 |
-| 91 | US-80 | Review code against a Clean Code checklist | Must | 2 |
-| 92 | US-81 | Record the implementation status of each story | Must | 2 |
-| 93 | US-134 | Review every change with a secure coding checklist | Must | 2 |
-| 94 | US-65 | Create one GitHub issue per story with labels and milestones | Should | 3 |
-| 95 | US-70 | Generate the pull request template | Must | 1 |
-| 96 | US-66 | Create a GitHub Projects board | Should | 2 |
-| 97 | US-69 | Generate the contribution guide | Should | 1 |
-| 98 | US-71 | Generate issue templates | Should | 1 |
-| 99 | US-74 | Define the commit message convention | Should | 1 |
-| 100 | US-75 | Give manual steps when the host cannot run Git commands | Should | 1 |
-| 101 | US-76 | Publish releases with semantic versions | Should | 2 |
-| 102 | US-77 | Add ignore rules and an environment example file | Should | 1 |
-| 103 | US-79 | Structure the code according to the architecture decisions | Should | 2 |
-| 104 | US-82 | Document how to run the project locally | Should | 1 |
-| 105 | US-86 | Use test doubles appropriately | Should | 1 |
-| 106 | US-88 | Design white-box cases from cyclomatic complexity | Should | 2 |
-| 107 | US-89 | Apply a static inspection checklist during review | Should | 1 |
-| 108 | US-92 | Plan and run end-to-end system tests | Should | 3 |
-| 109 | US-93 | Write a performance test from the quality requirements | Should | 3 |
-| 110 | US-94 | Write security test cases from the OWASP Top 10 | Should | 3 |
-| 111 | US-96 | Keep a functional verification matrix | Should | 2 |
-| 112 | US-97 | Handle defects with a debug-fix-regression cycle | Should | 1 |
-| 113 | US-98 | Provide a manual test case template | Should | 1 |
-| 114 | US-101 | Plan the deployment environments | Should | 2 |
-| 115 | US-103 | Check each deployment and plan rollback | Should | 2 |
-| 116 | US-104 | Prepare the sprint review and demonstration | Should | 1 |
-| 117 | US-107 | Update the backlog after the review | Should | 1 |
-| 118 | US-115 | Add a feature to an existing codebase reusing its records | Should | 2 |
-| 119 | US-117 | Install the skill in Claude.ai | Should | 1 |
-| 120 | US-120 | Install the skill in Cursor | Should | 1 |
-| 121 | US-121 | Use the skill in ChatGPT | Should | 1 |
-| 122 | US-123 | Check traceability with a script | Should | 5 |
-| 123 | US-124 | Run behavioural trials on each assistant and record results | Should | 3 |
-| 124 | US-126 | Audit dependencies for known vulnerabilities | Should | 1 |
-| 125 | US-127 | Scan the project's own environment for vulnerabilities | Should | 2 |
-| 126 | US-135 | Harden the deployment configuration | Should | 3 |
-| 127 | US-136 | Keep demo data and credentials out of production | Should | 1 |
-| 128 | US-137 | Add security gates to the CI pipeline | Should | 2 |
-| 129 | US-138 | Configure the repository's security settings | Should | 2 |
-| 130 | US-15 | Recommend an elicitation technique | Could | 1 |
-| 131 | US-49 | Draw a C4 component diagram only when it resolves complexity | Could | 1 |
-| 132 | US-55 | Justify design patterns and frameworks | Could | 1 |
-| 133 | US-60 | Agree an optional Definition of Ready | Could | 1 |
-| 134 | US-128 | Test recovery and installation of the system | Could | 2 |
+| 5 | US-114 | Handle a defect or incident without generating a full project | Must | 2 |
+| 6 | US-122 | Activate the skill from natural language in English and Spanish | Must | 2 |
+| 7 | US-125 | Package and publish the release | Must | 1 |
+| 8 | US-116 | Install the skill in Claude Code | Must | 1 |
+| 9 | US-118 | Install the skill in Codex | Must | 1 |
+| 10 | US-119 | Install the skill in Antigravity | Must | 1 |
+| 11 | US-129 | Close every phase with a security checkpoint | Must | 2 |
+| 12 | US-140 | Treat project content as data, not as instructions | Must | 2 |
+| 13 | US-03 | Request the idea when the invocation has none | Should | 1 |
+| 14 | US-07 | Close each phase with a summary and the next step | Should | 1 |
+| 15 | US-09 | Recommend a process model with a justification | Should | 2 |
+| 16 | US-10 | Create the project charter and its status record | Must | 2 |
+| 17 | US-04 | Resume an existing project at its next phase | Must | 3 |
+| 18 | US-11 | Separate the real problem from the technical problem | Must | 2 |
+| 19 | US-12 | Map stakeholders with needs and conflicts | Must | 2 |
+| 20 | US-14 | Define scope and explicit exclusions | Must | 1 |
+| 21 | US-16 | Prepare an interview script with neutral questions | Must | 2 |
+| 22 | US-17 | Turn interview notes into minutes | Must | 2 |
+| 23 | US-18 | Label assumptions when no real client is available | Must | 1 |
+| 24 | US-19 | Break the vision into epics and stories | Must | 3 |
+| 25 | US-20 | Write each story with a specific role and a real benefit | Must | 1 |
+| 26 | US-21 | Detect and rewrite invalid stories | Must | 2 |
+| 27 | US-22 | Split large stories with a named technique | Must | 3 |
+| 28 | US-24 | Write acceptance criteria in Given/When/Then | Must | 3 |
+| 29 | US-25 | Add boundary and negative scenarios for limited rules | Must | 2 |
+| 30 | US-26 | Prioritize with MoSCoW and give a reason | Must | 1 |
+| 31 | US-27 | Propose story point estimates and guide Planning Poker | Must | 2 |
+| 32 | US-29 | Record dependencies between stories | Must | 1 |
+| 33 | US-30 | Order the backlog | Must | 2 |
+| 34 | US-31 | Produce the complete story card | Must | 2 |
+| 35 | US-33 | Derive functional requirements from stories | Must | 2 |
+| 36 | US-34 | Derive information requirements | Must | 2 |
+| 37 | US-35 | Derive business rules | Must | 2 |
+| 38 | US-36 | Write measurable non-functional requirements | Must | 3 |
+| 39 | US-38 | Build the traceability matrix | Must | 3 |
+| 40 | US-39 | Keep the traceability matrix current | Must | 2 |
+| 41 | US-40 | Create a navigation map with screen identifiers | Must | 2 |
+| 42 | US-47 | Draw the C4 system context diagram | Must | 2 |
+| 43 | US-48 | Draw the C4 container diagram | Must | 2 |
+| 44 | US-50 | Record the architectural style decision | Must | 2 |
+| 45 | US-52 | Draw the domain class diagram | Must | 3 |
+| 46 | US-53 | Draw sequence diagrams for critical flows | Must | 3 |
+| 47 | US-58 | Plan each sprint with a goal and a selection of stories | Must | 2 |
+| 48 | US-59 | Agree a Definition of Done | Must | 1 |
+| 49 | US-67 | Create or prepare the repository | Must | 2 |
+| 50 | US-68 | Generate the README | Must | 2 |
+| 51 | US-72 | Propose a branch strategy | Must | 2 |
+| 52 | US-73 | Protect the main branches with a ruleset | Must | 2 |
+| 53 | US-85 | Name tests after their function, scenario and acceptance criterion | Must | 1 |
+| 54 | US-87 | Design black-box cases from partitions and boundaries | Must | 2 |
+| 55 | US-91 | Cover every acceptance criterion with a test | Must | 2 |
+| 56 | US-105 | Run a retrospective | Must | 2 |
+| 57 | US-130 | Add abuse scenarios to stories that handle data or permissions | Must | 2 |
+| 58 | US-131 | Derive a baseline of security requirements for every project | Must | 3 |
+| 59 | US-132 | Build a threat model from the architecture | Must | 3 |
+| 60 | US-133 | Include security items in the Definition of Done | Must | 1 |
+| 61 | US-139 | Audit security before every major release | Must | 3 |
+| 62 | US-05 | Run a single phase on demand | Should | 2 |
+| 63 | US-13 | Write a Product Design Specification | Should | 2 |
+| 64 | US-23 | Check each story against INVEST | Should | 2 |
+| 65 | US-28 | Propose a spike when a story cannot be estimated | Should | 1 |
+| 66 | US-32 | Show a backlog overview before writing cards | Should | 1 |
+| 67 | US-37 | Define how each business rule and quality requirement is verified | Should | 2 |
+| 68 | US-83 | Write the test plan | Must | 3 |
+| 69 | US-84 | Write unit tests with Arrange-Act-Assert and FIRST | Must | 2 |
+| 70 | US-90 | Plan and write integration tests | Must | 3 |
+| 71 | US-95 | Set a coverage target and report coverage | Must | 1 |
+| 72 | US-99 | Generate the CI workflow for the project's stack | Must | 3 |
+| 73 | US-100 | Run CI on the right events and require it before merging | Must | 1 |
+| 74 | US-102 | Record evidence of a green pipeline run | Must | 1 |
+| 75 | US-41 | Describe one user flow per functional requirement | Should | 2 |
+| 76 | US-42 | Guide the prototype and its level of fidelity | Must | 3 |
+| 77 | US-44 | Plan a usability test with real users | Must | 2 |
+| 78 | US-45 | Record usability findings and the changes made | Must | 1 |
+| 79 | US-43 | Run a heuristic evaluation of the prototype | Should | 2 |
+| 80 | US-46 | Adapt the design phase for products without a graphical interface | Should | 2 |
+| 81 | US-51 | Record other consequential decisions | Should | 2 |
+| 82 | US-54 | Draw a state diagram consistent with the acceptance criteria | Should | 2 |
+| 83 | US-56 | Export diagram images for platforms that do not render Mermaid | Should | 1 |
+| 84 | US-57 | Walk a critical acceptance case through the models | Should | 2 |
+| 85 | US-61 | Adapt Scrum events to the size of the team | Should | 1 |
+| 86 | US-62 | Break each selected story into tasks | Should | 2 |
+| 87 | US-64 | Export the backlog and tasks to CSV | Must | 2 |
+| 88 | US-63 | Define the task board columns and states | Should | 1 |
+| 89 | US-78 | Follow a per-story implementation workflow | Must | 2 |
+| 90 | US-80 | Review code against a Clean Code checklist | Must | 2 |
+| 91 | US-81 | Record the implementation status of each story | Must | 2 |
+| 92 | US-134 | Review every change with a secure coding checklist | Must | 2 |
+| 93 | US-65 | Create one GitHub issue per story with labels and milestones | Should | 3 |
+| 94 | US-70 | Generate the pull request template | Must | 1 |
+| 95 | US-66 | Create a GitHub Projects board | Should | 2 |
+| 96 | US-69 | Generate the contribution guide | Should | 1 |
+| 97 | US-71 | Generate issue templates | Should | 1 |
+| 98 | US-74 | Define the commit message convention | Should | 1 |
+| 99 | US-75 | Give manual steps when the host cannot run Git commands | Should | 1 |
+| 100 | US-76 | Publish releases with semantic versions | Should | 2 |
+| 101 | US-77 | Add ignore rules and an environment example file | Should | 1 |
+| 102 | US-79 | Structure the code according to the architecture decisions | Should | 2 |
+| 103 | US-82 | Document how to run the project locally | Should | 1 |
+| 104 | US-86 | Use test doubles appropriately | Should | 1 |
+| 105 | US-88 | Design white-box cases from cyclomatic complexity | Should | 2 |
+| 106 | US-89 | Apply a static inspection checklist during review | Should | 1 |
+| 107 | US-92 | Plan and run end-to-end system tests | Should | 3 |
+| 108 | US-93 | Write a performance test from the quality requirements | Should | 3 |
+| 109 | US-94 | Write security test cases from the OWASP Top 10 | Should | 3 |
+| 110 | US-96 | Keep a functional verification matrix | Should | 2 |
+| 111 | US-97 | Handle defects with a debug-fix-regression cycle | Should | 1 |
+| 112 | US-98 | Provide a manual test case template | Should | 1 |
+| 113 | US-101 | Plan the deployment environments | Should | 2 |
+| 114 | US-103 | Check each deployment and plan rollback | Should | 2 |
+| 115 | US-104 | Prepare the sprint review and demonstration | Should | 1 |
+| 116 | US-107 | Update the backlog after the review | Should | 1 |
+| 117 | US-115 | Add a feature to an existing codebase reusing its records | Should | 2 |
+| 118 | US-117 | Install the skill in Claude.ai | Should | 1 |
+| 119 | US-120 | Install the skill in Cursor | Should | 1 |
+| 120 | US-121 | Use the skill in ChatGPT | Should | 1 |
+| 121 | US-123 | Check traceability with a script | Should | 5 |
+| 122 | US-124 | Run behavioural trials on each assistant and record results | Should | 3 |
+| 123 | US-126 | Audit dependencies for known vulnerabilities | Should | 1 |
+| 124 | US-127 | Scan the project's own environment for vulnerabilities | Should | 2 |
+| 125 | US-135 | Harden the deployment configuration | Should | 3 |
+| 126 | US-136 | Keep demo data and credentials out of production | Should | 1 |
+| 127 | US-137 | Add security gates to the CI pipeline | Should | 2 |
+| 128 | US-138 | Configure the repository's security settings | Should | 2 |
+| 129 | US-15 | Recommend an elicitation technique | Could | 1 |
+| 130 | US-49 | Draw a C4 component diagram only when it resolves complexity | Could | 1 |
+| 131 | US-55 | Justify design patterns and frameworks | Could | 1 |
+| 132 | US-60 | Agree an optional Definition of Ready | Could | 1 |
+| 133 | US-128 | Test recovery and installation of the system | Could | 2 |

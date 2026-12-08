@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Product | `software-project`, a portable Agent Skill |
-| Version under development | 2.0.0 (previous release: [v1.3.0](history/v1.3-development/product.md)) |
+| Version | 2.0.0 (previous release: [v1.3.0](https://github.com/Daniijs/software-project-skill/releases/tag/v1.3.0)) |
 | Product owner | Daniel (repository owner) |
-| Developers | Daniel, assisted by AI coding assistants under his review |
+| Developers | Daniel |
 | Scrum Master | Not assigned. Solo project: Daniel applies the process himself |
 | Deadline | None. Each sprint is one project phase and ends when its goal and Definition of Done are met |
 | Documentation | Markdown in this repository (Docs-as-Code), in English |
@@ -21,10 +21,10 @@ A developer can do this from Claude Code, Claude.ai, Codex, Antigravity, Cursor 
 
 - **Requirements:** user stories with Given/When/Then criteria, classified requirements and traceability.
 - **Delivery:** a phase plan, task tracking, the Git repository, design and architecture records.
-- **Quality:** tests at every level, a CI pipeline, a retrospective and an AI-use log.
+- **Quality:** tests at every level, a CI pipeline, a sprint review and a retrospective.
 - **Security by design:** risks reviewed in every phase, not only before release.
 
-Each artifact can be defended line by line, and no external change happens without explicit confirmation.
+No external change happens without explicit confirmation.
 
 ## Process model
 
@@ -32,8 +32,7 @@ Scrum, adapted to one developer. The requirements of the skill will change as it
 
 Adaptations for a solo project:
 
-- No Daily Scrum. Progress is inspected at the end of each working session and recorded in the phase plan.
-- Review and retrospective are solo reflections and are labelled as such.
+- No Daily Scrum. Progress is inspected at the end of each working session.
 - Story points are relative estimates by the product owner. No velocity is claimed until a sprint has finished.
 
 ## Phases (sprints)
@@ -42,9 +41,9 @@ Adaptations for a solo project:
 | --- | --- | --- |
 | Sprint 0 — Requirements and setup | Know exactly what the skill must do | Problem analysis, interview minutes, exhaustive product backlog with acceptance criteria, task tracking, branch setup |
 | Sprint 1 — Design | Decide how the skill is structured and how each story is verified | Requirements classified into FR/IR/BR/NFR, traceability matrix, C4 model, ADRs, domain and interaction models, conversation prototype and its usability test across assistants |
-| Sprint 2 — Implementation and CI | Deliver the skill and prove it works | SKILL.md, references, templates, scripts, tests, CI workflow, behavioural tests on each assistant, release 2.0.0, retrospective and AI-use log |
+| Sprint 2 — Implementation and CI | Deliver the skill and prove it works | SKILL.md, references, templates, scripts, tests, CI workflow, behavioural tests on each assistant, release 2.0.0 |
 
-The detailed plan of each sprint is in [planning/phases.md](planning/phases.md).
+Sprint tasks and their state are tracked in the [GitHub project](https://github.com/users/Daniijs/projects/2).
 
 ## Working agreements
 

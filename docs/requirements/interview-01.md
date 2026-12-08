@@ -30,7 +30,7 @@
 5. Behavioural and usability trials are run by the product owner on each assistant. Results are recorded only when observed.
 6. The backlog was rewritten into specific stories. The 22 proposed stories became 128, grouped into 15 epics.
 7. Follow-up answer to question 6 (same day): option (b). The skill applies the full engineering method and drops the academic report, defence and rubric pack. Course-specific vocabulary in criteria was generalised to clients and organisations.
-8. Follow-up question from the product owner (same day): is security always taken into account, as decided in the Nexus AI Start-Stop-Continue? Answer: only partially. Epic E16 was added and approved ("Sí, escríbela").
+8. Follow-up question from the product owner (same day): is security always taken into account, as decided in an earlier project retrospective? Answer: only partially. Epic E16 was added and approved ("Sí, escríbela").
 
 ## Open decisions
 

@@ -9,7 +9,7 @@
 
 ## Context
 
-In the Nexus AI project, security work was concentrated at the end, as an audit before release. Its retrospective decided that security must be considered from the start. Sprint 0 found the same pattern in this backlog. Security appeared in 20 stories, but real security work sat only in testing. Epic E16 was added in response.
+In earlier projects guided without this skill, security work was concentrated at the end, as an audit before release. The first backlog review found the same pattern in this backlog. Security appeared in 20 stories, but real security work sat only in testing. Epic E16 was added in response.
 
 The skill itself is also exposed. It reads untrusted text all the time: READMEs, issues, web pages and tool output. It acts through a host that can write files, run commands and call GitHub. Text planted in a project could try to make the assistant push code, leak a secret or skip a confirmation.
 

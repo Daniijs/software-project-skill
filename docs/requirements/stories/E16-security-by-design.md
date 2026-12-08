@@ -2,7 +2,7 @@
 
 Epic goal: security is considered in every phase, from the first story to each release, instead of arriving as a late audit.
 
-Origin: the product owner's retrospective of Nexus AI. Its Start item was "a systematic security audit before every major release", and its Stop item was "no placeholder passwords in seed data when testing production". The late audit of that project (D8) found 17 problems that earlier phases could have prevented, such as server-side request forgery, cross-site request forgery, a ZIP bomb in uploads, sessions that could not be revoked, permissive CORS and missing security headers.
+Origin: the retrospective of an earlier project. Its Start item was "a systematic security audit before every major release", and its Stop item was "no placeholder passwords in seed data when testing production". The late audit of that project (D8) found 17 problems that earlier phases could have prevented, such as server-side request forgery, cross-site request forgery, a ZIP bomb in uploads, sessions that could not be revoked, permissive CORS and missing security headers.
 
 ## US-129 — Close every phase with a security checkpoint
 
@@ -184,7 +184,7 @@ Scenario: AC-135-03 Public database interface
 
 | Priority | Estimate | Depends on | Phase |
 | --- | --- | --- | --- |
-| Should — Stop item of the Nexus retrospective | 1 SP — seed and credential rules | US-77 | F10 |
+| Should — Stop item of an earlier retrospective | 1 SP — seed and credential rules | US-77 | F10 |
 
 **As a** developer, **I want** demo and test seed data separated from production, and production accounts created with credentials supplied at deployment time, **so that** placeholder passwords never reach a live system.
 
@@ -259,7 +259,7 @@ Scenario: AC-138-03 No confirmation
 
 | Priority | Estimate | Depends on | Phase |
 | --- | --- | --- | --- |
-| Must — Start item of the Nexus retrospective | 3 SP — audit procedure and findings register | US-131, US-132 | F9 |
+| Must — Start item of an earlier retrospective | 3 SP — audit procedure and findings register | US-131, US-132 | F9 |
 
 **As a** product owner, **I want** a security audit before each major release that reuses the threat model, the security tests, the dependency audit and the scan, and records each finding with ID, category, severity, status and the regression test that proves its fix, **so that** no major release ships with known high or critical problems.
 
