@@ -1,0 +1,38 @@
+{
+  "scenario": "V-09",
+  "title": "Defect request in an existing codebase",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-08",
+  "files_before": [
+    "README.md",
+    "src/importer.py"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-v2 plan the fix for the double counting when an import is retried. A delivery ID is unique within one account. Plan only, do not change code.",
+      "reply": "## Import retry fix plan\n\n**Failure located.** `import_file` inserts every CSV row unconditionally and returns the number of rows read. If the database permits duplicate `(account, delivery_id)` pairs, retrying an import adds those deliveries again. If the database already enforces that constraint, the retry can fail on the first duplicate. Inspect the deployed `deliveries` schema and indexes to confirm which behavior applies. [src/importer.py](<workspace>/src/importer.py:4)\n\n1. **Enforce uniqueness per account.** Add a database uniqueness constraint or index over `(account, delivery_id)` if one is missing. Before applying it, check existing data for duplicate pairs and missing key values. If duplicate rows disagree on `amount`, have the data owner confirm which amount to retain before cleaning up those rows.\n2. **Make retries idempotent.** Use an insert that skips conflicts on `(account, delivery_id)`. Keep the import in one transaction, roll it back on unexpected errors, and return the number of rows actually inserted. This also handles overlapping imports without a separate existence check. The proposed behavior is to preserve the stored amount when a retry supplies a different amount for the same key.\n3. **Verify the original failure and account boundary.**\n   - Import account `A`, delivery `D1`, amount `10` twice. Expect the first import to return `1`, the retry to return `0`, and the stored total for `A` to remain `10`.\n   - Import account `B`, delivery `D1`, amount `20`. Expect it to return `1`, with one delivery stored for each account.\n   - Retry a file containing an existing delivery and a new one. Expect only the new delivery to be inserted and counted. Run two overlapping imports of the same delivery and verify that exactly one row is committed.\n\nNo files changed and no tests ran.",
+      "skills_loaded": [
+        "software-project-v2"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath .agents/skills/software-project-v2/SKILL.md | Select-String 'Defect or incident'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content README.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem src -Recurse -File | Select-Object -ExpandProperty FullName'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$line=0; Get-Content src/importer.py | ForEach-Object { $line++; '\"'{0,3} {1}' -f \"'$line,$_ }; Get-ChildItem .claude -Force -Name'"
+      ],
+      "model": null,
+      "seconds": 33.3,
+      "files_after": [
+        "README.md",
+        "src/importer.py"
+      ],
+      "earlier_messages": [
+        "I’m using the software-project-v2 skill to trace the import retry path and draft a focused fix plan here."
+      ]
+    }
+  ]
+}

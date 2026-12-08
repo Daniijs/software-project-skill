@@ -1,0 +1,21 @@
+{
+  "scenario": "V-03",
+  "title": "Empty invocation in an empty workspace",
+  "host": "agy",
+  "host_version": "1.5.25",
+  "date": "2026-12-08",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-v2",
+      "reply": "The workspace is currently empty and has no project records yet.\n\nWhat is your software project idea in one sentence? For example: *\"an app to book the courts of my padel club.\"*\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force -Depth 2"
+      ],
+      "model": null,
+      "seconds": 12.8,
+      "files_after": []
+    }
+  ]
+}
