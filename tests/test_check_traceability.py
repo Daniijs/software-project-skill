@@ -180,6 +180,8 @@ class RobustnessTests(ProjectTestCase):
     def test_collect_files_ignored_folders_not_read(self):
         self.write("node_modules/pkg/readme.md", "## US-01 — A\n")
         self.write(".git/info.md", "## US-02 — B\n")
+        self.write(".agents/skills/software-project/assets/story.md", "## US-03 — Template\n")
+        self.write(".claude/skills/x/SKILL.md", "[a](missing.md)\n")
         files, _ = checker.collect_files(self.root)
         self.assertEqual(files, [])
 

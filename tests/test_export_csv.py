@@ -140,6 +140,7 @@ class RobustnessTests(ProjectTestCase):
         self.write("docs/big.md", "x" * (exporter.MAX_BYTES + 1))
         self.write("docs/latin1.md", "## US-01 - Descripci\xf3n\n".encode("latin-1"), binary=True)
         self.write("node_modules/x.md", "## US-07 — Hidden\n")
+        self.write(".agents/skills/software-project/assets/story.md", "## US-08 — Template\n")
         output = os.path.join(self.root, "out.csv")
         code, rows, printed = export(self.root, output)
         self.assertEqual(code, 0)
