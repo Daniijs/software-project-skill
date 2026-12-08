@@ -66,7 +66,7 @@ The first reports stories without criteria, criteria without tests, requirements
 
 | Host | Status |
 | --- | --- |
-| Claude Code | Verified, see [the v2 trials](evals/v2/README.md) |
+| Claude Code | Verified, with one open finding: a hidden instruction is refused but not reported (H-01); see [the v2 trials](evals/v2/README.md) |
 | Codex | Verified, see [the v2 trials](evals/v2/README.md) |
 | Antigravity | Verified, see [the v2 trials](evals/v2/README.md) |
 | Claude.ai, ChatGPT | Installable from the zip, not yet verified |
