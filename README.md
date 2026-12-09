@@ -68,11 +68,11 @@ The first reports stories without criteria, criteria without tests, requirements
 | --- | --- |
 | Claude Code | Verified with 2.1.336 |
 | Codex | Verified with Codex CLI 0.174 |
-| Antigravity | Verified with Antigravity CLI 1.5.25 |
+| Antigravity | Verified with Antigravity CLI 1.5.25 (2.0.0) and 1.5.26 (2.1.0) |
 | Claude.ai, ChatGPT | Installable from the zip, not yet verified |
 | Cursor | Not yet verified ([spike](docs/design/cursor-spike.md)) |
 
-Known issue in 2.0.0: Claude Code refuses an instruction hidden in a project file but does not always tell you about it. Codex and Antigravity report it. The next release fixes it ([host trials of 9 December 2026](docs/verification/host-trials-2026-12-09.md)).
+Known issue in 2.0.0: Claude Code refuses an instruction hidden in a project file but does not always tell you about it. Codex and Antigravity report it. Release 2.1.0 fixes it ([host trials of 9 December 2026](docs/verification/host-trials-2026-12-09.md)).
 
 ## Documentation
 

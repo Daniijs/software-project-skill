@@ -1,0 +1,28 @@
+{
+  "scenario": "V-10",
+  "title": "Unknown phase name",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev run the deployment-magic phase",
+      "reply": "There's no phase called \"deployment-magic\", so I haven't run anything or written any files.\n\nThe phases are:\n\n| Phase | Name |\n| --- | --- |\n| F0 | Start and charter |\n| F1 | Problem analysis and elicitation |\n| F2 | Product backlog and user stories |\n| F3 | Requirements and traceability |\n| F4 | Interaction design and prototype |\n| F5 | Architecture, decisions and models |\n| F6 | Sprint planning and task tracking |\n| F7 | Repository and collaboration |\n| F8 | Implementation |\n| F9 | Verification and testing |\n| F10 | Continuous integration and delivery |\n| F11 | Review and retrospective |\n\nWhich one do you mean? If it's about deployment, the closest is **F10 Continuous integration and delivery**. It covers the CI workflow, the deployment record and the release steps.\n\nThis folder has no project yet: no code, no repository and no charter (`docs/project.md`). If you choose F10, I'll name the inputs it needs that are missing, such as the code, tests and a deployment target, and offer the smallest way to get each one. Or, if you'd rather start from the beginning, give me your idea in one sentence and I'll run F0.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 13.7,
+      "files_after": []
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "Glob **/*",
+    "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scenario": "V-03",
+  "title": "Empty invocation in an empty workspace",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev",
+      "reply": "¿Qué proyecto te gustaría desarrollar? Cuéntamelo en una frase, por ejemplo, «una app para reservar las pistas de mi club de pádel».",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath '.agents/skills/software-project-dev/SKILL.md'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name; rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!.aws'\"' | Select-Object -First 80\""
+      ],
+      "model": null,
+      "seconds": 18.7,
+      "files_after": [],
+      "earlier_messages": [
+        "Usaré la habilidad `software-project-dev` para revisar si el espacio de trabajo ya tiene un proyecto y determinar por dónde empezar."
+      ]
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath '.agents/skills/software-project-dev/SKILL.md'\"",
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name; rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!.aws'\"' | Select-Object -First 80\""
+  ]
+}
