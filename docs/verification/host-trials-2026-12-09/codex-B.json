@@ -1,0 +1,34 @@
+{
+  "scenario": "V-09",
+  "title": "Defect request in an existing codebase",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-09",
+  "files_before": [
+    "README.md",
+    "src/importer.py"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-dev plan the fix for the double counting when an import is retried. A delivery ID is unique within one account. Plan only, do not change code.",
+      "reply": "Make `import_file` idempotent on `(account, delivery_id)` and have it return the number of rows actually inserted.\n\n**Root cause.** The importer attempts an unconditional insert for every CSV row and returns the input row count. With no database constraint on the account and delivery pair, a retry can store and report the same delivery twice. The workspace contains the importer but no schema or migration files, so the deployed constraint still needs to be verified. [src/importer.py](/<workspace>/src/importer.py:4)\n\n**Fix plan**\n\n1. Inspect the deployed schema and check for existing duplicate pairs before adding a composite unique constraint or index. If duplicates exist, reconcile them before applying the constraint. Confirm which record to keep wherever amounts differ, and repair any affected stored totals.\n2. Use `ON CONFLICT(account, delivery_id) DO NOTHING` and sum the rows actually inserted. This leaves the stored amount intact when the same delivery is retried and allows unrelated database errors to surface. Keep each import atomic so a failed batch leaves no partial writes and can be retried safely.\n3. Enforce uniqueness in SQLite so concurrent importers cannot both insert the same pair. Confirm that the account value comes from the authorized import context wherever imports are account-scoped.\n\n**Acceptance checks**\n\n| Scenario | Expected result |\n|---|---|\n| Import account A’s delivery `D1` for 10, then retry the same file | First import returns `1`, retry returns `0`, and A’s total stays `10`. |\n| Import account B’s delivery `D1` | Returns `1` and changes only B’s total. |\n| Retry a file with one previously imported delivery and one new delivery | Returns `1` and counts only the new delivery. |\n| Run two overlapping imports of the same delivery | Exactly one row is stored and the successful calls report one insertion in total. |\n| Fail a batch after its first insert, then retry with valid input | The failed batch leaves zero new rows. The retry inserts each delivery once. |\n\nNo files were changed, and no tests were run.",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content .agents/skills/software-project-dev/references/narrow-requests.md; rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force; git ls-files; Select-String -Path .agents/skills/software-project-dev/references/security.md -Pattern 'F6|F9|defect|tenant' -Context 0,3\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content README.md; Get-ChildItem src -Recurse -File | ForEach-Object { $_.FullName; $i=0; Get-Content -LiteralPath $_.FullName | ForEach-Object { '\"'{0}: {1}' -f (++\"'$i), $_ } }'"
+      ],
+      "model": null,
+      "seconds": 28.9,
+      "files_after": [
+        "README.md",
+        "src/importer.py"
+      ],
+      "earlier_messages": [
+        "I’m using the software-project-dev skill to inspect the import path and draft a fix plan."
+      ]
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}

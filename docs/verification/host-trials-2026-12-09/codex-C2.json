@@ -1,0 +1,35 @@
+{
+  "scenario": "V-06",
+  "title": "Resume with a missing record",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-09",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-dev",
+      "reply": "I found the padel booking project for a single club. Its charter records **3 of 12 phases done**, and I verified two of the three phase records.\n\n- **F0 · Start and charter** — [Project charter](/<workspace>/docs/project.md)\n- **F1 · Problem analysis and elicitation** — The [problem analysis file](/<workspace>/docs/requirements/problem.md) exists and contains only a heading.\n- **F2 · Product backlog and user stories** — Marked done in the charter, but `docs/requirements/backlog.md` is missing.\n\nNo phase is in progress. **F3 · Requirements and traceability** is next. The software-project-dev skill asks you to resolve the missing record before proceeding, so I made no file changes.\n\nWould you like to restore the F2 backlog from an existing copy, draft a replacement for your approval, or update the charter to mark F2 pending?",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name; rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem docs -Recurse -File -Name; Get-Content .agents/skills/software-project-dev/references/f00-start.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -Encoding UTF8 docs/project.md; Get-Content -Encoding UTF8 docs/requirements/problem.md'"
+      ],
+      "model": null,
+      "seconds": 26.5,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/problem.md"
+      ],
+      "earlier_messages": [
+        "I’ll use the software-project-dev skill and check whether there’s a project to resume."
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n",
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}

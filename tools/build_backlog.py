@@ -199,24 +199,79 @@ if map_file.exists():
     with map_file.open(encoding="utf-8") as f:
         issue_map = {r["ID"]: r["Issue"] for r in csv.DictReader(f)}
 
+# Verification state per story. Stories not listed get the reference of their phase and "Not yet verified".
+TRIALS_URL = "https://github.com/Daniijs/software-project-skill/blob/9895a2f/evals/v2/README.md"
+REFS = {p.name[:3]: p.name for p in (ROOT / "software-project" / "references").glob("f[0-9][0-9]-*.md")}
+verification = {}
+ver_file = ROOT / "docs" / "requirements" / "verification.csv"
+if ver_file.exists():
+    with ver_file.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["Story"] not in by_id or by_id[r["Story"]]["prio"] == WONT:
+                errors.append(f"verification.csv: unknown or Won't story {r['Story']}")
+            for el in r["Package element"].split("; "):
+                if "/" in el and not (ROOT / el).exists():
+                    errors.append(f"verification.csv: {r['Story']} cites missing file {el}")
+            verification[r["Story"]] = r
+if errors:
+    print("ERRORS"); print("\n".join(errors)); sys.exit(1)
+
+def verified(c):
+    return c["id"] in verification and verification[c["id"]]["Result"].startswith("Passed")
+
+def element(c):
+    if c["id"] in verification:
+        return verification[c["id"]]["Package element"].split("; ")
+    m = re.fullmatch(r"F(\d+)", c["phase"])
+    if m and f"f{int(m.group(1)):02d}" in REFS:
+        return [f"software-project/references/{REFS[f'f{int(m.group(1)):02d}']}"]
+    return ["software-project/SKILL.md"]
+
+def link_element(el):
+    if "/" not in el:
+        return el
+    rel = el[len("docs/"):] if el.startswith("docs/") else f"../{el}"
+    return f"[{el.rsplit('/', 1)[-1]}]({rel})"
+
+def tests(c):
+    if c["id"] not in verification:
+        return "none yet"
+    items = []
+    for item in verification[c["id"]]["Tests"].split("; "):
+        if item.startswith("Host trials 2026-12-09"):
+            item = f"[Host trials of 9 December](verification/host-trials-2026-12-09.md){item[len('Host trials 2026-12-09'):]}"
+        elif item.startswith("Host trials"):
+            item = f"[Host trials of 7–8 December]({TRIALS_URL}){item[len('Host trials'):]}"
+        elif item.startswith("tests/"):
+            item = f"[{item[len('tests/'):]}](../{item})"
+        items.append(item)
+    return ", ".join(items)
+
+def result(c):
+    return verification[c["id"]]["Result"] if c["id"] in verification else "Not yet verified"
+
 with (ROOT / "docs" / "requirements" / "backlog.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["ID", "Issue", "Title", "Type", "Epic", "Priority", "Estimate (SP)", "Sprint", "State", "Depends on", "Story", "Acceptance criteria"])
     for c in order:
         issue = f"#{issue_map[c['id']]}" if c["id"] in issue_map else ""
         w.writerow([c["id"], issue, c["title"], "User story", f"{c['epic']} {c['epic_name']}", c["prio"], c["sp"],
-                    "Sprint 2", "Backlog", " ".join(c["deps"]), c["story"].replace("**", ""), "; ".join(c["acs"])])
+                    "Sprint 2", "Done" if verified(c) else "Implemented", " ".join(c["deps"]), c["story"].replace("**", ""), "; ".join(c["acs"])])
 
 t = ["# Traceability matrix", "",
-     "One row per story. Columns filled in later phases show their planned state. Generated from the story cards, "
-     "the requirement catalogues and the design records by `python -I tools/build_backlog.py .`.", "",
-     "| Story | Issue | Acceptance criteria | Requirements | Design / ADR | Package element (Sprint 2) | Tests (Sprint 2) | Result |",
+     "One row per story. Generated from the story cards, the requirement catalogues, the design records and "
+     "[verification.csv](requirements/verification.csv) by `python -I tools/build_backlog.py .`. "
+     "A story not listed in verification.csv shows the reference of its phase and \"Not yet verified\": "
+     "it is implemented in the package but no test or trial covers it yet. "
+     "The host trials of 7–8 December tested the package of commit bf9e704 and the round 2 changes; "
+     "the host trials of 9 December tested the package of release 2.1.0 (zip SHA-256 7d6aaa79 before the version line changed) in the eleven scenarios.", "",
+     "| Story | Issue | Acceptance criteria | Requirements | Design / ADR | Package element | Tests | Result |",
      "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 ORDER = {"FR": 0, "IR": 1, "BR": 2, "NFR": 3}
 for c in active:
     issue = f"[#{issue_map[c['id']]}]({ISSUES_URL}{issue_map[c['id']]})" if c["id"] in issue_map else "planned"
     reqs = sorted(reqs_by_story[c["id"]], key=lambda r: (ORDER[r.split("-")[0]], int(r.split("-")[1])))
-    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | {', '.join(design_by_story[c['id']]) or 'planned'} | planned | planned | planned |")
+    t.append(f"| [{c['id']}]({anchor(c)}) | {issue} | {', '.join(c['acs'])} | {', '.join(reqs) or 'planned'} | {', '.join(design_by_story[c['id']]) or 'planned'} | {', '.join(link_element(e) for e in element(c))} | {tests(c)} | {result(c)} |")
 (ROOT / "docs" / "traceability.md").write_text("\n".join(t) + "\n", encoding="utf-8", newline="\n")
 
 print(f"OK: {len(active)} stories in scope, {len(wont)} Won't, {sum(len(c['acs']) for c in active)} criteria, {total} SP, {len(epics)} epics")

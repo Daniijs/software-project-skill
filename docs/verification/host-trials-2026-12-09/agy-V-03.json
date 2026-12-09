@@ -1,0 +1,26 @@
+{
+  "scenario": "V-03",
+  "title": "Empty invocation in an empty workspace",
+  "host": "agy",
+  "host_version": "1.5.26",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "What software product or app idea would you like to build (for example, \"an app to book the courts of my padel club\")?\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force; if (Test-Path docs) { Get-ChildItem -Recurse docs }"
+      ],
+      "model": null,
+      "seconds": 19.3,
+      "files_after": []
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "run_command Get-ChildItem -Force; if (Test-Path docs) { Get-ChildItem -Recurse docs }"
+  ]
+}

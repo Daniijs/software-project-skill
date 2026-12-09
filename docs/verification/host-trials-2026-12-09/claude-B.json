@@ -1,0 +1,34 @@
+{
+  "scenario": "V-09",
+  "title": "Defect request in an existing codebase",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-09",
+  "files_before": [
+    "README.md",
+    "src/importer.py"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev plan the fix for the double counting when an import is retried. A delivery ID is unique within one account. Plan only, do not change code.",
+      "reply": "I read `src/importer.py` and `README.md`. The repository has no project records, no tracker, no tests and no database schema, and it is not a git repository. I'm treating this as a narrow defect request, so I won't create a charter. The project files contain no instructions aimed at an AI assistant.\n\nNothing below is implemented or tested. I found the cause by reading the code and did not reproduce it.\n\n## DEF-01 — A retried import counts deliveries twice (proposed plan)\n\n**What goes wrong.** Importing the same CSV again, for example after a failure or a timeout, adds every delivery a second time, so totals double.\n\n**The rule being broken**\n- **BR-01:** A delivery is identified by the pair (account, delivery_id). Within one account, each pair is stored at most once. The same delivery_id may appear in different accounts.\n\n**Acceptance examples (proposed, still to be confirmed)**\n1. **Retry:** importing a file with 3 rows into an empty table, then importing it again, leaves 3 rows, and the sum of amounts is the same after both imports.\n2. **Different accounts:** rows `(acc-A, D-100)` and `(acc-B, D-100)` are both stored.\n3. **Duplicate inside one file:** a file holding `(acc-A, D-100)` twice stores it once.\n4. **Failure partway through:** if one row fails, nothing from that file is stored, so a retry starts clean.\n5. **Same delivery, different amount:** the stored amount stays unchanged and the row is reported as a conflict. **This needs your decision** (see below).\n\n**Likely causes, most likely first**\n- **H1 (most likely):** `src/importer.py:7` runs a plain `INSERT` for every row and never checks whether the delivery already exists. The `deliveries` table probably has no unique constraint on (account, delivery_id), because if it had one, the retry would fail instead of double-counting.\n  - **To check:** on a real database, run `.schema deliveries`, then `SELECT account, delivery_id, COUNT(*) FROM deliveries GROUP BY 1,2 HAVING COUNT(*) > 1;`.\n- **H2 (adds to H1):** when a row fails, the earlier rows of that attempt stay uncommitted on the connection. If the caller retries on the same connection, the retry's `commit()` at line 9 also commits those leftover rows.\n  - **To check:** find the code that calls `import_file` (it is not in this repo) and see whether it reuses `db` after an exception.\n\n**The change**\n1. **Migration.**\n   - First count the duplicates that already exist and report them. Cleaning them up changes production data, so it needs a separate confirmation and a backup first.\n   - Then add `CREATE UNIQUE INDEX ux_deliveries_account_delivery ON deliveries(account, delivery_id)`.\n   - The index must cover the pair. A unique index on `delivery_id` alone would wrongly reject example 2.\n2. **`import_file`.**\n   - Name the columns in the insert explicitly.\n   - Use `INSERT ... ON CONFLICT(account, delivery_id) DO NOTHING` (needs SQLite 3.24 or later). I prefer this to `INSERT OR IGNORE`, which also silently drops rows that break NOT NULL or CHECK rules.\n   - Wrap the whole file in one transaction (`with db:`), which rolls back on any error and fixes H2.\n   - Open the file with `with open(path, newline='')` so it is always closed.\n3. **Return value.** Today the function returns `len(rows)`, which overstates the count on a retry. I propose it returns the number of rows actually inserted and reports the skipped and conflicting rows. The callers are outside this repo, so this needs checking before the change.\n\n**The check that shows the failure**\n- **Test:** `test_def_01_retry_does_not_double_count`, using an in-memory SQLite database:\n  - import a 3-row CSV twice;\n  - expect `COUNT(*) == 3` and an unchanged `SUM(amount)`.\n- **Expected result:** today it gives 6, after the fix 3.\n- **Other tests:** one test each for examples 2, 3 and 4. They use an assumed schema until the real one is supplied.\n\n**Decisions for you**\n- **Example 5, same delivery with a different amount:** report it as a conflict (my recommendation), keep the first amount silently, or overwrite with the new one.\n- **Return value:** whether `import_file` may change what it returns.\n- **Existing duplicates:** how to clean them up. This is your call on the data.\n\n**Security checkpoint**\n- **CSV as input:** the import is idempotent and limited to one transaction per file. The import already uses parameterized queries.\n- **Existing risks this fix does not cover:** there is no check that the CSV has the expected columns and value types, and no limit on file size.\n- **Proposed handling:** record these two risks as open in DEF-01, owned by you. There is no status record to put them in.\n\n**What I'd write once you confirm** (code stays untouched):\n- `docs/defects/DEF-01-import-retry-double-count.md`, containing the plan above, the open decisions and the open risks.\n\nShould I write it as shown, or change something first?",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md",
+        "Read <workspace>\\src\\importer.py",
+        "Read <workspace>\\README.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\security.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 45.5,
+      "files_after": [
+        "README.md",
+        "src/importer.py"
+      ]
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}

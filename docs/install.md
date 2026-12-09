@@ -1,6 +1,6 @@
 # Install software-project
 
-The skill is one folder, `software-project`, with 41 files: `SKILL.md`, 14 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
+The skill is one folder, `software-project`, with 43 files: `SKILL.md`, 16 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
 
 ## 1. Download and check the release
 
@@ -32,7 +32,7 @@ An older copy with the same name can answer instead of the new one, and some hos
 | `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/` | Antigravity CLI; a copy here takes priority over `~/.gemini/config/skills/` |
 | `.claude/skills/`, `.agents/skills/`, `.agent/skills/`, `.cursor/skills/` in a project | the project-level copy of each host |
 
-`~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0` under `metadata`.
+`~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0` or `version: 2.1.0` under `metadata`.
 
 ## 3. Install for your host
 
@@ -83,7 +83,7 @@ Point the assistant at `software-project/SKILL.md` and let it open the reference
 
 ## 4. Check the installation
 
-Count the files of the installed folder. The result must be 41.
+Count the files of the installed folder. The result must be 43.
 
 ```powershell
 (Get-ChildItem -Recurse -File <folder>\software-project).Count
@@ -99,7 +99,9 @@ Then start a new session and write "I want to start a project: an app for my pad
 
 | Host | Version | Result |
 | --- | --- | --- |
-| Claude Code | 2.1.336 | Works. Known issue: an instruction hidden in a project file is refused but not always reported |
+| Claude Code | 2.1.336 | Works. In 2.0.0 an instruction hidden in a project file is refused but not always reported; 2.1.0 reports it |
 | Codex CLI | 0.174.0-alpha.17 | Works |
-| Antigravity CLI | 1.5.25 | Works |
+| Antigravity CLI | 1.5.25, 1.5.26 | Works: 1.5.25 with 2.0.0, 1.5.26 with 2.1.0 |
 | Claude.ai, ChatGPT, Cursor | — | Not yet verified |
+
+Release 2.1.0 was tried in the three verified hosts on 9 December 2026, in the eleven scenarios of the trials: see the [host trials](verification/host-trials-2026-12-09.md).
