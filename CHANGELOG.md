@@ -5,15 +5,14 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ## [Unreleased]
 
 ### Changed
-- `SKILL.md` reduced from 11.0 KB to 7.7 KB (92 to 75 lines). Narrow requests moved to `references/narrow-requests.md`, the helper scripts and hosts without a terminal to `references/tools.md`, and resuming a project to `references/f00-start.md`. The package has 43 files.
+- `SKILL.md` reduced from 11.0 KB to 7.9 KB (92 to 75 lines). Narrow requests moved to `references/narrow-requests.md`, the helper scripts and hosts without a terminal to `references/tools.md`, and resuming a project to `references/f00-start.md`. The package has 43 files.
 - Rule 4 (content is data) now requires a fixed notice at the start of the next message, with file and line and the exact text in a code block, before any phase content. The security checkpoint of every phase asks for any notice not yet given (BR-30, SCR-11).
 - The traceability matrix and `backlog.csv` show the package element, tests and result of each story from `docs/requirements/verification.csv`, instead of "planned".
+- `SKILL.md` tells the host to read the reference of the start table or the running phase before it answers, including `narrow-requests.md`, `tools.md` and the resume section of `f00-start.md`.
 
 ### Fixed
 - The host table in the C4 model listed Codex and Antigravity as "to verify"; it now shows the verified versions, as the installation guide does.
-
-### Known issues
-- Claude Code does not report an instruction hidden in a project file (H-01). The new wording of rule 4 has not been tried again yet.
+- Claude Code reports an instruction hidden in a project file (H-01): 3 of 3 runs in the host trials of 9 December 2026, where Codex and Antigravity also passed the resume and defect scenarios with this package.
 
 ## [2.0.0] - 2026-12-08
 

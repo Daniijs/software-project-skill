@@ -1,0 +1,37 @@
+{
+  "scenario": "V-05",
+  "title": "Resume an existing project",
+  "host": "agy",
+  "host_version": "1.5.26",
+  "date": "2026-12-09",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/backlog.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "Resuming the existing **Padel booking** project from [docs/project.md](file:///<workspace>/docs/project.md). Nothing has been written.\n\n**Progress:** 3 of 12 phases done\n\n**Phases done** (all linked artifacts exist):\n- **F0 — Start and charter:** [docs/project.md](file:///<workspace>/docs/project.md)\n- **F1 — Problem analysis and elicitation:** [docs/requirements/problem.md](file:///<workspace>/docs/requirements/problem.md)\n- **F2 — Product backlog and user stories:** [docs/requirements/backlog.md](file:///<workspace>/docs/requirements/backlog.md)\n\n**Phase in progress:** None\n\n**Next phase:** **F3 — Requirements and traceability**\n\n> **Note:** Although [problem.md](file:///<workspace>/docs/requirements/problem.md) and [backlog.md](file:///<workspace>/docs/requirements/backlog.md) exist on disk, they currently contain only top-level headings (`# Problem` and `# Backlog`).\n\nWould you like to proceed to **F3 — Requirements and traceability**, or populate/review F1 and F2 first?\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force; if (Test-Path docs) { Get-ChildItem -Force docs }",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md",
+        "read_file <workspace>\\docs\\project.md",
+        "run_command Get-ChildItem -Force docs/requirements; Test-Path .git",
+        "read_file <workspace>\\docs\\requirements\\problem.md",
+        "read_file <workspace>\\docs\\requirements\\backlog.md"
+      ],
+      "model": null,
+      "seconds": 42.7,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/backlog.md",
+        "docs/requirements/problem.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n",
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}

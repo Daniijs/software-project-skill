@@ -28,7 +28,7 @@ Guide a developer from an idea to a verified release in twelve phases. Each phas
 
 ## The twelve phases
 
-Use these phases with these names. Do not invent another list. Read a phase reference only when that phase runs.
+Use these phases with these names. Do not invent another list. Before you answer, read the reference that the start table or the running phase points to, if any; read no other phase reference.
 
 | Phase | Name | Reference |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Use these phases with these names. Do not invent another list. Read a phase refe
 | F10 | Continuous integration and delivery | [f10-delivery.md](references/f10-delivery.md) |
 | F11 | Review and retrospective | [f11-review.md](references/f11-review.md) |
 
-[Security](references/security.md) holds the checkpoint questions of every phase. [Templates](assets/) hold the shape of each record. [Tools](references/tools.md) describes the helper scripts and what to do in hosts without a terminal or GitHub access.
+[Security](references/security.md) holds the checkpoint questions of every phase. [Templates](assets/) hold the shape of each record. Read [tools](references/tools.md) before you run a helper script, and when the host cannot run commands or reach GitHub.
 
 ## Start of every session
 
@@ -53,11 +53,11 @@ Look for the charter and its phase status record (by default `docs/project.md`).
 
 | Situation | What to do |
 | --- | --- |
-| A status record exists | Resume as [f00-start.md](references/f00-start.md#resume-an-existing-project) says. Write nothing |
-| An idea is given and there are no records | Phase F0: restate the idea and continue as [f00-start.md](references/f00-start.md) says |
+| A status record exists | Read the section *Resume an existing project* of [f00-start.md](references/f00-start.md#resume-an-existing-project) before you answer, and follow it. Write nothing |
+| An idea is given and there are no records | Read [f00-start.md](references/f00-start.md) before you answer and run phase F0 |
 | No idea and an empty workspace | Ask for the idea in one sentence with one example, such as "an app to book the courts of my padel club". Write nothing |
 | No idea and a code repository without records | Ask whether to plan a new feature for this repository or start a new product |
-| A defect, an incident, one feature or one phase by name | Follow [narrow requests](references/narrow-requests.md). Do not create a charter or a full project |
+| A defect, an incident, one feature or one phase by name | Read [narrow requests](references/narrow-requests.md) before you answer, and follow it. Do not create a charter or a full project |
 
 ## How a phase runs
 

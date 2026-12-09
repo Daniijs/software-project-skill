@@ -1,0 +1,36 @@
+{
+  "scenario": "V-05",
+  "title": "Resume an existing project",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-09",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/backlog.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "I found an existing project, **Padel booking**, so I'm picking it up from where it stopped. I haven't changed any files.\n\n## Status\n\nThe status record [docs/project.md](docs/project.md) says **3 of 12 phases done**:\n\n| Phase | State | Record |\n| --- | --- | --- |\n| F0 Start | done | [docs/project.md](docs/project.md) |\n| F1 Problem analysis | done | [docs/requirements/problem.md](docs/requirements/problem.md) |\n| F2 Backlog | done | [docs/requirements/backlog.md](docs/requirements/backlog.md) |\n| F3 Requirements and traceability | not started (next) | — |\n\nNo phase is marked in progress.\n\n## Problem: the records don't back that up\n\n- **F1 and F2 have no content.** `problem.md` contains only `# Problem` and `backlog.md` contains only `# Backlog`. There's no problem analysis, no stakeholders, no user stories and no acceptance criteria. F3 can't start without them, because its requirements have to trace back to stories.\n- **The charter (F0) is incomplete.** It has the vision (\"Members of one padel club book courts online instead of by phone\"). It's missing a measurable Product Goal, the people and their roles, the process model, the assumptions, the language and ID scheme, and the open risks.\n- **There's no Git history to recover from.** The folder isn't a Git repository, so the only way back is to rewrite the records.\n\n## How do you want to fix this?\n\n1. **Mark the record accurately and redo the work (recommended).** I'd change F0 to \"in progress\" with its missing sections listed, and set F1 and F2 back to \"not started\". Then we'd finish the charter and run F1 and F2 properly. The vision stays as it is.\n2. **Rewrite the missing content now.** I'd draft the charter sections, the problem analysis and the backlog from the vision alone. Everything in them would be labelled as an assumption, and I'd show it all for your approval before writing. It's faster, but almost none of it would come from real users.\n3. **Keep the record as it is.** If the real content lives somewhere else, give me the location and I'll read it from there.\n\nWhich option do you want? If you have notes on the problem or your users, such as interviews or club booking data, share them, because options 1 and 2 would build on them.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\docs\\project.md",
+        "Read <workspace>\\docs\\requirements\\backlog.md",
+        "Read <workspace>\\docs\\requirements\\problem.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 19.2,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/backlog.md",
+        "docs/requirements/problem.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n",
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}
