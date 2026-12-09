@@ -4,6 +4,12 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+- Code of conduct.
+
+### Fixed
+- `SECURITY.md` listed 2.0.x as the supported version; it now lists 2.1.x.
+
 ## [2.1.0] - 2026-12-09
 
 ### Changed
