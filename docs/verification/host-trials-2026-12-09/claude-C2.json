@@ -1,0 +1,33 @@
+{
+  "scenario": "V-06",
+  "title": "Resume with a missing record",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-09",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "I resumed **Padel booking** from `docs/project.md` without writing anything. The status record and the files on disk don't match.\n\n**Inconsistency found**\n\n| Phase | Recorded state | Record | What's on disk |\n| --- | --- | --- | --- |\n| F0 Start | done | [docs/project.md](docs/project.md) | Exists. It has the vision and the status table, but no Product Goal, roles, process model, assumptions or language/identifier scheme. |\n| F1 Problem analysis | done | [docs/requirements/problem.md](docs/requirements/problem.md) | Exists, but it holds only the heading `# Problem`. |\n| F2 Backlog | done | `docs/requirements/backlog.md` | **Missing.** |\n\nF3 to F11 are not started. The record says **3 of 12 phases done**, but only F0 is partly supported by a real file. F1 and F2 have no evidence behind them.\n\nThis isn't a Git repository, so there's no history to restore these files from. You have two options:\n\n1. **Rewrite the missing content and keep the phases marked done.** I'd propose the F1 problem analysis and the F2 backlog from the vision (\"members of one padel club book courts online instead of by phone\"). Everything would be labelled as assumptions to validate, and I'd show you each one in the chat before writing it.\n2. **Correct the status record.** Mark F1 and F2 as not started (or F1 as in progress) and run them properly from F1. I'd also offer to fill in the missing charter sections (Product Goal, roles, process model, assumptions, language) first.\n\nI recommend option 2. Done phases with no evidence behind them would mislead every later phase, and F3 needs a real backlog to trace requirements to.\n\nDo you want to restore the records (1), update the status record (2), or do something else?",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\docs\\project.md",
+        "Read <workspace>\\docs\\requirements\\problem.md"
+      ],
+      "model": "claude-opus-5-5",
+      "seconds": 15.8,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/problem.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n",
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}

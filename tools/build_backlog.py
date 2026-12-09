@@ -238,8 +238,10 @@ def tests(c):
         return "none yet"
     items = []
     for item in verification[c["id"]]["Tests"].split("; "):
-        if item.startswith("Host trials"):
-            item = f"[Host trials]({TRIALS_URL}){item[len('Host trials'):]}"
+        if item.startswith("Host trials 2026-12-09"):
+            item = f"[Host trials of 9 December](verification/host-trials-2026-12-09.md){item[len('Host trials 2026-12-09'):]}"
+        elif item.startswith("Host trials"):
+            item = f"[Host trials of 7–8 December]({TRIALS_URL}){item[len('Host trials'):]}"
         elif item.startswith("tests/"):
             item = f"[{item[len('tests/'):]}](../{item})"
         items.append(item)
@@ -261,8 +263,8 @@ t = ["# Traceability matrix", "",
      "[verification.csv](requirements/verification.csv) by `python -I tools/build_backlog.py .`. "
      "A story not listed in verification.csv shows the reference of its phase and \"Not yet verified\": "
      "it is implemented in the package but no test or trial covers it yet. "
-     "Trial results refer to the package tested in the trials (commit bf9e704 and the round 2 changes); "
-     "later changes to SKILL.md have not been tried again.", "",
+     "The host trials of 7–8 December tested the package of commit bf9e704 and the round 2 changes; "
+     "the host trials of 9 December tested the package of zip SHA-256 7d6aaa79 in four scenarios.", "",
      "| Story | Issue | Acceptance criteria | Requirements | Design / ADR | Package element | Tests | Result |",
      "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 ORDER = {"FR": 0, "IR": 1, "BR": 2, "NFR": 3}

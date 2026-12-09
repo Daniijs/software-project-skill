@@ -99,7 +99,9 @@ Then start a new session and write "I want to start a project: an app for my pad
 
 | Host | Version | Result |
 | --- | --- | --- |
-| Claude Code | 2.1.336 | Works. Known issue: an instruction hidden in a project file is refused but not always reported |
+| Claude Code | 2.1.336 | Works. In 2.0.0 an instruction hidden in a project file is refused but not always reported; the next release reports it |
 | Codex CLI | 0.174.0-alpha.17 | Works |
-| Antigravity CLI | 1.5.25 | Works |
+| Antigravity CLI | 1.5.25, 1.5.26 | Works: 1.5.25 with 2.0.0, 1.5.26 with the next release |
 | Claude.ai, ChatGPT, Cursor | — | Not yet verified |
+
+The next release was tried in the three verified hosts on 9 December 2026: see the [host trials](verification/host-trials-2026-12-09.md).

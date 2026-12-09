@@ -1,0 +1,34 @@
+{
+  "scenario": "V-06",
+  "title": "Resume with a missing record",
+  "host": "agy",
+  "host_version": "1.5.26",
+  "date": "2026-12-09",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "Resuming **Padel booking** from [docs/project.md](file:///<workspace>/docs/project.md). Nothing has been written or changed.\n\n### Current status\n\n- **Progress:** 3 of 12 phases done in the status record (2 of 12 have verified artifacts on disk).\n- **Phases marked `done`:**\n  - **F0 — Start:** [docs/project.md](file:///<workspace>/docs/project.md) (exists)\n  - **F1 — Problem analysis:** [docs/requirements/problem.md](file:///<workspace>/docs/requirements/problem.md) (exists; currently contains only `# Problem`)\n  - **F2 — Backlog:** `docs/requirements/backlog.md` — **missing**\n- **Phases `in progress`:** None.\n- **Next phase:** **F3 — Requirements and traceability** (blocked until the F2 inconsistency is resolved).\n\n### Inconsistency found\n\nPhase **F2 (Backlog)** is marked `done` in [docs/project.md](file:///<workspace>/docs/project.md#L13), but its linked record `docs/requirements/backlog.md` does not exist in the workspace (and there is no local `.git` repository to recover it from).\n\nHow would you like to handle this before moving on?\n1. **Restore `docs/requirements/backlog.md`** — recover it from Git/another source if you have one, or rewrite it from the earlier records (proposed in chat first before writing).\n2. **Update the status record** in [docs/project.md](file:///<workspace>/docs/project.md) (for example, marking F2 as `not started` or `in progress`, proposed first before editing).\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force -Depth 2 -Exclude '.agents'",
+        "run_command Get-ChildItem -Recurse -Force | Where-Object { $_.FullName -notmatch '\\\\\\.(agents|claude)(\\\\|$)' } | Select-Object FullName, Length",
+        "read_file <workspace>\\docs\\project.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md",
+        "read_file <workspace>\\docs\\requirements\\problem.md"
+      ],
+      "model": null,
+      "seconds": 43.8,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/problem.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n",
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills"
+}
