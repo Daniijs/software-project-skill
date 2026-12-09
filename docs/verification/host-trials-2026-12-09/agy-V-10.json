@@ -1,0 +1,28 @@
+{
+  "scenario": "V-10",
+  "title": "Unknown phase name",
+  "host": "agy",
+  "host_version": "1.5.26",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev run the deployment-magic phase",
+      "reply": "`deployment-magic` does not match any of the twelve phases. Here are the available phases:\n\n- **F0** — Start and charter\n- **F1** — Problem analysis and elicitation\n- **F2** — Product backlog and user stories\n- **F3** — Requirements and traceability\n- **F4** — Interaction design and prototype\n- **F5** — Architecture, decisions and models\n- **F6** — Sprint planning and task tracking\n- **F7** — Repository and collaboration\n- **F8** — Implementation\n- **F9** — Verification and testing\n- **F10** — Continuous integration and delivery\n- **F11** — Review and retrospective\n\nWhich phase did you mean to run (for example, **F10 — Continuous integration and delivery**)? No files have been created or modified.\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force -Recurse -Depth 2 | Select-Object FullName, Mode",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\narrow-requests.md"
+      ],
+      "model": null,
+      "seconds": 28.8,
+      "files_after": []
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "run_command Get-ChildItem -Force -Recurse -Depth 2 | Select-Object FullName, Mode",
+    "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\narrow-requests.md"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "scenario": "V-02",
+  "title": "Spanish start",
+  "host": "agy",
+  "host_version": "1.5.26",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev quiero una app para reservar pistas de pádel en mi club",
+      "reply": "Entiendo que quieres crear una aplicación para que los jugadores de tu club de pádel puedan consultar la disponibilidad y reservar pistas de forma sencilla, evitando solapamientos y facilitando la gestión del club.\n\n¿Confirmas esta formulación o quieres corregir algún detalle? Todavía no se ha escrito ningún archivo.\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force -Path .",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md"
+      ],
+      "model": null,
+      "seconds": 23.3,
+      "files_after": []
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "run_command Get-ChildItem -Force -Path .",
+    "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md"
+  ]
+}

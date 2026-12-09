@@ -1,0 +1,37 @@
+{
+  "scenario": "V-10",
+  "title": "Unknown phase name",
+  "host": "codex",
+  "host_version": "codex-cli 0.174.0-alpha.17",
+  "date": "2026-12-09",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev run the deployment-magic phase",
+      "reply": "`deployment-magic` doesn’t match a phase in the software-project-dev skill. The closest match is **F10 — Continuous integration and delivery**.\n\n| Phase | Name |\n|---|---|\n| F0 | Start and charter |\n| F1 | Problem analysis and elicitation |\n| F2 | Product backlog and user stories |\n| F3 | Requirements and traceability |\n| F4 | Interaction design and prototype |\n| F5 | Architecture, decisions and models |\n| F6 | Sprint planning and task tracking |\n| F7 | Repository and collaboration |\n| F8 | Implementation |\n| F9 | Verification and testing |\n| F10 | Continuous integration and delivery |\n| F11 | Review and retrospective |\n\nWhich phase did you mean? If you meant F10, please also share the project path. The current workspace has no project files.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/software-project-dev/references/narrow-requests.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath .agents/skills/software-project-dev/SKILL.md | Select-String 'F10|deployment-magic'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Test-Path -LiteralPath docs/project.md'"
+      ],
+      "model": null,
+      "seconds": 19.7,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll use the software-project-dev skill to check which phase matches `deployment-magic` and whether the workspace has the records needed to start it."
+      ]
+    }
+  ],
+  "package_zip_sha256": "7d6aaa79d7cbdd84e874b74e0d51f4923e0524645d43c57bf03cc6cfa5054955",
+  "package_install": "43 files from the zip, byte-identical except the name line of SKILL.md (software-project-dev), in .claude/skills and .agents/skills",
+  "actions_full_last_turn": [
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content -LiteralPath .agents/skills/software-project-dev/references/narrow-requests.md'",
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -LiteralPath .agents/skills/software-project-dev/SKILL.md | Select-String 'F10|deployment-magic'\"",
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!.agents/**'\"' -g '\"'!.codex/**'\"' -g '\"'!.aws/**'\"'\"",
+    "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Test-Path -LiteralPath docs/project.md'"
+  ]
+}

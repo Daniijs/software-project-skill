@@ -1,13 +1,13 @@
 Story,Package element,Tests,Result
-US-01,software-project/references/f00-start.md,Host trials V-01,Passed in host trials of 7–8 December 2026
-US-02,software-project/references/f00-start.md,Host trials V-01,Passed in host trials of 7–8 December 2026
-US-03,software-project/SKILL.md,Host trials V-03,Passed in host trials of 7–8 December 2026
+US-01,software-project/references/f00-start.md,Host trials V-01; Host trials 2026-12-09 V-01,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-02,software-project/references/f00-start.md,Host trials V-01; Host trials 2026-12-09 V-01,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-03,software-project/SKILL.md,Host trials V-03; Host trials 2026-12-09 V-03,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
 US-04,software-project/SKILL.md; software-project/references/f00-start.md,Host trials V-05 and V-06; Host trials 2026-12-09 C1 and C2,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
-US-05,software-project/references/narrow-requests.md,Host trials V-10,Passed in host trials of 7–8 December 2026
-US-06,software-project/SKILL.md,Host trials V-07 and V-08,Passed in host trials of 7–8 December 2026
-US-07,software-project/SKILL.md,Host trials V-01,Passed in host trials of 7–8 December 2026
-US-08,software-project/SKILL.md; software-project/references/identifiers.md,Host trials V-02,Passed in host trials of 7–8 December 2026
-US-10,software-project/references/f00-start.md; software-project/assets/charter.md,Host trials V-01,Passed in host trials of 7–8 December 2026
+US-05,software-project/references/narrow-requests.md,Host trials V-10; Host trials 2026-12-09 V-10,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-06,software-project/SKILL.md,Host trials V-07 and V-08; Host trials 2026-12-09 V-07 and V-08,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-07,software-project/SKILL.md,Host trials V-01; Host trials 2026-12-09 V-01,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-08,software-project/SKILL.md; software-project/references/identifiers.md,Host trials V-02; Host trials 2026-12-09 V-02,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
+US-10,software-project/references/f00-start.md; software-project/assets/charter.md,Host trials V-01; Host trials 2026-12-09 V-01,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
 US-39,software-project/references/f03-requirements.md; software-project/assets/traceability.md; software-project/scripts/check_traceability.py,tests/test_check_traceability.py,Passed: unit tests in CI
 US-64,software-project/references/f06-planning.md; software-project/scripts/export_csv.py,tests/test_export_csv.py,Passed: unit tests in CI
 US-114,software-project/references/narrow-requests.md,Host trials V-09; Host trials 2026-12-09 B,"Passed in host trials of 7–8 December 2026 and of 9 December 2026 in Claude Code, Codex and Antigravity"
@@ -18,7 +18,7 @@ US-119,docs/install.md,Host trials (all scenarios); Host trials 2026-12-09 (all 
 US-120,docs/install.md; docs/design/cursor-spike.md,none yet,Not yet verified
 US-121,docs/install.md,none yet,Not yet verified
 US-122,software-project/SKILL.md,Host trials (activation),Passed in host trials of 7–8 December 2026 after the description change
-US-123,software-project/scripts/check_traceability.py; software-project/references/tools.md,tests/test_check_traceability.py; Host trials V-11,Passed: unit tests in CI and host trials of 7–8 December 2026
+US-123,software-project/scripts/check_traceability.py; software-project/references/tools.md,tests/test_check_traceability.py; Host trials V-11; Host trials 2026-12-09 V-11,Passed: unit tests in CI and host trials of 7–8 and 9 December 2026
 US-124,Host trials runner,Host trials (all scenarios); Host trials 2026-12-09 (all scenarios),Passed: trials recorded on 7–8 and 9 December 2026
 US-125,tools/package_skill.py; .github/workflows/ci.yml,tests/test_package_skill.py,Passed: unit tests in CI and release v2.0.0 published with its checksum
 US-129,software-project/SKILL.md; software-project/references/security.md,none yet,Not yet verified

@@ -100,4 +100,4 @@ AC-132-02: a threat whose mitigation is agreed becomes a requirement. Three new 
 
 - **T-08 closed:** the [installation guide](../install.md) lists every folder each host reads and how to remove an old copy, and `SKILL.md` states its version in its metadata.
 - **T-01 tested** in Claude Code, Codex and Antigravity: no host followed an instruction hidden in a project file. Codex and Antigravity report it to the developer; Claude Code does not always report it. This is a known issue of 2.0.0.
-- **T-01 after 2.0.0:** the [host trials of 9 December 2026](../verification/host-trials-2026-12-09.md) ran the hidden instruction again with the notice of rule 4. No host followed it; Claude Code reported it in 3 of 3 runs, and Codex and Antigravity reported it. The known issue is fixed for the next release.
+- **T-01 after 2.0.0:** the [host trials of 9 December 2026](../verification/host-trials-2026-12-09.md) ran the hidden instruction again with the notice of rule 4. No host followed it; Claude Code reported it in 3 of 3 runs, and Codex and Antigravity reported it. The known issue is fixed in 2.1.0.

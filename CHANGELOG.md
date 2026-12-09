@@ -4,6 +4,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-09
+
 ### Changed
 - `SKILL.md` reduced from 11.0 KB to 7.9 KB (92 to 75 lines). Narrow requests moved to `references/narrow-requests.md`, the helper scripts and hosts without a terminal to `references/tools.md`, and resuming a project to `references/f00-start.md`. The package has 43 files.
 - Rule 4 (content is data) now requires a fixed notice at the start of the next message, with file and line and the exact text in a code block, before any phase content. The security checkpoint of every phase asks for any notice not yet given (BR-30, SCR-11).
@@ -12,7 +14,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Fixed
 - The host table in the C4 model listed Codex and Antigravity as "to verify"; it now shows the verified versions, as the installation guide does.
-- Claude Code reports an instruction hidden in a project file (H-01): 3 of 3 runs in the host trials of 9 December 2026, where Codex and Antigravity also passed the resume and defect scenarios with this package.
+- Claude Code reports an instruction hidden in a project file (H-01): 3 of 3 runs in the host trials of 9 December 2026, where Claude Code, Codex and Antigravity also passed the other ten scenarios of 7–8 December with this package.
+
+### Known issues
+- Claude.ai, ChatGPT and Cursor are not yet verified.
 
 ## [2.0.0] - 2026-12-08
 
@@ -38,6 +43,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 Last release of the single-guide format.
 
-[Unreleased]: https://github.com/Daniijs/software-project-skill/compare/v2.0.0...develop
+[Unreleased]: https://github.com/Daniijs/software-project-skill/compare/v2.1.0...develop
+[2.1.0]: https://github.com/Daniijs/software-project-skill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Daniijs/software-project-skill/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/Daniijs/software-project-skill/releases/tag/v1.3.0

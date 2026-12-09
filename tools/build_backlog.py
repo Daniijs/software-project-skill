@@ -264,7 +264,7 @@ t = ["# Traceability matrix", "",
      "A story not listed in verification.csv shows the reference of its phase and \"Not yet verified\": "
      "it is implemented in the package but no test or trial covers it yet. "
      "The host trials of 7–8 December tested the package of commit bf9e704 and the round 2 changes; "
-     "the host trials of 9 December tested the package of zip SHA-256 7d6aaa79 in four scenarios.", "",
+     "the host trials of 9 December tested the package of release 2.1.0 (zip SHA-256 7d6aaa79 before the version line changed) in the eleven scenarios.", "",
      "| Story | Issue | Acceptance criteria | Requirements | Design / ADR | Package element | Tests | Result |",
      "| --- | --- | --- | --- | --- | --- | --- | --- |"]
 ORDER = {"FR": 0, "IR": 1, "BR": 2, "NFR": 3}
