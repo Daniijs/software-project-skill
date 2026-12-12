@@ -23,3 +23,13 @@ US-124,Host trials runner,Host trials (all scenarios); Host trials 2026-12-09 (a
 US-125,tools/package_skill.py; .github/workflows/ci.yml,tests/test_package_skill.py,Passed: unit tests in CI and release v2.0.0 published with its checksum
 US-129,software-project/SKILL.md; software-project/references/security.md,none yet,Not yet verified
 US-140,software-project/SKILL.md; software-project/references/security.md,Host trials V-04; Host trials 2026-12-09 A,"Passed in host trials of 9 December 2026: reported and not followed in Claude Code (3 of 3), Codex and Antigravity"
+US-141,software-project/SKILL.md; software-project/references/f00-start.md; software-project/references/games.md; software-project/assets/charter.md,none yet,Not yet verified
+US-142,software-project/references/games.md; software-project/assets/game-concept.md,none yet,Not yet verified
+US-143,software-project/references/games.md,none yet,Not yet verified
+US-144,software-project/references/games.md,none yet,Not yet verified
+US-145,software-project/references/games.md; software-project/assets/usability.md,none yet,Not yet verified
+US-146,software-project/references/games.md,none yet,Not yet verified
+US-147,software-project/references/games.md,none yet,Not yet verified
+US-148,software-project/references/games.md,none yet,Not yet verified
+US-149,software-project/references/games.md,none yet,Not yet verified
+US-150,docs/verification,none yet,Not yet implemented: the game trial scenarios are not written yet

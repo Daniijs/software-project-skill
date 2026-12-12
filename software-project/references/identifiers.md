@@ -14,7 +14,7 @@ The language is the language of the conversation when the project starts. It is 
 | Business rule | BR | RN | BR-01 |
 | Non-functional requirement | NFR | RNF | NFR-01 |
 
-Other records use the same prefix in every language: assumption A-01, architecture decision ADR-0001, screen SCR-01, threat T-01, security finding F-01, usability finding H-01 (heuristic) or O-01 (observed), task `<story>-T1` such as US-04-T1, defect DEF-01, spike SP-01.
+Other records use the same prefix in every language: assumption A-01, architecture decision ADR-0001, screen SCR-01, threat T-01, security finding F-01, usability finding H-01 (heuristic) or O-01 (observed), design pillar P-01 (video games), task `<story>-T1` such as US-04-T1, defect DEF-01, spike SP-01.
 
 Gherkin keywords follow the language:
 

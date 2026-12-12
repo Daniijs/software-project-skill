@@ -12,6 +12,7 @@
 
 - Participants: <number (3 to 5) and profile>; limitation if fewer: <note>
 - Measures: completed, time, errors, satisfaction
+- Playtest variant (video games): completed, time, deaths or retries per section, frustration points observed, fun from 1 to 5, wants to play again
 - Script: <introduction, consent, think-aloud instructions>
 
 | Task | Acceptance criterion | Success condition |

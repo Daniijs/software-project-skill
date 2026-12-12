@@ -31,6 +31,8 @@ Every phase ends the same way: the files written, the open decisions with their 
 | F10 Delivery | CI workflow with security gates, deployment plan, hardening, pipeline evidence, smoke test and rollback |
 | F11 Review | Sprint review, retrospective, backlog update |
 
+For a video game, the charter records the product type and each phase adds what a game needs: a game concept with design pillars and core loop, frame time budgets, controls and playtests, the engine decision, Git LFS and asset licences, and engine builds. This profile is not yet verified in host trials.
+
 You can also run one phase by name ("draw the C4 diagrams"), add a feature to an existing codebase, or plan a defect fix. Those narrow requests produce only the records they affect, in the project's existing format.
 
 ## What the skill will not do
@@ -47,13 +49,13 @@ You can also run one phase by name ("draw the C4 diagrams"), add a feature to an
 software-project/
 ├── SKILL.md            global rules, phase table, session start, how a phase runs
 ├── references/         one file per phase (f00-start.md … f11-review.md),
-│                       identifiers.md and security.md
+│                       identifiers.md, security.md and games.md
 ├── assets/             25 record templates: charter, story card, requirements,
-│                       ADR, sprint, test plan, CI workflow, retrospective…
+│                       ADR, sprint, test plan, game concept, CI workflow…
 └── scripts/            check_traceability.py and export_csv.py
 ```
 
-The assistant reads only the reference of the phase that runs. The two scripts use only the Python standard library and never write outside the path you give them:
+The assistant reads only the reference of the phase that runs, plus its section of `games.md` for a video game. The two scripts use only the Python standard library and never write outside the path you give them:
 
 ```sh
 python -I software-project/scripts/check_traceability.py <project>

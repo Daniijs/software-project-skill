@@ -42,6 +42,7 @@ Adaptations for a solo project:
 | Sprint 0 — Requirements and setup | Know exactly what the skill must do | Problem analysis, interview minutes, exhaustive product backlog with acceptance criteria, task tracking, branch setup |
 | Sprint 1 — Design | Decide how the skill is structured and how each story is verified | Requirements classified into FR/IR/BR/NFR, traceability matrix, C4 model, ADRs, domain and interaction models, conversation prototype and its usability test across assistants |
 | Sprint 2 — Implementation and CI | Deliver the skill and prove it works | SKILL.md, references, templates, scripts, tests, CI workflow, behavioural tests on each assistant, release 2.0.0 |
+| Sprint 3 — Video game profile | Adapt the phases to video games without loading anything new for other projects | ADR-0007, epic E17, `references/games.md`, game concept template, trials with a game idea on each assistant |
 
 Sprint tasks and their state are tracked in the [GitHub project](https://github.com/users/Daniijs/projects/2).
 

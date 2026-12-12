@@ -247,6 +247,16 @@ def tests(c):
         items.append(item)
     return ", ".join(items)
 
+# Sprint of each epic added after Sprint 2; other epics were delivered in Sprint 2.
+SPRINT_BY_EPIC = {"E17": "Sprint 3"}
+
+def state(c):
+    if verified(c):
+        return "Done"
+    if result(c).startswith("Not yet implemented"):
+        return "To do"
+    return "Implemented"
+
 def result(c):
     return verification[c["id"]]["Result"] if c["id"] in verification else "Not yet verified"
 
@@ -256,7 +266,7 @@ with (ROOT / "docs" / "requirements" / "backlog.csv").open("w", newline="", enco
     for c in order:
         issue = f"#{issue_map[c['id']]}" if c["id"] in issue_map else ""
         w.writerow([c["id"], issue, c["title"], "User story", f"{c['epic']} {c['epic_name']}", c["prio"], c["sp"],
-                    "Sprint 2", "Done" if verified(c) else "Implemented", " ".join(c["deps"]), c["story"].replace("**", ""), "; ".join(c["acs"])])
+                    SPRINT_BY_EPIC.get(c["epic"], "Sprint 2"), state(c), " ".join(c["deps"]), c["story"].replace("**", ""), "; ".join(c["acs"])])
 
 t = ["# Traceability matrix", "",
      "One row per story. Generated from the story cards, the requirement catalogues, the design records and "

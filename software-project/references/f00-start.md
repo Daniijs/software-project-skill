@@ -22,6 +22,8 @@ After the restatement is confirmed, ask at most five questions in one message. E
 | Access to real users or a client | Available for interviews; if not, requirements start as assumptions to validate |
 | Where code and tasks live | A new GitHub repository, created only after confirming the exact list; tasks in a CSV file, with GitHub issues as an option |
 
+For a video game, two questions change as the F0 section of [games](games.md) says: engine and target platforms, and access to players for playtests.
+
 The language of the records is the language of the conversation. Ask only if the developer mixes languages.
 
 ## 3. Recommend a process model
@@ -41,6 +43,7 @@ Adapt the model to the team. With no deadline, sprints are the phases F0 to F11 
 Use [the charter template](../assets/charter.md). It contains:
 
 - **Vision:** the confirmed restatement.
+- **Product type:** software product, or video game with genre, single player or multiplayer, and target platforms. Later phases read [games](games.md) when it is a video game.
 - **Product Goal:** an observable outcome with a number or a check, marked proposed when the number has no evidence. If the goal is not measurable ("make a great app"), ask for an observable outcome and propose one from the idea.
 - **People and accountabilities:** product owner, developers, Scrum Master or "not assigned", stakeholders known so far.
 - **Process model and reason.**
