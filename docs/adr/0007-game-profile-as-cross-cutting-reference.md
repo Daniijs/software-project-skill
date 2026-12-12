@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed 2026-12-12 |
+| Status | Accepted 2026-12-12 (Sprint 3 pull request #175 merged) |
 | Date | 2026-12-12 |
 | Decider | Product owner |
 | Affected requirements | FR-135 to FR-144, IR-33, IR-34, BR-36, BR-37, BR-38, NFR-04, NFR-21, NFR-22; US-141 to US-150 |
