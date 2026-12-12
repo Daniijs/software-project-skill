@@ -62,10 +62,10 @@ Stakeholders are players, the team roles (design, art, programming, audio), stor
 
 ## F7 Repository
 
-- Track binary assets (textures, models, audio, the engine's asset formats) with Git LFS through `.gitattributes`, and state the storage limit of the host. Lock files that cannot be merged before editing them.
+- With Git, track binary assets (textures, models, audio, the engine's asset formats) with Git LFS through `.gitattributes`, and state the storage limit of the host. Lock files that cannot be merged before editing them.
 - Ignore the engine's generated folders: build output, caches, intermediate and saved data, local editor settings.
 - Keep an asset licence register, by default `docs/design/asset-licences.md`: asset, author, source, licence, attribution text and where it is used. The credits screen comes from it.
-- If the team uses another version control system, record it in an ADR and keep the rest of the phase.
+- With another version control system, record it in an ADR and use its own equivalents for large binary files, file locking and ignore rules; the rest of the phase applies.
 
 ## F8 Implementation
 
