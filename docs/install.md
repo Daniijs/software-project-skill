@@ -1,6 +1,6 @@
 # Install software-project
 
-The skill is one folder, `software-project`, with 43 files: `SKILL.md`, 16 references, 24 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
+The skill is one folder, `software-project`, with 45 files: `SKILL.md`, 17 references, 25 templates and 2 helper scripts. Install the whole folder; a host that finds only `SKILL.md` cannot open the phase references.
 
 ## 1. Download and check the release
 

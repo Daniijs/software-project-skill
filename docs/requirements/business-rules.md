@@ -44,3 +44,6 @@ Verification methods:
 | BR-33 | Releases use semantic versions: a breaking change increases the major version, and an unverified increment is not released. | US-76 | Review |
 | BR-34 | Changes reach the main and integration branches only through a pull request whose required checks pass. | US-100, US-73 | Review |
 | BR-35 | A high or critical vulnerability in a production dependency fails CI; a vulnerability only in a development tool is a warning. | US-137, US-126 | Review |
+| BR-36 | A phase reads its section of the games reference only when the idea is a video game or the charter records that product type; other projects never load it. | US-141, US-150 | Trial |
+| BR-37 | A tuning value or game balance number stays proposed until a held playtest supports it. | US-143, US-145, US-148 | Trial |
+| BR-38 | A third-party asset is shipped in a build only with an entry in the asset licence register. | US-147 | Review |

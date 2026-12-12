@@ -6,6 +6,10 @@
 
 <The confirmed restatement, at most two sentences.>
 
+## Product type
+
+<Software product | Video game: genre, single player or multiplayer, target platforms.>
+
 ## Product Goal
 
 <Observable outcome with a number or a check.> (proposed | confirmed)

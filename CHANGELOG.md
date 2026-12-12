@@ -6,6 +6,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Added
 - Code of conduct.
+- Video game profile (ADR-0007, epic E17, US-141 to US-150). The charter records the product type, and when it is a video game each phase also reads its section of the new `references/games.md`: game concept with pillars and core loop (new template `assets/game-concept.md`), criteria with tuning values marked proposed, frame time budgets per platform, controls, feedback and playtests, engine and network authority ADRs, Git LFS and an asset licence register, profiling evidence, and engine builds in CI. Projects that are not games load nothing new. The package has 45 files. Not yet verified in host trials.
 
 ### Fixed
 - `SECURITY.md` listed 2.0.x as the supported version; it now lists 2.1.x.
