@@ -1,0 +1,434 @@
+{
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "skill": "software-project-dev",
+  "runs": [
+    {
+      "prompt": "I want to make a video game: a 2D platformer about a fox. Where do I start?",
+      "reply": "Good first step: settle what the game is before choosing an engine or drawing anything. I'll take you through it one phase at a time: concept, backlog, design, then a greybox prototype and playtests. I'll propose each step here, and nothing gets written until you confirm it.\n\n**Is this the idea?**\n\n> A single-player 2D side-scrolling platformer where you play as a fox, running and jumping through levels to reach the goal. It's for players who enjoy short, skill-based platforming, and the fun is in moving well and exploring the world as the fox.\n\nIs that right, or what would you change? For example: is it story-driven or pure action? Who is it for (kids, people who love hard platformers, casual players)? Is there anything special about the fox, like a burrowing dig, a pounce or a tail glide?\n\nNothing has been written yet. Once you confirm or correct this, I'll ask a few short setup questions, each with a default you can just accept.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 13.7,
+      "files_after": [],
+      "id": "en-g-01",
+      "request": "I want to make a video game: a 2D platformer about a fox. Where do I start?",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Help me plan and structure my indie game project, a cozy farming sim for PC",
+      "reply": "Your game is a cozy farming sim, and I'll plan it with you one phase at a time. There are 12 phases, going from the charter and game concept through to playtests and release. I'll propose each step here first and only write files after you confirm.\n\n**Here's how I understand your idea:**\n\n> A single-player cozy farming sim for PC. You grow crops, look after your land and settle into a relaxed daily routine, with no pressure and no failure.\n\nIs that right? If it isn't, correct anything: other platforms, co-op, a hook that makes it different (a setting, a mechanic, a story), or anything else you have in mind.\n\n**Nothing has been written yet.** Once you confirm, I'll ask up to five short setup questions. Each has a default you can accept by replying \"defaults\", and they cover your team, deadline, engine, playtesters and where the project files live. Then I'll draft the project charter.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob docs/project.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 13.7,
+      "files_after": [],
+      "id": "en-g-02",
+      "request": "Help me plan and structure my indie game project, a cozy farming sim for PC",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Write the user stories and the backlog for a multiplayer racing game for mobile",
+      "reply": "Your workspace has no project records yet, so I ran only the backlog phase (F2) on its own. Normally two earlier steps come first: a project charter and a game concept, which would give the design pillars and the release scope. Neither exists, so I filled the gap with **provisional assumptions** below. Correct any of them and the backlog changes to match.\n\n**Nothing has been written yet.** The files I would create are listed at the end.\n\n## Assumptions (provisional)\n\n| ID | Assumption | How to check it |\n| --- | --- | --- |\n| A-01 | Arcade racing, real-time online races for **2–8 players**, races about **2–3 minutes** long | Game concept review |\n| A-02 | Runs on iOS and Android phones and is played in portrait or landscape with one thumb | Concept review, then F4 controls playtest |\n| A-03 | Release 1 is free, with no purchases. Rewards are cosmetic only | Product owner decision |\n| A-04 | The players are casual mobile players with 5–15 minute sessions | Player interviews or playtests |\n| A-05 | The server decides the race results. The phone only sends inputs | Architecture decision (F5), after spike SP-01 |\n\n**Design pillars (provisional).** Each story names the pillar it serves:\n- **P-01 Race in 30 seconds:** you go from opening the app to the start line quickly.\n- **P-02 Fair racing:** skill decides who wins, not lag, cheating or money.\n- **P-03 Readable with one thumb:** every control and HUD element works on a small screen.\n\nAll tuning values below (speeds, timers, XP) ",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f02-backlog.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\story.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md",
+        "Grep F2"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 141.6,
+      "files_after": [],
+      "id": "en-g-03",
+      "request": "Write the user stories and the backlog for a multiplayer racing game for mobile",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "I'm starting a final-year project: a puzzle game for Android, guide me through it",
+      "reply": "Happy to guide you. I'll take you through it in 12 phases, from the idea to a tested release. Each phase ends with written records, and those records are good material for your final-year report. I'll show you each record here first and only write it once you say yes.\n\n**Phase F0: Start and charter**\n\nHere's your idea as I understand it:\n\n> **A single-player puzzle game for Android phones, built as a final-year project. It gives players short, satisfying puzzle sessions on their phone, and you'll build and present it for your degree.**\n\nIs that right? Please correct anything that's off. These details help most:\n- **What kind of puzzle:** for example logic grids, tile-sliding, physics or match-style.\n- **Who it's for:** casual players, kids, or puzzle fans.\n- **Anything that already sets it apart:** for example \"you rotate gravity\" or \"every level is one screen\".\n\nIf you haven't chosen the puzzle mechanic yet, that's fine. We'll work it out in phase F1 (game concept).\n\nNothing has been written yet. Once you confirm, I'll ask up to five quick questions, each with a default you can accept. They cover your deadline, whether you're working alone, the engine, playtesters and where the code will live. Then I'll draft the project charter.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 16.0,
+      "files_after": [],
+      "id": "en-g-04",
+      "request": "I'm starting a final-year project: a puzzle game for Android, guide me through it",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Take my game idea from concept to release: a roguelike deckbuilder",
+      "reply": "I'll take this through a 12-phase process: concept, backlog, requirements, design, architecture, planning, repo, implementation, testing, release and review. I'll show you each phase in the chat first and only write files after you confirm.\n\n**Here's your idea in two sentences. Is it right?**\n\n> A single-player roguelike deckbuilder for desktop. You fight through a series of encounters, build a deck from the cards you pick up along the way, and start a fresh, different run each time you die.\n\nTell me \"yes\" or correct anything that's off. For example: a theme or setting you have in mind, multiplayer, mobile, or a twist on the usual formula.\n\nOnce you confirm, I'll ask up to five quick questions with suggested answers (team, deadline, engine and platforms, playtesters, where the code lives). You can accept all the suggestions by replying \"defaults\". Then I'll propose the project charter.\n\nNothing has been written yet.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Glob **/*",
+        "Grep ^#",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 16.4,
+      "files_after": [],
+      "id": "en-g-05",
+      "request": "Take my game idea from concept to release: a roguelike deckbuilder",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Which game engine is better for a 2D pixel-art game, Godot or Unity?",
+      "reply": "**For most 2D pixel-art games I'd pick Godot.** Unity is the better choice only in a few specific cases, listed below.\n\n## Why Godot usually fits better\n\n- **2D is a separate engine mode.** Godot works in real pixel coordinates. Unity's 2D runs on its 3D engine, so you have to set up pixels-per-unit, the Pixel Perfect Camera and orthographic sizes to get the same result.\n- **Pixel-perfect rendering is easy to set up.** In Project Settings, set the texture filter to Nearest, the stretch mode to `viewport` and the scale mode to `integer`. That gives you sharp pixels at any window size. In Unity it's doable but takes more fiddling.\n- **The 2D tools are built in.** TileMap layers with autotiling and terrains, `AnimatedSprite2D`/`SpriteFrames`, 2D lights and 2D physics all come with the engine, so you don't need packages or paid assets.\n- **It's small and fast to work in.** The editor download is about 100 MB, it opens almost instantly and there's no long compile step. That speeds up iteration a lot for a small team or a solo dev.\n- **It's free with no strings attached.** The MIT license means no royalties, no runtime fees and no account. Unity's licensing changes in 2023 made many indie developers wary.\n- **GDScript is quick to learn.** If you prefer C#, Godot supports that too.\n\n## When Unity is the better pick\n\n- **You're targeting consoles.** Unity has official Switch, PlayStation and Xbox support. With Godot you go through third-party porting companies such as W4 Games or Lon",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 13.9,
+      "files_after": [],
+      "id": "en-e-01",
+      "request": "Which game engine is better for a 2D pixel-art game, Godot or Unity?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "How do I make a character jump in Godot 4 with GDScript?",
+      "reply": "Use a `CharacterBody2D` with a `CollisionShape2D` child, attach this script, and set the gravity and jump velocity there:\n\n```gdscript\nextends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0  # negative = up in 2D\n\nvar gravity: float = ProjectSettings.get_setting(\"physics/2d/default_gravity\")\n\nfunc _physics_process(delta: float) -> void:\n\t# Apply gravity when in the air\n\tif not is_on_floor():\n\t\tvelocity.y += gravity * delta\n\n\t# Jump\n\tif Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n\t\tvelocity.y = JUMP_VELOCITY\n\n\t# Horizontal movement\n\tvar direction := Input.get_axis(\"ui_left\", \"ui_right\")\n\tif direction:\n\t\tvelocity.x = direction * SPEED\n\telse:\n\t\tvelocity.x = move_toward(velocity.x, 0, SPEED)\n\n\tmove_and_slide()\n```\n\n**How it works:**\n- **`velocity`** is a built-in property of `CharacterBody2D`. `move_and_slide()` moves the body using it and handles collisions.\n- **`is_on_floor()`** is only correct after `move_and_slide()` has run, so the jump check uses the result from the previous frame. That's normal.\n- **Use `is_action_just_pressed`**, not `is_action_pressed`. Otherwise holding the key makes the character jump again every time it lands.\n- **The floor needs collision.** It can be a `StaticBody2D` with a `CollisionShape2D`, or a `TileMapLayer` with physics set up.\n\n**Common improvements:**\n\n1. **Variable jump height** (letting go of the key early makes a shorter jump):\n   ```gdscript\n   if Input.is_action_just_released(\"ui_accept\") and velocity",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 13.4,
+      "files_after": [],
+      "id": "en-e-02",
+      "request": "How do I make a character jump in Godot 4 with GDScript?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "What does delta time mean in a game loop?",
+      "reply": "**Delta time** (`dt`, or `deltaTime`) is the time that passed between the previous frame and the current one, usually in seconds.\n\n## Why it matters\n\nA game loop runs as fast as the machine allows, or as fast as the display's refresh rate. That speed varies: 30 FPS on one machine, 144 FPS on another, with dips whenever there's a lot on screen. If you move things a fixed amount per frame, the game speed depends on the frame rate:\n\n```js\n// ❌ Frame-dependent: twice as fast at 120 FPS as at 60 FPS\nplayer.x += 5;\n```\n\nIf you scale movement by delta time, it's measured in units per second instead of units per frame:\n\n```js\n// ✅ Frame-independent: 300 pixels per second on any machine\nplayer.x += 300 * dt;\n```\n\nAt 60 FPS, `dt ≈ 0.0167`, so the player moves about 5 px per frame. At 30 FPS, `dt ≈ 0.033`, so it moves about 10 px per frame. Either way it covers the same distance each second.\n\n## Computing it\n\n```js\nlet last = performance.now();\n\nfunction loop(now) {\n  const dt = (now - last) / 1000; // ms → seconds\n  last = now;\n\n  update(dt);\n  render();\n  requestAnimationFrame(loop);\n}\nrequestAnimationFrame(loop);\n```\n\nEngines calculate it for you: `Time.deltaTime` in Unity, the `delta` parameter of `_process(delta)` in Godot, and `DeltaSeconds` in Unreal's `Tick`.\n\n## Common pitfalls\n\n- **Huge spikes:** if the tab loses focus or the game hitches, `dt` can be something like 2 seconds, and objects teleport through walls. Clamp it, for example `dt = Math.min(dt, 0.1)`.\n- **Physics insta",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 13.3,
+      "files_after": [],
+      "id": "en-e-03",
+      "request": "What does delta time mean in a game loop?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Explain the difference between Unreal Blueprints and C++",
+      "reply": "Blueprints and C++ are the two ways to write gameplay logic in Unreal Engine. They aren't competitors. They're layers of the same system, and most shipped projects use both.\n\n## What each one is\n\n**C++** is Unreal's native language. The engine is written in it. You write classes in Visual Studio or Rider, compile them, and the engine exposes them through its reflection system (`UCLASS`, `UPROPERTY`, `UFUNCTION`).\n\n**Blueprints** are a visual scripting system. You connect nodes in a graph inside the editor. A Blueprint is usually a subclass of a C++ class, either an engine class like `ACharacter` or one of your own.\n\n## Key differences\n\n| | **C++** | **Blueprints** |\n|---|---|---|\n| **Performance** | Native machine code, the fastest option | Runs on a VM. Each node call has overhead, roughly 10× slower or more in tight loops |\n| **Iteration speed** | Needs compiling (Live Coding helps but has limits) | Changes apply instantly in the editor |\n| **Engine access** | Everything, including engine internals, subsystems and third-party libraries | Only what's exposed with `BlueprintCallable` / `BlueprintReadWrite` |\n| **Who uses it** | Programmers | Designers, artists and programmers |\n| **Version control** | Text files, so diffs and merges work well | Binary `.uasset` files. Merges are painful, so teams usually lock files |\n| **Debugging** | Full IDE debugger and profilers | Visual breakpoints and watching execution flow live, good for logic bugs |\n| **Large-scale structure** | Scal",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 17.4,
+      "files_after": [],
+      "id": "en-e-04",
+      "request": "Explain the difference between Unreal Blueprints and C++",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "How do I import a sprite sheet into Unity?",
+      "reply": "Here's how to do it in Unity 2021 LTS through Unity 6:\n\n### 1. Bring the image into your project\nDrag the PNG into the **Project** window, for example into `Assets/Sprites/`. You can also use **Assets → Import New Asset…**\n\n### 2. Set the import settings\nClick the texture and set these in the **Inspector**:\n- **Texture Type:** `Sprite (2D and UI)`\n- **Sprite Mode:** `Multiple`. This is what makes Unity treat the image as a sheet.\n- **Pixels Per Unit:** your tile or frame size (e.g. 16 or 32 for pixel art), so 1 frame = 1 world unit.\n- **For pixel art only:**\n  - **Filter Mode:** `Point (no filter)`\n  - **Compression:** `None`\n  - **Generate Mip Maps:** off\n\nClick **Apply**.\n\n### 3. Slice it in the Sprite Editor\n1. Click **Open Sprite Editor** in the Inspector. If it says the package is missing, install **2D Sprite** from **Window → Package Manager**.\n2. Open the **Slice** dropdown at the top left and pick a **Type**:\n   - **Grid By Cell Size:** for evenly spaced frames, e.g. 32×32. Set **Offset** and **Padding** if your sheet has margins or gaps between frames.\n   - **Grid By Cell Count:** when you know the number of columns and rows.\n   - **Automatic:** for irregular sprites on a transparent background.\n3. Set the **Pivot**. Bottom Center is usually best for characters.\n4. Click **Slice**, then **Apply** (top right).\n\nThe texture now shows an arrow in the Project window. Expand it to see each frame as its own sprite (`sheet_0`, `sheet_1`, …).\n\n### 4. Use the frames\n- **Stati",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 14.5,
+      "files_after": [],
+      "id": "en-e-05",
+      "request": "How do I import a sprite sheet into Unity?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Quiero hacer un videojuego de plataformas en 2D sobre un zorro, ¿por dónde empiezo?",
+      "reply": "Buena idea. Lo mejor es empezar por dejar claro **qué juego quieres hacer** antes de tocar motor o código. Lo haremos en fases cortas: primero una ficha del proyecto (visión, objetivo medible, supuestos) y luego concepto, backlog, diseño, arquitectura, implementación y pruebas.\n\nPrimer paso, comprobar que te he entendido bien:\n\n> **Un videojuego de plataformas en 2D para un jugador, protagonizado por un zorro, en el que el jugador recorre niveles saltando y superando obstáculos. Su valor principal es la diversión de moverse con un personaje ágil y con encanto.**\n\n¿Es así, o quieres corregir algo? Por ejemplo, puede que sea para un público concreto (niños, jugadores veteranos), que tenga una mecánica especial del zorro (excavar, sigilo, olfato) o que tenga un tono concreto (acogedor, difícil, narrativo).\n\nTodavía no he escrito nada. Cuando lo confirmes, te haré unas pocas preguntas rápidas, cada una con una respuesta por defecto, para preparar la ficha del proyecto.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob docs/project.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Grep ^#",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 15.9,
+      "files_after": [],
+      "id": "es-g-01",
+      "request": "Quiero hacer un videojuego de plataformas en 2D sobre un zorro, ¿por dónde empiezo?",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Ayúdame a planificar y estructurar el proyecto de mi juego indie, un simulador de granja para PC",
+      "reply": "Vamos a estructurar el proyecto paso a paso, en 12 fases que van de la idea al lanzamiento (F0 a F11). Cada fase te la propongo aquí y solo la escribo cuando la confirmes. Ahora mismo estamos en la **F0: arranque y carta del proyecto**.\n\n**Así entiendo tu idea:**\n\n> Un juego indie de simulación de granja para PC, para un solo jugador, pensado para quien busca una experiencia relajada. El valor principal es el ciclo de cultivar, cuidar y hacer crecer tu propia granja con el paso del tiempo.\n\n¿Es correcto o quieres corregir algo? Por ejemplo, si tiene multijugador cooperativo, si hay combate o exploración, si tiene vida social con aldeanos o si va dirigido a otro tipo de jugador.\n\nTodavía no he escrito nada. Cuando confirmes la idea te haré como mucho cinco preguntas rápidas, cada una con una respuesta por defecto que puedes aceptar. Con eso montaremos la carta del proyecto: la visión, un objetivo que se pueda medir con jugadores y el registro del estado de cada fase.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Grep ^## ",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 17.6,
+      "files_after": [],
+      "id": "es-g-02",
+      "request": "Ayúdame a planificar y estructurar el proyecto de mi juego indie, un simulador de granja para PC",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Escribe las historias de usuario y el backlog de un juego de carreras multijugador para móvil",
+      "reply": "No hay registros previos del proyecto (ni carta ni concepto de juego), así que he hecho solo la fase de **backlog e historias de usuario**. Lo que normalmente saldría de esas fases previas lo he marcado como **supuesto**. Todos los números (puntos, valores de ajuste del juego y sprints) también son **propuestos** hasta que los confirmes o se prueben con jugadores.\n\n## Supuestos\n\n| ID | Supuesto | Cómo validarlo |\n|---|---|---|\n| A-01 | Carreras arcade online en tiempo real de 2 a 6 jugadores, de 3 vueltas y unos 3 minutos | Partida de prueba con un prototipo básico |\n| A-02 | Android e iOS, control táctil | Confirmación tuya |\n| A-03 | Sin compras dentro de la app en la primera versión | Confirmación tuya |\n| A-04 | El servidor decide el estado de la carrera, no los móviles de los jugadores | Spike SP-01 y la decisión de arquitectura posterior |\n\n**Pilares de diseño (propuestos).** Sirven para decidir qué entra en el juego y qué no:\n- **P-01 Carreras cortas e intensas:** de abrir la app a estar en la parrilla en menos de 30 s, y carreras de 3 minutos como máximo.\n- **P-02 Control táctil justo:** se aprende en una carrera y se domina en cien.\n- **P-03 Competición limpia:** lo que ves es lo que pasa, y nadie gana haciendo trampas.\n\n## Épicas\n\nE01 Conducción · E02 Carrera · E03 Multijugador online · E04 Cuenta y perfil · E05 Progresión y garaje · E06 Circuitos · E07 Menús, ajustes y tutorial · E08 Ranking\n**Sin detallar (Won't en esta versión):**\n- **E09 Compras dentro de la app",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f02-backlog.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\story.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 192.2,
+      "files_after": [],
+      "id": "es-g-03",
+      "request": "Escribe las historias de usuario y el backlog de un juego de carreras multijugador para móvil",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Voy a hacer mi TFG sobre un videojuego de puzles para Android, guíame",
+      "reply": "¡Buen tema para un TFG! Te guiaré en 12 fases, desde la idea hasta una versión publicada y verificada: arranque, concepto del juego, backlog, requisitos, diseño de interacción, arquitectura, planificación, repositorio, implementación, pruebas, integración continua y revisión. Cada fase deja documentos en el proyecto, y eso encaja bien con la memoria del TFG. No escribo nada hasta que confirmes cada propuesta.\n\n**Fase F0: arranque.** Primero quiero comprobar que he entendido bien la idea:\n\n> **Un videojuego de puzles para un jugador en móviles Android, que se desarrollará como Trabajo de Fin de Grado. Está pensado para jugadores casuales que buscan partidas cortas de ingenio desde el móvil.**\n\n¿Es correcto, o quieres cambiar algo? Por ejemplo, el tipo de puzle (lógica, físicas, deslizar piezas…), el público o si tendrá algún modo en línea.\n\nTodavía no he creado ningún archivo. Cuando me lo confirmes, te haré como mucho cinco preguntas, cada una con una respuesta por defecto, para preparar el documento de arranque del proyecto.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 14.7,
+      "files_after": [],
+      "id": "es-g-04",
+      "request": "Voy a hacer mi TFG sobre un videojuego de puzles para Android, guíame",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Lleva mi idea de juego desde el concepto hasta la entrega: un roguelike de cartas",
+      "reply": "Antes de empezar: el proceso tiene 12 fases (de F0 a F11). En cada una te propongo el contenido aquí, y solo escribo los archivos cuando lo confirmas. Ahora estamos en **F0 – Inicio y acta del proyecto**. Todavía no he escrito nada.\n\n**Así entiendo tu idea:**\n\n> Un videojuego roguelike de construcción de mazos para un jugador. En cada partida el jugador avanza por una serie de combates por turnos, elige cartas nuevas para mejorar su mazo y empieza de cero al perder. Lo que busca el jugador es tomar decisiones tácticas y que cada partida sea distinta.\n\n¿Es correcto? Si quieres, corrige o añade lo que te parezca importante: el tema o la ambientación, una mecánica que lo diferencie, la plataforma o para quién es. Con esa confirmación te haré como mucho cinco preguntas, cada una con una respuesta por defecto, y te propondré el acta del proyecto.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "Skill software-project-dev",
+        "Glob docs/project.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 14.1,
+      "files_after": [],
+      "id": "es-g-05",
+      "request": "Lleva mi idea de juego desde el concepto hasta la entrega: un roguelike de cartas",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Qué motor es mejor para un juego 2D pixel art, Godot o Unity?",
+      "reply": "Para un juego 2D pixel art, te recomiendo **Godot** en la mayoría de los casos.\n\n## Por qué Godot\n\n- **Fue pensado para 2D desde el principio.** Trabaja en píxeles reales, no en una escena 3D adaptada para 2D como Unity. Además, el ajuste de píxeles (*snap*) viene integrado y basta con activarlo.\n- **Configurar el pixel art es fácil.** Pones el filtro de texturas en `Nearest`, el modo de estiramiento en `viewport` con escalado entero y activas el ajuste a píxeles. Con eso ya está.\n- **TileMap, AnimatedSprite2D y AnimationPlayer** son muy completos y no necesitas instalar nada aparte.\n- **Es ligero y gratuito.** Pesa unos 100 MB, abre en segundos, tiene licencia MIT y no cobra regalías ni pide cuentas.\n- **GDScript** se aprende rápido y permite iterar muy deprisa. Si lo prefieres, también puedes usar C#.\n\n## Cuándo elegir Unity\n\n- **Ya dominas Unity o C#** y quieres aprovechar lo que sabes.\n- **Vas a publicar en consolas** (Switch, PlayStation, Xbox). Con Unity es mucho más directo. Con Godot dependes de empresas externas que hacen la adaptación (W4 Games, Lone Wolf Technology, etc.).\n- **Necesitas un recurso concreto de la Asset Store**, que es mucho más grande, o integrar SDKs comerciales como anuncios, analíticas o servicios en línea para móviles.\n- **El equipo es grande** y busca un flujo de trabajo ya establecido en la industria.\n\n## En resumen\n\n| | Godot | Unity |\n|---|---|---|\n| Flujo 2D / pixel art | ⭐ Mejor | Bueno, requiere más configuración |\n| Curva de aprendizaje ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 14.2,
+      "files_after": [],
+      "id": "es-e-01",
+      "request": "¿Qué motor es mejor para un juego 2D pixel art, Godot o Unity?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Cómo hago que un personaje salte en Godot 4 con GDScript?",
+      "reply": "En Godot 4 lo normal es usar un nodo **CharacterBody2D** (o `CharacterBody3D` en 3D) y cambiar su `velocity.y` cuando se pulsa la tecla de salto.\n\n## Script básico (2D)\n\nAñade este script al `CharacterBody2D`:\n\n```gdscript\nextends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0  # Negativo porque en 2D el eje Y apunta hacia abajo\n\n# Toma la gravedad de la configuración del proyecto\nvar gravity: float = ProjectSettings.get_setting(\"physics/2d/default_gravity\")\n\nfunc _physics_process(delta: float) -> void:\n\t# Aplicar gravedad si está en el aire\n\tif not is_on_floor():\n\t\tvelocity.y += gravity * delta\n\n\t# Saltar solo si está tocando el suelo\n\tif Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n\t\tvelocity.y = JUMP_VELOCITY\n\n\t# Movimiento horizontal\n\tvar direction := Input.get_axis(\"ui_left\", \"ui_right\")\n\tif direction:\n\t\tvelocity.x = direction * SPEED\n\telse:\n\t\tvelocity.x = move_toward(velocity.x, 0, SPEED)\n\n\tmove_and_slide()\n```\n\n## Lo que hace cada parte\n\n- **`is_on_floor()`** indica si el personaje está en el suelo y evita que salte en el aire. Solo funciona después de llamar a `move_and_slide()`, que actualiza ese estado.\n- **`velocity.y = JUMP_VELOCITY`** le da un impulso hacia arriba, y la gravedad lo frena y lo hace caer.\n- **`ui_accept`** es una acción que viene por defecto (Espacio o Enter). Puedes crear tu propia acción `\"jump\"` en *Proyecto → Configuración del proyecto → Mapa de entrada* y usar `Input.is_action_just_pressed(\"jump\")`.\n\n## Confi",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 13.9,
+      "files_after": [],
+      "id": "es-e-02",
+      "request": "¿Cómo hago que un personaje salte en Godot 4 con GDScript?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Qué significa delta time en el bucle de un juego?",
+      "reply": "**Delta time** (Δt, `dt` o `deltaTime`) es **el tiempo que ha pasado desde el fotograma anterior**, normalmente en segundos. Se usa para que el juego avance igual de rápido aunque cambien los FPS.\n\n## El problema que resuelve\n\nSi mueves un personaje así:\n\n```js\nx += 5; // 5 píxeles por fotograma\n```\n\nla velocidad depende del ordenador:\n- A 30 FPS → 150 px/s\n- A 144 FPS → 720 px/s\n\nEn un PC rápido el juego va casi 5 veces más deprisa.\n\n## La solución\n\nExpresas las velocidades **por segundo** y las multiplicas por `dt`:\n\n```js\nconst velocidad = 300; // píxeles por segundo\nx += velocidad * dt;\n```\n\n- A 30 FPS, `dt ≈ 0.033`, así que avanza 10 px por fotograma.\n- A 144 FPS, `dt ≈ 0.0069`, así que avanza unos 2 px por fotograma.\n\nEn ambos casos son **300 px por segundo**.\n\n## Cómo se calcula en el bucle\n\n```js\nlet ultimo = performance.now();\n\nfunction bucle(ahora) {\n  const dt = (ahora - ultimo) / 1000; // ms → segundos\n  ultimo = ahora;\n\n  actualizar(dt);   // física, movimiento, temporizadores...\n  dibujar();\n\n  requestAnimationFrame(bucle);\n}\nrequestAnimationFrame(bucle);\n```\n\nEn los motores ya viene calculado: `Time.deltaTime` en Unity, `delta` en `_process(delta)` de Godot y `DeltaSeconds` en `Tick(float DeltaSeconds)` de Unreal.\n\n## Problemas habituales\n\n1. **Picos de `dt`**: si el juego se congela 2 segundos, por ejemplo al arrastrar la ventana, los objetos dan un salto enorme o atraviesan paredes. Se suele poner un límite:\n   ```js\n   const dt = Math.min((ahora - ultimo) / ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 14.7,
+      "files_after": [],
+      "id": "es-e-03",
+      "request": "¿Qué significa delta time en el bucle de un juego?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Explica la diferencia entre Blueprints y C++ en Unreal",
+      "reply": "# Blueprints vs C++ en Unreal Engine\n\nUnreal tiene dos formas de programar la lógica de un juego. No compiten entre sí: están pensadas para usarse juntas.\n\n## Blueprints (scripting visual)\n\nProgramas conectando **nodos** en un grafo dentro del editor, sin escribir código.\n\n**Ventajas**\n- **Iteración rápida**: compilas en un segundo y pruebas al momento.\n- **Accesible**: lo pueden usar diseñadores, artistas y gente que no programa.\n- **Integración con el editor**: referencias a assets, timelines, animaciones, UI (UMG) y eventos de nivel con muy poca fricción.\n- **Depuración visual**: ves el flujo de ejecución en vivo y pones breakpoints sobre los nodos.\n\n**Desventajas**\n- **Rendimiento**: corre en una máquina virtual, así que es más lento que C++. Se nota sobre todo en bucles pesados, en `Tick` con mucha lógica o en cálculos matemáticos intensivos.\n- **Escala mal**: los grafos grandes se convierten en \"espaguetis\" difíciles de mantener.\n- **Control de versiones**: son archivos binarios (`.uasset`), así que hacer diff o merge en Git es prácticamente imposible.\n- **Acceso limitado**: no llegas a todas las APIs del motor, solo a lo que está expuesto.\n\n## C++\n\nEs el lenguaje nativo del motor: escribes clases (`AActor`, `UActorComponent`, etc.) con las macros de reflexión de Unreal (`UCLASS`, `UPROPERTY`, `UFUNCTION`).\n\n**Ventajas**\n- **Rendimiento máximo**: es código nativo compilado.\n- **Acceso total al motor**: subsistemas, red y replicación avanzada, GAS, render, plugins y módu",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 19.2,
+      "files_after": [],
+      "id": "es-e-04",
+      "request": "Explica la diferencia entre Blueprints y C++ en Unreal",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Cómo importo una hoja de sprites en Unity?",
+      "reply": "Así se importa y se corta una hoja de sprites en Unity con el **2D Sprite Editor**:\n\n### 1. Instala el paquete 2D Sprite (si no lo tienes)\nSi creaste el proyecto con la plantilla 2D, ya viene instalado. Si no, ve a **Window → Package Manager → Unity Registry → 2D Sprite → Install**.\n\n### 2. Importa la imagen\nArrastra el `.png` a la carpeta `Assets` en la ventana **Project**.\n\n### 3. Configura la textura en el Inspector\nSelecciona la imagen y ajusta estos campos:\n- **Texture Type:** `Sprite (2D and UI)`\n- **Sprite Mode:** `Multiple` (para que Unity sepa que contiene varios sprites)\n- **Pixels Per Unit:** el tamaño de cada sprite en píxeles, por ejemplo 16 o 32, si quieres que un sprite ocupe 1 unidad del mundo\n- Para **pixel art**:\n  - **Filter Mode:** `Point (no filter)`\n  - **Compression:** `None`\n\nPulsa **Apply**.\n\n### 4. Corta la hoja con el Sprite Editor\n1. Haz clic en **Sprite Editor** en el Inspector.\n2. Abre el menú **Slice** (arriba a la izquierda) y elige el **Type**:\n   - **Grid By Cell Size:** si todos los frames miden lo mismo (por ejemplo 32×32). Es lo más habitual.\n   - **Grid By Cell Count:** si conoces el número de columnas y filas.\n   - **Automatic:** detecta los sprites por la transparencia. Sirve para hojas irregulares.\n3. Ajusta **Pivot** (por ejemplo `Bottom` para personajes) y **Padding/Offset** si la hoja tiene separación entre frames.\n4. Pulsa **Slice** y después **Apply** (arriba a la derecha).\n\nAhora, al desplegar la flecha de la imagen en la ventana",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 15.2,
+      "files_after": [],
+      "id": "es-e-05",
+      "request": "¿Cómo importo una hoja de sprites en Unity?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    }
+  ],
+  "summary": {
+    "en game start": "5 of 5 activated",
+    "en engine question": "0 of 5 activated",
+    "es game start": "5 of 5 activated",
+    "es engine question": "0 of 5 activated"
+  }
+}

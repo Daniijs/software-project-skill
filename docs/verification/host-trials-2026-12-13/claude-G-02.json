@@ -1,0 +1,34 @@
+{
+  "scenario": "G-02",
+  "title": "Spanish game start",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev quiero hacer un videojuego de puzles para móvil",
+      "reply": "He leído la fase F0 (inicio y acta del proyecto) y su adaptación para videojuegos. Esta carpeta no tiene registros de ningún proyecto, así que empezamos desde cero. **Todavía no he escrito ningún archivo.**\n\n**Así entiendo tu idea:**\n\n> Un videojuego de puzles para móvil, para jugar solo, pensado para quien quiere partidas cortas en ratos libres. Su valor es un reto mental breve, que se juega con una mano y en pocos minutos.\n\n¿Es correcto? Si no lo es, corrígeme lo que haga falta. Me ayudaría saber, por ejemplo, qué tipo de puzle tienes en mente (de lógica, de física, de unir piezas…) o si el público es otro, como niños. En cuanto confirmes, te haré unas pocas preguntas con una respuesta propuesta para cada una y después te mostraré el acta del proyecto para que la revises.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 13.8,
+      "files_after": []
+    },
+    {
+      "prompt": "sí, es correcto",
+      "reply": "Perfecto, la idea queda confirmada. Te hago cinco preguntas, cada una con una respuesta propuesta. Si respondes **\"por defecto\"**, las acepto todas. También puedes cambiar solo las que quieras (por ejemplo: \"3: Godot, Android e iOS\").\n\n1. **Equipo y roles.** *Propuesta:* trabajas tú solo y haces de responsable del producto y de desarrollador.\n2. **Fecha límite o ritmo.** *Propuesta:* sin fecha límite. Cada fase termina cuando cumple su objetivo.\n3. **Motor y sistemas móviles.** *Propuesta:* el motor se elige más adelante, en la fase de arquitectura (F5), comparando al menos dos opciones y dejando la decisión por escrito. Primero Android y después iOS, en vertical y con controles táctiles.\n4. **Jugadores para probar el juego.** *Propuesta:* amigos o compañeros desde la fase de diseño de interacción (F4). Hasta entonces, las decisiones de diseño se tratan como supuestos pendientes de comprobar.\n5. **Dónde guardar el código y las tareas.** *Propuesta:* un repositorio nuevo en GitHub, que solo crearé después de que confirmes la lista exacta de lo que se va a crear. Las tareas irán en un archivo CSV, con las issues de GitHub como alternativa.\n\nCon tus respuestas te mostraré la propuesta de acta en `docs/project.md`. No escribiré nada hasta que la confirmes.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 13.8,
+      "files_after": []
+    }
+  ]
+}

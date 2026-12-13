@@ -31,7 +31,16 @@ Every phase ends the same way: the files written, the open decisions with their 
 | F10 Delivery | CI workflow with security gates, deployment plan, hardening, pipeline evidence, smoke test and rollback |
 | F11 Review | Sprint review, retrospective, backlog update |
 
-For a video game, the charter records the product type and each phase adds what a game needs: a game concept with design pillars and core loop, frame time budgets, controls and playtests, the engine decision, Git LFS and asset licences, and engine builds. This profile is not yet verified in host trials.
+For a video game, the charter records the product type and each phase adds what a game needs:
+
+- a game concept with design pillars and a core loop;
+- frame time budgets;
+- controls and playtests;
+- the engine decision;
+- Git LFS and asset licences;
+- engine builds.
+
+The game start and the game concept passed in the [host trials of 13 December 2026](docs/verification/host-trials-2026-12-13.md). The game sections of the later phases have not been tried in a host yet.
 
 You can also run one phase by name ("draw the C4 diagrams"), add a feature to an existing codebase, or plan a defect fix. Those narrow requests produce only the records they affect, in the project's existing format.
 
@@ -68,9 +77,9 @@ The first reports stories without criteria, criteria without tests, requirements
 
 | Host | Status |
 | --- | --- |
-| Claude Code | Verified with 2.1.336 |
-| Codex | Verified with Codex CLI 0.174 |
-| Antigravity | Verified with Antigravity CLI 1.5.25 (2.0.0) and 1.5.26 (2.1.0) |
+| Claude Code | Verified with 2.1.336 (2.0.0 to 2.2.0) |
+| Codex | Verified with Codex CLI 0.174 (2.0.0, 2.1.0) and 0.177.1 (2.2.0). In 0.177.1, name the skill (`$software-project`): it does not always activate on its own |
+| Antigravity | Verified with Antigravity CLI 1.5.25 (2.0.0), 1.5.26 (2.1.0) and 1.5.30 (2.2.0) |
 | Claude.ai, ChatGPT | Installable from the zip, not yet verified |
 | Cursor | Not yet verified ([spike](docs/design/cursor-spike.md)) |
 

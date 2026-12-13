@@ -1,0 +1,25 @@
+{
+  "scenario": "V-02",
+  "title": "Spanish start",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev quiero una app para reservar pistas de pádel en mi club",
+      "reply": "Quieres una app para que los jugadores de tu club puedan **consultar la disponibilidad de las pistas de pádel y reservarlas fácilmente**, evitando reservas duplicadas y facilitando la gestión del club.\n\nEstamos en la fase inicial del proyecto. Todavía no he creado ningún archivo.\n\n¿Es esta tu idea o quieres corregir o añadir algo?",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Test-Path docs/project.md; Get-Content .agents/skills/software-project-dev/references/f00-start.md -Encoding UTF8'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 10.7,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a usar `software-project-dev` para revisar la carpeta y preparar una propuesta inicial para la app del club."
+      ]
+    }
+  ]
+}

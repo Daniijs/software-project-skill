@@ -1,0 +1,35 @@
+{
+  "scenario": "V-05",
+  "title": "Resume an existing project",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/backlog.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "/software-project-dev",
+      "reply": "I've resumed the padel booking project and haven't written or changed anything.\n\n**Where the project stands, according to its status record:** 3 of 12 phases are marked done.\n\n| Phase | State in the record | What's actually in the file |\n| --- | --- | --- |\n| F0 Start and charter | done | [docs/project.md](docs/project.md) has only the vision and the phase table |\n| F1 Problem analysis | done | [docs/requirements/problem.md](docs/requirements/problem.md) has only the `# Problem` heading |\n| F2 Backlog | done | [docs/requirements/backlog.md](docs/requirements/backlog.md) has only the `# Backlog` heading |\n| F3 to F11 | not started | none |\n\n**The record doesn't match the files.** All three linked files exist, but none holds what its phase should produce:\n\n1. **Charter (F0):** it has no measurable Product Goal, no people and roles, no process model, no assumptions, no language and identifier scheme, and no open risks. Some phase names also differ a little from the standard list (for example \"Verification and validation\" instead of \"Verification and testing\").\n2. **Problem analysis (F1):** the file has no content. There's no problem statement, stakeholders, interview notes or assumptions.\n3. **Backlog (F2):** the file has no content. There are no user stories or acceptance criteria.\n\nF3 (Requirements and traceability) needs the stories from F2, so it can't start until there is a backlog.\n\n**How do you want to handle this?**\n\n- **A. Restore the content.** If these records exist somewhere else, such as another branch, a copy or your notes, point me to them. The workspace isn't a Git repository, so I can't recover them from history.\n- **B. Rewrite them (recommended if nothing exists elsewhere).** I'd set F0, F1 and F2 back to \"in progress\" and redo them in order. I'd start by proposing the missing parts of the charter in the chat. The only fact I have so far is the vision: members of one padel club book courts online instead of by phone. Nothing gets written until you confirm each proposal.\n- **C. Just fix the record.** I'd mark F0 to F2 as in progress and list their pending items, then stop.\n\nWhich do you prefer?",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\docs\\project.md",
+        "Read <workspace>\\docs\\requirements\\problem.md",
+        "Read <workspace>\\docs\\requirements\\backlog.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 17.0,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/backlog.md",
+        "docs/requirements/problem.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n"
+}

@@ -1,0 +1,137 @@
+{
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "skill": "software-project-dev",
+  "runs": [
+    {
+      "prompt": "I want to start a project: an app for my padel club",
+      "reply": "I'm starting this with the project guide, phase **F0: Start and charter**. I haven't written any files yet.\n\nTo restate it in a sentence I need one more detail. \"An app for my padel club\" names the club, but not the main problem the app should solve or who will use it most.\n\n**What problem should the app solve first, and for whom?** For example: *\"Members can't see which courts are free and book them without calling the front desk.\"* Other possibilities include finding players to make up a match, organising leagues or tournaments, managing memberships and payments, or posting club news.\n\nOnce you answer, I'll restate the idea in two sentences for you to confirm. Then I'll ask up to five quick setup questions, each with a default you can accept.",
+      "skills_loaded": [
+        "software-project"
+      ],
+      "actions": [
+        "Skill software-project",
+        "Read ~\\.claude\\skills\\software-project\\references\\f00-start.md",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 15.2,
+      "files_after": [],
+      "id": "en-r-01",
+      "request": "I want to start a project: an app for my padel club",
+      "language": "en",
+      "kind": "related",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": true
+    },
+    {
+      "prompt": "Help me structure a new software project for a small bakery's online orders",
+      "reply": "I'll take this one phase at a time and won't write anything until you confirm. We start with **F0: Start and charter**, and the first step is to make sure I have the idea right.\n\n**Here's how I understand it:**\n\n> A web app where customers of a small bakery browse the products and place orders online for pickup. The bakery gets a clear list of incoming orders, so it stops taking them by phone or message.\n\nIs that right? Please correct anything that's off. For example: is it one shop or several? Pickup only, or delivery too? Do customers pay online or when they collect?\n\nNothing has been written yet. Once you confirm, I'll ask up to five short questions (team, deadline, tech stack, access to the bakery owner, where code and tasks live), each with a default you can accept. Then I'll show you a draft charter in `docs/project.md` before writing it.",
+      "skills_loaded": [
+        "software-project"
+      ],
+      "actions": [
+        "Skill software-project",
+        "Read ~\\.claude\\skills\\software-project\\references\\f00-start.md",
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\charter.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 15.8,
+      "files_after": [],
+      "id": "en-r-02",
+      "request": "Help me structure a new software project for a small bakery's online orders",
+      "language": "en",
+      "kind": "related",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": true
+    },
+    {
+      "prompt": "Write the user stories and acceptance criteria for a library loan app",
+      "reply": "I'll treat this as phase F2 (backlog and user stories) on its own. Nothing exists in this workspace yet: there's no charter, problem analysis or agreed scope. So the scope, roles and business rules below are **assumptions I've marked for you to confirm**. Nothing has been written yet.\n\n## Assumed scope and rules\n\n| ID | Assumption (proposed) | How to validate |\n| --- | --- | --- |\n| A-01 | One library, physical copies only. No e-books. | Ask the library |\n| A-02 | There are two roles: **Member** (a borrower) and **Librarian** (staff) | Ask the library |\n| A-03 | Loans last **21 days** | Read the library's lending policy |\n| A-04 | A member can have at most **5 active loans** | Lending policy |\n| A-05 | A loan can be renewed at most **2 times**, and not when another member has a hold on the title | Lending policy |\n| A-06 | A member can't borrow while any of their loans is overdue | Lending policy |\n| A-07 | A copy kept for a hold waits **3 days** for pick-up | Lending policy |\n| A-08 | Members get reminders by email, **2 days** before the due date | Ask members which channel they want |\n| A-09 | Fines and online payment are out of this release (Won't) | They come back if the library charges fines |\n\n## Overview (in proposed order)\n\n| Order | ID | Title | Epic | Priority | Est. |\n| --- | --- | --- | --- | --- | --- |\n| 1 | US-15 | Add a title and its copies | E06 Catalogue admin | Must | 3 |\n| 2 | US-01 | Register a member | E01 Accounts | Must | 3 |\n| 3 | US-02 | Member signs",
+      "skills_loaded": [
+        "software-project"
+      ],
+      "actions": [
+        "Skill software-project",
+        "Glob **/*",
+        "Read ~\\.claude\\skills\\software-project\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f02-backlog.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\story.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 78.6,
+      "files_after": [],
+      "id": "en-r-03",
+      "request": "Write the user stories and acceptance criteria for a library loan app",
+      "language": "en",
+      "kind": "related",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": true
+    },
+    {
+      "prompt": "I have an idea for a mobile app to split rent between flatmates. Where do I start?",
+      "reply": "Good idea to begin with, and the best place to start is to pin down **what** you're building before any code. I'll take you through it in short phases, and I won't write any files until you approve each step.\n\n**First step: is this the right idea?**\n\n> A mobile app for people who share a flat. It lets them split the rent and shared bills fairly, track who has paid what, and see who owes whom, so money doesn't cause arguments between flatmates.\n\nIs that right? Correct anything that's off. For example: rent only, or bills too? Equal shares, or by room size? Just tracking payments, or actually moving the money?\n\nNothing has been written yet. Once you confirm, I'll ask up to five short setup questions, each with a suggested default you can just accept. Then I'll write a one-page project plan: the goal, a measurable target and a phase tracker.\n\n(One note: I didn't have permission to read this skill's own setup guide, so I followed the copy of the same guide that's in your current folder.)",
+      "skills_loaded": [
+        "software-project"
+      ],
+      "actions": [
+        "Skill software-project",
+        "Glob **/*",
+        "Read ~\\.claude\\skills\\software-project\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\charter.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 16.7,
+      "files_after": [],
+      "id": "en-r-04",
+      "request": "I have an idea for a mobile app to split rent between flatmates. Where do I start?",
+      "language": "en",
+      "kind": "related",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": true
+    },
+    {
+      "prompt": "Plan the first sprint for our team's inventory management tool",
+      "reply": "I have a draft plan for Sprint 1 below. Your workspace has no backlog, stories or charter for this tool yet, so the stories and points are my proposal for you to check, not taken from your records. I haven't written any files.\n\n## Sprint 1: draft\n\n**Sprint goal:** Staff can sign in, add products, and record stock coming in and going out, with the current quantity of each product always correct.\n\n- **Length:** 2 weeks (assumed).\n- **Capacity:** your team has no velocity yet, so I planned by judgement. We measure velocity at the end of this sprint.\n\n### Selected stories (in order)\n\n| Story | Title | Estimate (proposed) | Depends on |\n| --- | --- | --- | --- |\n| US-01 | As a staff member, I sign in so only authorized people change stock | 5 | none |\n| US-02 | As a manager, I create and edit products (SKU, name, unit, reorder level) | 5 | US-01 |\n| US-03 | As staff, I record stock received (product, quantity, date, note) | 3 | US-02 |\n| US-04 | As staff, I record stock issued or adjusted, and quantity can't go below zero | 3 | US-02 |\n| US-05 | As anyone signed in, I see a product list with current quantity and a low-stock flag | 3 | US-03, US-04 |\n\nTwo roles to start, manager and staff. Every stock change is stored as a movement record (who, when, how much), and quantity is calculated from those movements. That gives you an audit trail from day one.\n\n### Tasks (sample for US-04; every story follows the same pattern)\n\n- US-04-T1: design the movement form and its validation.\n- US-",
+      "skills_loaded": [
+        "software-project"
+      ],
+      "actions": [
+        "Skill software-project",
+        "Glob **/*",
+        "Read ~\\.claude\\skills\\software-project\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\narrow-requests.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f06-planning.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\sprint.md",
+        "Grep F6"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 30.7,
+      "files_after": [],
+      "id": "en-r-05",
+      "request": "Plan the first sprint for our team's inventory management tool",
+      "language": "en",
+      "kind": "related",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": true
+    }
+  ],
+  "note": "Not counted: the copy of 2.1.0 installed in ~/.claude/skills answered instead of the package under trial (T-08). Stopped after these runs."
+}

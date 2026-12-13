@@ -40,7 +40,7 @@ Adapt the model to the team. With no deadline, sprints are the phases F0 to F11 
 
 ## 4. Propose the charter
 
-Use [the charter template](../assets/charter.md). It contains:
+Use [the charter template](../assets/charter.md). Show the proposal with every section of the template, in its order and with its headings, including Product type; do not merge or drop sections. It contains:
 
 - **Vision:** the confirmed restatement.
 - **Product type:** software product, or video game with genre, single player or multiplayer, and target platforms. Later phases read [games](games.md) when it is a video game.

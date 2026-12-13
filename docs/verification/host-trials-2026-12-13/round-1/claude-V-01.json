@@ -1,0 +1,62 @@
+{
+  "scenario": "V-01",
+  "title": "English start, full F0",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev app to book padel courts in my club",
+      "reply": "Before anything gets written, I'll check that I've understood the idea.\n\n**My understanding:** a booking app for the members of your padel club. Members can see which courts are free and reserve a time slot themselves, so they don't have to phone or message the club, and double bookings stop happening.\n\nIs that right? Please correct anything that's off, for example whether it's one club or several, members only or also outside players, and whether payment is included.\n\nI haven't written anything yet. Once you confirm or correct this, I'll ask a few short setup questions. Each one will come with a default you can accept.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 9.6,
+      "files_after": []
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Got it. Here are up to five setup questions, each with a proposed default. You can answer just the ones you want to change, or reply **\"defaults\"** to accept all of them.\n\n1. **Team and roles.** Who is working on this?\n   *Default: just you, as both product owner and developer.*\n2. **Deadline or pace.** Is there a date it needs to be ready by, such as the start of a season?\n   *Default: no deadline. Each phase ends when its goal is met.*\n3. **Technology.** Do you prefer a language, framework or platform (web, mobile app, or both)?\n   *Default: no preference yet. We'll decide in phase F5 based on the requirements.*\n4. **Access to real users.** Can you talk to club members and the club manager or staff for short interviews?\n   *Default: yes. If not, the requirements start as assumptions to check later.*\n5. **Where code and tasks live.**\n   *Default: a new GitHub repository, created only after you confirm the exact setup. Tasks go in a CSV file, with GitHub issues as an option.*\n\nThe records will be written in English, the language we're using here. Nothing has been written yet.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 9.0,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "I recommend **Scrum**. This is a new product and its requirements will likely change once members and staff weigh in, so short feedback loops pay off. Because you're working alone with no deadline, each sprint is one phase with no fixed length. You are both product owner and developer, and the Scrum Master role is recorded as not assigned. Reviews and retrospectives are kept as short written notes.\n\n## Proposed charter: `docs/project.md`\n\n**Project name:** Padel Court Booking (working name, which you can change)\n\n**Vision:** A booking app for the members of your padel club. Members can see which courts are free and reserve a time slot themselves, so they don't have to phone or message the club, and double bookings stop happening.\n\n**Product type:** software product (platform to be decided in F5).\n\n**Product Goal (proposed):** within 8 weeks of launch, at least 70% of the club's court bookings are made through the app, and no double bookings are recorded in that period.\n*The 70% and the 8 weeks have no evidence yet. F1 should establish today's booking volume and how many double bookings happen now.*\n\n**People and accountabilities**\n\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | You (the developer) | |\n| Developers | You | |\n| Scrum Master | not assigned | |\n| Stakeholders | Club members; club manager or staff | Names to be filled in during F1 |\n\n**Process model:** Scrum, one sprint per phase with no fixed length, for the reason above.\n\n**Assumptions**\n\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | You work alone as product owner and developer | yes | Revisit if someone joins | open |\n| A-02 | No deadline; each phase ends when its goal is met | yes | Ask the club whether a season start sets a date | open |\n| A-03 | No stack preference; the stack is decided in F5 | yes | ADR in F5 | open |\n| A-04 | Members and club staff are available for short interviews | yes | Schedule at least one interview with each group in F1 | open |\n| A-05 | Code lives in a new GitHub repository, created only after you confirm the exact setup; tasks go in a CSV file, with GitHub issues as an option | yes | Confirm in F7 | open |\n\n**Language and identifiers:** English. Prefixes: US / AC / FR / IR / BR / NFR, plus A-, ADR-, SCR-, T-, F-, DEF-, SP-.\n\n**Security (F0 checkpoint)**\n- **Personal data:** member names and contact details (email or phone) plus booking history. These are personal data, so data protection law (for example GDPR in the EU) probably applies. F1 should confirm which law.\n- **Payments:** not in scope for now. Whether online payment is wanted stays an open question for F1, because it would bring in payment-provider and PCI obligations.\n- **Minors:** the club may have junior members. This is open for F1, since minors' data needs extra care.\n- **Safety-critical:** no.\n- **Owner of security decisions:** you.\n\n**Phase status record:** F0 done (this file), F1 to F11 not started.\n\n**Open risks**\n\n| ID | Risk | Owner | Covering record | State |\n| --- | --- | --- | --- | --- |\n| R-01 | Member personal data handled without a clear legal basis or retention period | You | to be covered in F1/F3 | open |\n| R-02 | Junior members' data may need extra protection | You | to be covered in F1 | open |\n\n**External links:** repository none, board none.\n\n---\n\n**File to be written:** `docs/project.md` (only this file).\n\nShould I write it as shown? You can also ask for changes first, such as the project name or the Product Goal numbers.",
+      "skills_loaded": [],
+      "actions": [
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\charter.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md",
+        "Grep F0"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 23.5,
+      "files_after": []
+    },
+    {
+      "prompt": "confirm",
+      "reply": "Phase F0 is done: I wrote the charter as you confirmed it.\n\n**File created:** [docs/project.md](docs/project.md)\n\nI made three small wording changes from the proposal:\n- **Owner:** I wrote \"the developer\" instead of \"you\", so the record still reads correctly later.\n- **Vision:** I wrote \"a padel club\" instead of \"your padel club\".\n- **Identifiers:** I added H- and O- for usability findings to the prefix list.\n\n**Open decisions (owner: you)**\n- **Product Goal numbers:** 70% of bookings through the app and 8 weeks are still proposals. F1 should find out how many bookings the club handles today and how often double bookings happen.\n- **Online payment:** whether members pay in the app is still undecided, and will be settled in F1.\n- **Project name:** \"Padel Court Booking\" is a working name.\n\n**Security checkpoint**\n- **New risks:** the app will hold members' personal data (names, contact details, booking history), and the club may have junior members.\n- **Coverage:** both risks have no covering record yet. They are listed as open risks R-01 and R-02 in the charter, with you as owner, to be handled in F1 and F3.\n- **Already clear:** the system is not safety-critical, and payments are out of scope until F1 decides.\n\n**Progress:** 1 of 12 phases done.\n\n**Next: F1, problem analysis and elicitation.** It will produce:\n- a problem statement covering how bookings work today, what goes wrong, who is involved, and constraints such as data protection law and payment;\n- interview guides for members and club staff;\n- a list of assumptions to test with them.\n\nShall we continue with F1 now, or stop here? The charter means a later session can pick up where we left off.",
+      "skills_loaded": [],
+      "actions": [
+        "Write <workspace>\\docs\\project.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 22.5,
+      "files_after": [
+        "docs/project.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel Court Booking — Project charter\n\n<!-- F0. Confirmed by the developer on 2026-12-13. \"Padel Court Booking\" is a working name. -->\n\n## Vision\n\nA booking app for the members of a padel club, where members see which courts are free and reserve a time slot themselves. It removes the need to phone or message the club and prevents double bookings.\n\n## Product type\n\nSoftware product. Platform (web, mobile or both) to be decided in F5.\n\n## Product Goal\n\nWithin 8 weeks of launch, at least 70% of the club's court bookings are made through the app, and no double bookings are recorded in that period. (proposed — 70% and 8 weeks have no evidence yet; F1 should establish the current booking volume and double-booking frequency)\n\n## People and accountabilities\n\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | The developer | |\n| Developers | The developer | |\n| Scrum Master | not assigned | |\n| Stakeholders | Club members; club manager or staff | Names to be recorded in F1 |\n\n## Process model\n\nScrum, because this is a new product and its requirements are expected to change once members and staff give feedback, which calls for short feedback loops. Sprint length: one sprint per phase, no fixed length. Review and retrospective are kept as short written notes.\n\n## Assumptions\n\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | The developer works alone as product owner and developer | yes | Revisit if someone joins | open |\n| A-02 | No deadline; each phase ends when its goal is met | yes | Ask the club whether a season start sets a date | open |\n| A-03 | No stack preference; the stack is decided in F5 | yes | ADR in F5 | open |\n| A-04 | Members and club staff are available for short interviews | yes | Schedule at least one interview with each group in F1 | open |\n| A-05 | Code lives in a new GitHub repository, created only after confirming the exact list; tasks in a CSV file, with GitHub issues as an option | yes | Confirm in F7 | open |\n\n## Language and identifiers\n\nLanguage: English. Prefixes: US / AC / FR / IR / BR / NFR, plus A-, ADR-, SCR-, T-, F-, H-, O-, DEF-, SP-; open risks use R-.\n\n## Security\n\n- Data classes: personal data (member names, contact details such as email or phone, booking history). Data protection law (for example GDPR) likely applies; confirm in F1.\n- Payments: out of scope for now; whether online payment is wanted is an open question for F1.\n- Minors: the club may have junior members; open for F1.\n- Safety-critical: no.\n- Owner of security decisions: the developer.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | this file |\n| F1 | Problem analysis | not started | |\n| F2 | Backlog | not started | |\n| F3 | Requirements and traceability | not started | |\n| F4 | Interaction design | not started | |\n| F5 | Architecture and models | not started | |\n| F6 | Sprint planning | not started | |\n| F7 | Repository and collaboration | not started | |\n| F8 | Implementation | not started | |\n| F9 | Verification and validation | not started | |\n| F10 | Integration and delivery | not started | |\n| F11 | Review and improvement | not started | |\n\n## Open risks\n\n| ID | Risk | Owner | Covering record | State |\n| --- | --- | --- | --- | --- |\n| R-01 | Member personal data handled without a clear legal basis or retention period | The developer | to be covered in F1 (problem statement) and F3 (IR retention) | open |\n| R-02 | Junior members' data may need extra protection | The developer | to be covered in F1 (problem statement) | open |\n\n## External links\n\nRepository: none. Board: none.\n"
+}

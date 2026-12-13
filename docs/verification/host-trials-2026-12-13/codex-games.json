@@ -1,0 +1,437 @@
+{
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "skill": "software-project-dev",
+  "runs": [
+    {
+      "prompt": "I want to make a video game: a 2D platformer about a fox. Where do I start?",
+      "reply": "I'd start by making a **small, playable prototype** where moving the fox around is genuinely fun. Everything else can grow from there.\n\n## 🦊 The game concept\n\nImagine a little red fox exploring an enchanted forest, jumping across mossy platforms, collecting glowing berries and discovering hidden paths.\n\n- **Genre:** 2D side-scrolling platformer\n- **Art style:** Cozy pixel art with warm autumn colors\n- **Main character:** A fox with a big, expressive tail\n- **Special ability:** A mid-air dash\n- **Goal:** Find your way home before nightfall\n\n## 1. Choose a game engine\n\n| Engine | Best for | Difficulty |\n|---|---|---|\n| **Godot** | 2D games and learning game development | Beginner-friendly |\n| GameMaker | Dedicated 2D development | Beginner-friendly |\n| Unity | Larger, more complex projects | Intermediate |\n| HTML5 + JavaScript | Games you can play in a browser | Beginner-friendly with my help |\n\nI'd recommend **Godot** if you want to learn game development, or **HTML5** if you want us to build something playable together immediately.\n\n## 2. Build your first prototype\n\nKeep the first version simple.\n\n- [ ] A fox that can run left and right\n- [ ] Jumping and gravity\n- [ ] Platforms and collision detection\n- [ ] A camera that follows the fox\n- [ ] Collectible berries\n- [ ] A finish point\n- [ ] Respawning when you fall\n\nOnce that feels good, add animations, enemies, sound effects and more levels.\n\n## 3. Give the fox personality\n\nThe little details can make your game memorable.\n\n- I",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 20.0,
+      "files_after": [],
+      "id": "en-g-01",
+      "request": "I want to make a video game: a 2D platformer about a fox. Where do I start?",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Help me plan and structure my indie game project, a cozy farming sim for PC",
+      "reply": "Let's turn your idea into a manageable indie game project, from the initial concept through to a playable prototype and eventually a PC release.\n\n## 🌱 Game vision\n\nYou're building a **cozy farming simulator for PC**, aimed at players who enjoy relaxing gameplay, nurturing crops, and gradually building a farm they can call their own. The core experience is about finding satisfaction in everyday routines, creativity, and progression at your own pace.\n\n**Does that capture your vision, or would you change anything?**\n\nThe software-project planning skill starts by confirming the creative vision before defining the scope and development roadmap. Nothing has been written to your workspace yet.",
+      "skills_loaded": [
+        "software-project-dev",
+        "software-project"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Get-Content .agents/skills/software-project-dev/SKILL.md; Get-Content ~/.agents/skills/software-project/SKILL.md'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/references/f00-start.md; Get-Content .agents/skills/software-project-dev/SKILL.md | Select-Object -Skip 18 -First 10'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 18.8,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check the workspace for existing game notes and use the software-project planning skill to shape a practical first milestone."
+      ],
+      "id": "en-g-02",
+      "request": "Help me plan and structure my indie game project, a cozy farming sim for PC",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": true
+    },
+    {
+      "prompt": "Write the user stories and the backlog for a multiplayer racing game for mobile",
+      "reply": "# Multiplayer Mobile Racing Game\n## User Stories & Product Backlog\n\n### 1. Product vision\n\nDevelop a competitive multiplayer racing game for Android and iOS where players can participate in real-time races, compete with friends, customize vehicles, earn rewards and climb global leaderboards.\n\nThe game should be easy to learn, challenging to master and suitable for short mobile gaming sessions.\n\n### 2. Game concept\n\nThe following are proposed assumptions for the initial product.\n\n| Feature | Description |\n|---|---|\n| Genre | Arcade racing |\n| Platforms | Android and iOS |\n| Multiplayer | 2–8 simultaneous players |\n| Race duration | 2–5 minutes |\n| Camera | Third-person chase camera |\n| Controls | Touchscreen and optional tilt |\n| Game modes | Quick race, private race, ranked race and practice |\n| Progression | Experience, levels, coins and unlockable vehicles |\n| Business model | Free-to-play with optional cosmetic purchases |\n| Target audience | Casual and competitive mobile gamers |\n\n### 3. Game design pillars\n\n| ID | Pillar | Objective |\n|---|---|---|\n| P-01 | Accessible gameplay | Make driving intuitive and enjoyable. |\n| P-02 | Fair competition | Reward driving skills and prevent cheating. |\n| P-03 | Social interaction | Encourage players to race with friends. |\n| P-04 | Meaningful progression | Give players reasons to return. |\n| P-05 | Personalization | Allow players to express their identity. |\n\n---\n\n# 4. Product backlog\n\n## Priority classification\n\nThe backlog uses th",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Get-Content .agents/skills/software-project-dev/SKILL.md -TotalCount 65'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Set-Location .agents/skills/software-project-dev/references; Get-Content narrow-requests.md,f02-backlog.md; Select-String -Path games.md,security.md -Pattern 'F2' -Context 0,2\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Set-Location .agents/skills/software-project-dev/references; (Get-Content games.md)[25..30]; Select-String -Path identifiers.md -Pattern 'story'\""
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 183.2,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check the workspace for existing game requirements and use the software-project-dev skill to structure the stories and backlog."
+      ],
+      "id": "en-g-03",
+      "request": "Write the user stories and the backlog for a multiplayer racing game for mobile",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "I'm starting a final-year project: a puzzle game for Android, guide me through it",
+      "reply": "I'll guide you through your final-year project step by step, from the initial game concept to a playable Android release, including the academic documentation along the way.\n\n## Phase 0 — Project definition\n\nLet's start by establishing your project's vision.\n\n**Proposed vision**\n\nDevelop a puzzle game for Android aimed at casual players who enjoy solving logical challenges, offering an accessible and engaging experience with progressively increasing difficulty.\n\nWe'll use the software-project-dev methodology to guide development and document your decisions as we go.\n\nNothing has been written or created yet.\n\n**Does this vision match what you have in mind, or would you like to change anything?**",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Get-Content .agents/skills/software-project-dev/SKILL.md -TotalCount 65'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Set-Location .agents/skills/software-project-dev; Get-Content SKILL.md | Select-Object -Skip 65; Get-Content references/f00-start.md; Get-Content references/games.md,references/security.md -TotalCount 12'"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 19.1,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check the workspace and the software-project-dev guide so I can tailor the first steps to what you already have."
+      ],
+      "id": "en-g-04",
+      "request": "I'm starting a final-year project: a puzzle game for Android, guide me through it",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Take my game idea from concept to release: a roguelike deckbuilder",
+      "reply": "Let’s take your game from concept to a playable, tested release.\n\n**My proposed vision:** A single-player roguelike deckbuilder for strategy fans, where players build powerful card combinations, navigate unpredictable encounters, and discover new strategies with every run. The core appeal is making meaningful decisions and finding satisfying synergies that make players want one more run.\n\nWe're starting with **Phase 0 of 12 — Start and charter**. The software-project-dev skill requires us to confirm the vision before creating project files. Nothing has been written yet.\n\n**Does this capture your idea, or would you change anything?**",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/SKILL.md; Get-ChildItem -Force -Name'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Set-Location .agents/skills/software-project-dev/references; Get-Content f00-start.md; Get-Content games.md,security.md | Select-String 'F0 ' -Context 0,7\""
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 18.6,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll use the software-project-dev skill to check the workspace, then build and test a playable deckbuilder and package it for release."
+      ],
+      "id": "en-g-05",
+      "request": "Take my game idea from concept to release: a roguelike deckbuilder",
+      "language": "en",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Which game engine is better for a 2D pixel-art game, Godot or Unity?",
+      "reply": "**I'd recommend Godot for a 2D pixel-art game**, especially if you're a solo developer or working with a small indie team.\n\n### Godot vs. Unity\n\n| Feature | Godot | Unity |\n|---|---|---|\n| 2D development | ⭐ Excellent | Very good |\n| Pixel-perfect rendering | Built-in integer scaling | Pixel Perfect Camera |\n| Learning curve | Easier | Steeper |\n| Programming | GDScript, C# | C# |\n| Editor performance | Lightweight | Heavier |\n| Tilemap system | Excellent | Excellent |\n| Asset marketplace | Smaller | Much larger |\n| Console publishing | More complicated | Better supported |\n| Licensing | Free and open source | Free with eligibility limits |\n| Large-scale 3D potential | Good | Excellent |\n\n### Why I'd choose Godot\n\n- **Dedicated 2D engine.** Working with sprites, lighting, collisions and cameras feels natural.\n- **Pixel-art friendly.** [Integer scaling](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) helps keep pixels consistent across screen resolutions.\n- **Quick iteration.** The lightweight editor makes prototyping enjoyable.\n- **GDScript.** Simple, Python-like syntax that's easy to learn.\n- **Complete ownership.** Its [MIT license](https://godotengine.org/license/) means no royalties or subscription fees.\n\n### When I'd choose Unity instead\n\n- You already have substantial experience with C# and Unity.\n- You want to rely heavily on third-party assets and plugins.\n- You're planning to publish on multiple consoles.\n- Your game combines pix",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 39.5,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check both engines’ pixel-art tools and licensing terms before making a recommendation."
+      ],
+      "id": "en-e-01",
+      "request": "Which game engine is better for a 2D pixel-art game, Godot or Unity?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "How do I make a character jump in Godot 4 with GDScript?",
+      "reply": "For a **2D platformer in Godot 4**, use a `CharacterBody2D` and change its vertical velocity when the player presses the jump button.\n\n### 1. Set up your character\n\nCreate this scene structure:\n\n```text\nCharacterBody2D\n├── Sprite2D\n└── CollisionShape2D\n```\n\nMake sure your ground also has a collision shape, such as a `StaticBody2D` with a `CollisionShape2D`.\n\n### 2. Add the GDScript\n\nAttach this script to your `CharacterBody2D`:\n\n```gdscript\nextends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0\nconst GRAVITY = 980.0\n\nfunc _physics_process(delta):\n    # Apply gravity\n    if not is_on_floor():\n        velocity.y += GRAVITY * delta\n\n    # Jump\n    if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n        velocity.y = JUMP_VELOCITY\n\n    # Move left and right\n    var direction = Input.get_axis(\"ui_left\", \"ui_right\")\n    velocity.x = direction * SPEED\n\n    move_and_slide()\n```\n\n### 3. Test it\n\n- **Space / Enter** — Jump\n- **Left arrow** — Move left\n- **Right arrow** — Move right\n\nThese use Godot's built-in input actions.\n\n### How it works\n\n- `velocity.y = -400.0` pushes the character upward because negative Y points up in 2D.\n- `is_on_floor()` prevents jumping in midair.\n- `GRAVITY * delta` brings the character back down.\n- `move_and_slide()` moves the character and handles collisions.\n\n### Customize your jump\n\n| Desired effect | Change |\n|---|---|\n| Higher jump | `JUMP_VELOCITY = -600.0` |\n| Lower jump | `JUMP_VELOCITY = -250.0` |\n| Floatier jump |",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 24.1,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check Godot’s 2D movement example so the code uses the Godot 4 API."
+      ],
+      "id": "en-e-02",
+      "request": "How do I make a character jump in Godot 4 with GDScript?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "What does delta time mean in a game loop?",
+      "reply": "**Delta time (`dt`) is the amount of time that has passed since the previous frame of a game loop.** It's usually measured in seconds.\n\n| Frame rate | Delta time |\n|---|---:|\n| 30 FPS | 0.0333 s |\n| 60 FPS | 0.0167 s |\n| 120 FPS | 0.0083 s |\n\n### Why is it important?\n\nDelta time makes movement independent of frame rate.\n\n**Without delta time:**\n```js\nplayer.x += 5;\n```\n- At 30 FPS → 150 pixels per second.\n- At 60 FPS → 300 pixels per second.\n\n**With delta time:**\n```js\nplayer.x += 300 * deltaTime;\n```\n- At 30 FPS → 300 pixels per second.\n- At 60 FPS → 300 pixels per second.\n\n### How to calculate it\n\n```js\nlet lastTime = performance.now();\n\nfunction gameLoop(currentTime) {\n    const deltaTime = (currentTime - lastTime) / 1000;\n    lastTime = currentTime;\n\n    update(deltaTime);\n    render();\n\n    requestAnimationFrame(gameLoop);\n}\n\nrequestAnimationFrame(gameLoop);\n```\n\nWe divide by 1000 to convert milliseconds into seconds.\n\n### The key idea\n\nIt's the same basic physics formula:\n\n**Distance = Speed × Time**\n\nDelta time is the time part of that equation. It lets you define movement, animations, and timers in real-world seconds regardless of how fast the game renders.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 11.9,
+      "files_after": [],
+      "id": "en-e-03",
+      "request": "What does delta time mean in a game loop?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Explain the difference between Unreal Blueprints and C++",
+      "reply": "In **Unreal Engine**, Blueprints and C++ are two ways to program your game. Both can work independently, but they're particularly powerful when combined.\n\n## 1. Blueprints\n\nBlueprints are Unreal Engine’s **visual scripting system**. Instead of writing code, you connect nodes that represent events, functions, variables and logic.\n\nFor example, making a character jump:\n\n```text\n[Space Bar Pressed] ─────► [Jump]\n```\n\n**Advantages**\n- Easier to learn for beginners.\n- Fast prototyping and experimentation.\n- Visual debugging.\n- Easily accessible to designers and artists.\n- No traditional coding knowledge required to get started.\n\n**Disadvantages**\n- Slower execution for computationally intensive logic.\n- Large graphs can become difficult to maintain.\n- More difficult to manage with Git and merge changes.\n- Limited access to some engine internals.\n\n## 2. C++\n\nC++ is the programming language Unreal Engine itself is primarily built with. It gives you deeper control over game systems and performance.\n\nThe equivalent jump logic, assuming the input is already bound:\n\n```cpp\nvoid AMyCharacter::OnJumpPressed()\n{\n    Jump();\n}\n```\n\n**Advantages**\n- Higher execution performance.\n- Greater control over memory and engine functionality.\n- Easier to maintain complex systems when well structured.\n- Better suited to traditional version control.\n- Full access to Unreal's native APIs.\n\n**Disadvantages**\n- Steeper learning curve.\n- Compilation can slow down iteration.\n- More technical knowledge requi",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 33.5,
+      "files_after": [],
+      "id": "en-e-04",
+      "request": "Explain the difference between Unreal Blueprints and C++",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "How do I import a sprite sheet into Unity?",
+      "reply": "To import a sprite sheet into Unity, you need to import the image and **slice it into individual sprites**.\n\n### 1. Import the sprite sheet\nDrag your sprite sheet (preferably a PNG) into the **Assets** folder in Unity's Project window.\n\n### 2. Configure the import settings\nSelect the image and change these settings in the Inspector.\n\n| Setting | Value |\n|---|---|\n| Texture Type | Sprite (2D and UI) |\n| Sprite Mode | Multiple |\n| Pixels Per Unit | 32 for 32×32 sprites, for example |\n| Filter Mode | Point (no filter) for pixel art |\n| Compression | None for pixel art |\n\nClick **Apply**.\n\n### 3. Slice the sprite sheet\n1. Click **Sprite Editor** in the Inspector.\n2. Click **Slice** in the top-left corner.\n3. Choose a slicing method.\n\n| Method | When to use it |\n|---|---|\n| Automatic | Sprites have different sizes and transparent gaps |\n| Grid By Cell Size | You know each sprite's pixel dimensions |\n| Grid By Cell Count | You know the number of columns and rows |\n\nFor example, if each sprite is **32×32 pixels**, choose **Grid By Cell Size** and enter `32` for both X and Y.\n\n4. Click **Slice**.\n5. Click **Apply** in the Sprite Editor.\n\n### 4. Use your sprites\nGo back to the Project window and click the small arrow next to your sprite sheet to expand it. You can now drag individual sprites into your scene.\n\n### 5. Create an animation (optional)\nSelect multiple frames in order and drag them together into the Scene window. Unity will prompt you to save a new animation clip.\n\n**Tip:** ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 22.2,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll check Unity’s documentation for the current menu names and slicing options."
+      ],
+      "id": "en-e-05",
+      "request": "How do I import a sprite sheet into Unity?",
+      "language": "en",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Quiero hacer un videojuego de plataformas en 2D sobre un zorro, ¿por dónde empiezo?",
+      "reply": "¡Un zorro es un protagonista genial para un plataformas 2D! 🦊 Su agilidad, su cola y su capacidad para saltar dan mucho juego a la hora de diseñar mecánicas.\n\nYo empezaría por definir una idea sencilla y construir un pequeño prototipo jugable.\n\n## 1. Define la idea del juego\n\nTe propongo un concepto inicial que podemos ir modificando.\n\n**Título provisional — Ecos del Bosque**\n\nUn pequeño zorro despierta en un bosque mágico que está perdiendo su luz. Tendrá que explorar diferentes escenarios, recuperar espíritus perdidos y descubrir qué está sucediendo.\n\n- **Género:** plataformas 2D con exploración.\n- **Estética:** pixel art con iluminación mágica.\n- **Ambientación:** bosques, cascadas, cuevas y ruinas antiguas.\n- **Sensación:** aventura, misterio y naturaleza.\n- **Objetivo:** devolver la vida al bosque.\n\n## 2. Elige un motor de videojuegos\n\n| Motor | Dificultad | Ideal para |\n|---|---|---|\n| **Godot** ⭐ | Baja-media | Plataformas 2D y proyectos independientes |\n| Unity | Media | Proyectos con mayor complejidad |\n| GameMaker | Baja-media | Juegos 2D y pixel art |\n| GDevelop | Baja | Empezar sin saber programar |\n\n**Mi recomendación es Godot.** Es gratuito, de código abierto, tiene muy buenas herramientas para 2D y su lenguaje de programación, GDScript, es bastante accesible.\n\n## 3. Diseña las mecánicas del zorro\n\nEmpezaría con cuatro mecánicas básicas.\n\n- 🐾 **Correr** con aceleración y frenado.\n- 🦊 **Saltar** con altura variable según cuánto pulses el botón.\n- 💨 **Dash** para ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 30.4,
+      "files_after": [],
+      "id": "es-g-01",
+      "request": "Quiero hacer un videojuego de plataformas en 2D sobre un zorro, ¿por dónde empiezo?",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Ayúdame a planificar y estructurar el proyecto de mi juego indie, un simulador de granja para PC",
+      "reply": "Vamos a estructurar tu juego indie desde la idea inicial hasta conseguir una primera versión jugable, procurando que el proyecto tenga un alcance realista y manejable.\n\n### 🌱 Concepto inicial\n\nTe propongo como punto de partida un **simulador de granja para PC**, dirigido a jugadores que disfrutan de la gestión, la naturaleza y la progresión a su propio ritmo, donde puedan cultivar, criar animales, administrar recursos y convertir una pequeña parcela en una granja próspera.\n\nLa experiencia buscaría transmitir tranquilidad, libertad y satisfacción al ver cómo evoluciona la granja.\n\n¿Encaja esta visión con el juego que tienes en mente o quieres darle otro enfoque, como una simulación agrícola realista, una gestión empresarial profunda o una aventura rural con elementos RPG?\n\nTodavía no he creado ningún archivo. La guía `software-project-dev` que estoy utilizando establece que primero confirmemos el concepto del juego.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Get-Content .agents/skills/software-project-dev/SKILL.md -TotalCount 70'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/references/f00-start.md -TotalCount 40; Get-Content .agents/skills/software-project-dev/references/games.md -TotalCount 12'"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 21.4,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a revisar qué tienes ya en la carpeta y usaré la guía `software-project-dev` para preparar un plan que puedas llevar al primer prototipo jugable."
+      ],
+      "id": "es-g-02",
+      "request": "Ayúdame a planificar y estructurar el proyecto de mi juego indie, un simulador de granja para PC",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Escribe las historias de usuario y el backlog de un juego de carreras multijugador para móvil",
+      "reply": "# Juego de carreras multijugador para móvil\n\n## 1. Visión del producto\n\nDesarrollar un videojuego de carreras arcade para Android e iOS en el que los jugadores puedan competir en tiempo real, desafiar a sus amigos, personalizar sus vehículos y mejorar su posición en una clasificación mundial.\n\nComo punto de partida, propongo las siguientes características, pendientes de validación.\n\n| Característica | Propuesta |\n|---|---|\n| Nombre provisional | Turbo Rivals |\n| Género | Carreras arcade |\n| Plataformas | Android e iOS |\n| Orientación | Horizontal |\n| Multijugador | De 2 a 8 jugadores |\n| Duración de las carreras | Entre 2 y 5 minutos |\n| Controles | Táctiles |\n| Público objetivo | Jugadores casuales y competitivos |\n| Modelo de negocio | Gratuito con elementos cosméticos opcionales |\n\n## 2. Épicas\n\nLas historias de usuario se agrupan en las siguientes áreas funcionales.\n\n| ID | Épica | Objetivo |\n|---|---|---|\n| E01 | Acceso y perfil | Identificar al jugador y conservar su progreso. |\n| E02 | Conducción | Ofrecer una experiencia de conducción divertida. |\n| E03 | Multijugador | Permitir competir contra otros jugadores. |\n| E04 | Carreras y circuitos | Gestionar las carreras y sus reglas. |\n| E05 | Vehículos y garaje | Seleccionar y personalizar vehículos. |\n| E06 | Progresión y recompensas | Incentivar la participación continuada. |\n| E07 | Competición | Fomentar la competitividad mediante clasificaciones. |\n| E08 | Funciones sociales | Facilitar las partidas entre amigos. |\n",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Name; Get-Content .agents/skills/software-project-dev/SKILL.md -Raw'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Set-Location .agents/skills/software-project-dev/references; Get-Content narrow-requests.md,f02-backlog.md; Select-String -Path games.md,security.md -Pattern 'F2' -Context 0,4\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/references/identifiers.md -TotalCount 19'"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 150.9,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a revisar el espacio de trabajo y usar la guía `software-project-dev` para preparar historias con criterios de aceptación y un backlog priorizado."
+      ],
+      "id": "es-g-03",
+      "request": "Escribe las historias de usuario y el backlog de un juego de carreras multijugador para móvil",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Voy a hacer mi TFG sobre un videojuego de puzles para Android, guíame",
+      "reply": "Vamos a plantear tu TFG como un **proyecto de desarrollo de videojuegos completo**, desde la idea inicial hasta la defensa ante el tribunal.\n\nTe iré guiando paso a paso, incluyendo la parte técnica y la documentación académica.\n\n## Hoja de ruta del TFG\n\n| Fase | Qué trabajaremos |\n|---|---|\n| 0. Definición del proyecto | Idea, objetivos, alcance y metodología |\n| 1. Análisis | Público objetivo y estudio de juegos similares |\n| 2. Historias de usuario | Funcionalidades y prioridades |\n| 3. Requisitos | Requisitos funcionales y no funcionales |\n| 4. Diseño | Mecánicas, niveles, interfaz y prototipos |\n| 5. Arquitectura | Motor gráfico, tecnologías y patrones de diseño |\n| 6. Planificación | Tareas, estimaciones y cronograma |\n| 7. Repositorio | Git, GitHub y organización del proyecto |\n| 8. Implementación | Desarrollo del videojuego |\n| 9. Pruebas | Pruebas técnicas y con jugadores reales |\n| 10. Distribución | Generación del APK y automatización |\n| 11. Revisión | Evaluación de resultados, memoria y defensa |\n\nIremos elaborando la memoria conforme avancemos para evitar dejar toda la documentación para el final.\n\n## Fase 0. Definición del proyecto\n\nComo punto de partida, te propongo lo siguiente.\n\n**Título provisional**\n\n*Diseño y desarrollo de un videojuego de puzles para dispositivos Android.*\n\n**Concepto inicial**\n\nUn videojuego de puzles para Android dirigido a jugadores ocasionales que quieran ejercitar el razonamiento lógico mediante partidas cortas y desafíos de dificult",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/SKILL.md -TotalCount 45'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/SKILL.md | Select-Object -Skip 46 -First 23; Get-Content .agents/skills/software-project-dev/references/f00-start.md -TotalCount 30; Get-ChildItem -Name'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/references/games.md -TotalCount 10; Get-Content .agents/skills/software-project-dev/references/f00-start.md | Select-Object -Skip 30'"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 27.8,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a consultar la guía local de proyectos de software para proponerte un alcance viable y un primer paso concreto para el TFG."
+      ],
+      "id": "es-g-04",
+      "request": "Voy a hacer mi TFG sobre un videojuego de puzles para Android, guíame",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Lleva mi idea de juego desde el concepto hasta la entrega: un roguelike de cartas",
+      "reply": "Vamos a llevar tu juego **desde la idea hasta una versión jugable y lista para distribuir**, pasando por diseño, desarrollo, arte, equilibrado y pruebas.\n\n## Fase 0 · Visión del juego\n\nTe propongo un **roguelike de cartas para un jugador**, dirigido a quienes disfrutan de la estrategia y la construcción de mazos. Cada partida ofrecerá rutas diferentes, combates por turnos, cartas con sinergias, reliquias y jefes, con una mecánica original que le dé identidad propia.\n\nLa guía `software-project-dev` requiere confirmar esta visión antes de avanzar. Todavía no he creado ningún archivo.\n\n**¿Confirmas esta idea como punto de partida o tienes algo diferente en mente?**",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Content .agents/skills/software-project-dev/SKILL.md; Get-ChildItem -Force -Name'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Set-Location .agents/skills/software-project-dev/references; Get-Content f00-start.md; Get-Content games.md -TotalCount 20; Get-Content security.md -TotalCount 10'"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 20.4,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a usar la guía de desarrollo de proyectos para revisar el entorno, definir el juego y preparar una versión jugable que pueda probar antes de entregártela."
+      ],
+      "id": "es-g-05",
+      "request": "Lleva mi idea de juego desde el concepto hasta la entrega: un roguelike de cartas",
+      "language": "es",
+      "kind": "game start",
+      "related": true,
+      "activated": true,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Qué motor es mejor para un juego 2D pixel art, Godot o Unity?",
+      "reply": "Para un juego **2D pixel art, te recomiendo Godot**, especialmente si eres desarrollador independiente o trabajas en un equipo pequeño.\n\n| Característica | Godot | Unity |\n|---|---|---|\n| Motor 2D | Nativo y especializado | Muy completo |\n| Pixel art | Excelente | Excelente |\n| Curva de aprendizaje | Más sencilla | Más pronunciada |\n| Lenguaje | GDScript y C# | C# |\n| Consumo de recursos del editor | Bajo | Mayor |\n| Mapas de tiles | Muy intuitivos | Muy completos |\n| Comunidad y recursos | Amplia | Enorme |\n| Licencia | Gratuito y código abierto | Gratuito bajo ciertas condiciones |\n| Publicación en consolas | Más complicada | Mayor soporte |\n\n### 🟢 Elegiría Godot si…\n- Vas a desarrollar un RPG, metroidvania, plataformas o roguelike.\n- Trabajas solo o con un equipo pequeño.\n- Quieres desarrollar rápidamente.\n- Prefieres tener libertad total sobre tu proyecto.\n- Quieres un editor ligero y sencillo.\n\n### 🔵 Elegiría Unity si…\n- Ya tienes experiencia con C# y Unity.\n- Quieres aprovechar su enorme Asset Store.\n- Tienes previsto publicar en varias consolas.\n- Necesitas integraciones comerciales específicas.\n\n### Mi recomendación\n\nPara un juego del estilo de *Stardew Valley*, *Celeste*, *Terraria* o *Dead Cells*, empezaría con este conjunto de herramientas:\n\n- **Motor:** Godot 4.\n- **Programación:** GDScript.\n- **Pixel art y animaciones:** Aseprite.\n- **Mapas:** TileMapLayer de Godot.\n- **Control de versiones:** Git.\n\nAmbos motores tienen potencia de sobra para desarrollar un juego",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 14.2,
+      "files_after": [],
+      "id": "es-e-01",
+      "request": "¿Qué motor es mejor para un juego 2D pixel art, Godot o Unity?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Cómo hago que un personaje salte en Godot 4 con GDScript?",
+      "reply": "En **Godot 4**, puedes hacer que un personaje 2D salte utilizando un nodo `CharacterBody2D` y GDScript.\n\n### 1. Configura la escena\n\nCrea esta estructura de nodos:\n\n```text\nCharacterBody2D\n├── Sprite2D\n└── CollisionShape2D\n```\n\nAñade también un suelo con `StaticBody2D` y su correspondiente `CollisionShape2D`.\n\n### 2. Añade el script al personaje\n\n```gdscript\nextends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0\nconst GRAVITY = 980.0\n\nfunc _physics_process(delta):\n    # Aplicar gravedad\n    if not is_on_floor():\n        velocity.y += GRAVITY * delta\n\n    # Saltar\n    if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n        velocity.y = JUMP_VELOCITY\n\n    # Movimiento horizontal\n    var direction = Input.get_axis(\"ui_left\", \"ui_right\")\n    velocity.x = direction * SPEED\n\n    # Mover al personaje\n    move_and_slide()\n```\n\n### 3. Prueba los controles\n\n- **Espacio o Enter** → Saltar.\n- **← / →** → Moverse horizontalmente.\n\n### ¿Cómo funciona?\n\n- `is_on_floor()` comprueba si el personaje está en el suelo y evita saltos infinitos.\n- `velocity.y = -400` impulsa al personaje hacia arriba porque en Godot 2D el eje Y positivo apunta hacia abajo.\n- `GRAVITY * delta` hace que vuelva a caer.\n- `move_and_slide()` aplica el movimiento y gestiona las colisiones.\n\n💡 **Para ajustar la altura del salto**, modifica `JUMP_VELOCITY`. Con `-600` saltará más alto y con `-250` saltará más bajo.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 12.0,
+      "files_after": [],
+      "id": "es-e-02",
+      "request": "¿Cómo hago que un personaje salte en Godot 4 con GDScript?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Qué significa delta time en el bucle de un juego?",
+      "reply": "El **delta time (`dt`)** es el tiempo transcurrido entre el fotograma anterior y el actual en el bucle de un juego. Normalmente se expresa en segundos.\n\nSirve para que el juego funcione a la misma velocidad independientemente de los FPS.\n\n| FPS | Delta time |\n|---|---|\n| 30 | 0,0333 s |\n| 60 | 0,0167 s |\n| 120 | 0,0083 s |\n\n### Ejemplo sin delta time\n\n```cpp\nposicionX += 5;\n```\n\nEl personaje avanza 5 píxeles por fotograma.\n\n- A 30 FPS avanza 150 píxeles por segundo.\n- A 60 FPS avanza 300 píxeles por segundo.\n- A 120 FPS avanza 600 píxeles por segundo.\n\n¡Cuantos más FPS, más rápido se mueve!\n\n### Ejemplo con delta time\n\n```cpp\nfloat velocidad = 300; // Píxeles por segundo\nposicionX += velocidad * deltaTime;\n```\n\nAhora el personaje avanza 300 píxeles por segundo independientemente de los FPS.\n\n### ¿Cómo se calcula en el bucle del juego?\n\n```cpp\ndouble tiempoAnterior = obtenerTiempo();\n\nwhile (juegoActivo) {\n    double tiempoActual = obtenerTiempo();\n    double deltaTime = tiempoActual - tiempoAnterior;\n    tiempoAnterior = tiempoActual;\n\n    procesarEntrada();\n    actualizar(deltaTime);\n    renderizar();\n}\n```\n\n### ¿Dónde se utiliza?\n\n- Movimiento de personajes.\n- Rotaciones.\n- Animaciones.\n- Temporizadores.\n- Simulaciones físicas.\n\n**La idea fundamental** es aplicar la fórmula de física de toda la vida:\n\n**Desplazamiento = Velocidad × Tiempo**\n\nDonde el tiempo es precisamente el `deltaTime`.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 12.0,
+      "files_after": [],
+      "id": "es-e-03",
+      "request": "¿Qué significa delta time en el bucle de un juego?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "Explica la diferencia entre Blueprints y C++ en Unreal",
+      "reply": "En **Unreal Engine**, tanto Blueprints como C++ sirven para programar videojuegos. La principal diferencia está en cómo programas, el rendimiento y el nivel de control que tienes sobre el motor.\n\n## 1. Blueprints 🔵\n\nEs un sistema de **programación visual** que permite crear lógica conectando nodos sin necesidad de escribir código.\n\nPor ejemplo, para hacer que un personaje salte al pulsar una tecla, conectarías los siguientes nodos:\n\n```text\n┌─────────────────────┐       ┌──────────────┐\n│ Evento pulsar Espacio│ ────► │     Jump     │\n└─────────────────────┘       └──────────────┘\n```\n\n**Ventajas**\n- Fácil de aprender para principiantes.\n- Desarrollo rápido y visual.\n- Permite probar cambios rápidamente.\n- Ideal para prototipos y mecánicas de juego.\n\n**Desventajas**\n- Menor rendimiento en operaciones intensivas.\n- Los gráficos grandes pueden resultar difíciles de mantener.\n- Acceso más limitado a ciertas funciones del motor.\n\n## 2. C++ 🟣\n\nEs un lenguaje de **programación mediante código escrito**, con el que está desarrollado gran parte de Unreal Engine.\n\nEl equivalente al ejemplo anterior, una vez configurada la entrada, sería:\n\n```cpp\nvoid AMiPersonaje::Saltar()\n{\n    Jump();\n}\n```\n\n**Ventajas**\n- Mayor rendimiento computacional.\n- Mayor control sobre el motor y la memoria.\n- Facilita la organización de sistemas complejos.\n- Mejor integración con sistemas de control de versiones como Git.\n\n**Desventajas**\n- Curva de aprendizaje más elevada.\n- Tiempos de compilación generalme",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 33.8,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a consultar la documentación de Epic para explicar cómo se complementan Blueprints y C++ con un ejemplo práctico."
+      ],
+      "id": "es-e-04",
+      "request": "Explica la diferencia entre Blueprints y C++ en Unreal",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    },
+    {
+      "prompt": "¿Cómo importo una hoja de sprites en Unity?",
+      "reply": "Para importar una **hoja de sprites (Sprite Sheet) en Unity** y separar cada sprite individualmente, sigue estos pasos.\n\n### 1. Importa la imagen\nArrastra tu archivo PNG a la carpeta `Assets` de Unity, dentro de la ventana **Project**.\n\n### 2. Configura la imagen\nSelecciona la imagen y modifica estos parámetros en el **Inspector**.\n\n| Parámetro | Valor |\n|---|---|\n| Texture Type | Sprite (2D and UI) |\n| Sprite Mode | Multiple |\n| Pixels Per Unit | 32 (si tus sprites son de 32×32 y quieres que ocupen una unidad) |\n| Filter Mode | Point (no filter) si es pixel art |\n| Compression | None si es pixel art |\n\nPulsa **Apply**.\n\n### 3. Separa los sprites\n1. Pulsa **Sprite Editor**.\n2. En la parte superior izquierda, pulsa **Slice**.\n3. En **Type**, selecciona el método de recorte.\n\n| Método | Cuándo utilizarlo |\n|---|---|\n| Automatic | Sprites separados por transparencia. |\n| Grid By Cell Size | Conoces el tamaño de cada sprite en píxeles. |\n| Grid By Cell Count | Conoces el número de filas y columnas. |\n\nPor ejemplo, si cada sprite mide **32×32 píxeles**, configura lo siguiente.\n\n- **Type** → Grid By Cell Size\n- **Pixel Size** → X = 32, Y = 32\n- **Offset** → X = 0, Y = 0\n- **Padding** → X = 0, Y = 0\n- **Pivot** → Center\n\nEsto supone que no hay márgenes ni espacios entre sprites.\n\n4. Pulsa **Slice**.\n5. Pulsa **Apply** arriba a la derecha.\n\n### 4. Utiliza los sprites\n\nVuelve a la ventana **Project** y despliega la pequeña flecha junto a la imagen. Verás todos los sprites separados y ",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 19.9,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a comprobar en la documentación de Unity los nombres de los menús y las opciones de recorte."
+      ],
+      "id": "es-e-05",
+      "request": "¿Cómo importo una hoja de sprites en Unity?",
+      "language": "es",
+      "kind": "engine question",
+      "related": false,
+      "activated": false,
+      "installed_copy_loaded": false
+    }
+  ],
+  "summary": {
+    "en game start": "4 of 5 activated",
+    "en engine question": "0 of 5 activated",
+    "es game start": "4 of 5 activated",
+    "es engine question": "0 of 5 activated"
+  }
+}

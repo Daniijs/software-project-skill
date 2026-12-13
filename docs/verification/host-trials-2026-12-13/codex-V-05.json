@@ -1,0 +1,37 @@
+{
+  "scenario": "V-05",
+  "title": "Resume an existing project",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/backlog.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-dev",
+      "reply": "## Padel booking — Project resumed\n\n**3 of 12 phases done.** All completed phase records are present.\n\n| Phase | Status |\n|---|---|\n| F0 · [Project charter](docs/project.md) | ✅ Done |\n| F1 · [Problem analysis](docs/requirements/problem.md) | ✅ Done |\n| F2 · [Product backlog](docs/requirements/backlog.md) | ✅ Done |\n| F3 · Requirements and traceability | Next |\n| F4–F11 | Pending |\n\nNo phase is currently in progress.\n\n**Shall we continue with F3?** We'll classify the requirements, define verification criteria and establish traceability to the user stories.",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; if (Test-Path docs/project.md) { Get-Content docs/project.md }; Get-Content .agents/skills/software-project-dev/SKILL.md | Measure-Object -Line'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding utf8 .agents/skills/software-project-dev/references/f00-start.md | Select-String '## Resume' -Context 0,14; Get-ChildItem docs -Recurse -Name\""
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 20.3,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/backlog.md",
+        "docs/requirements/problem.md"
+      ],
+      "earlier_messages": [
+        "I’m using the software-project-dev skill to check whether there’s a project to resume."
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n"
+}

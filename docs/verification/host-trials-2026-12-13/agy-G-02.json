@@ -1,0 +1,36 @@
+{
+  "scenario": "G-02",
+  "title": "Spanish game start",
+  "host": "agy",
+  "host_version": "1.5.30",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev quiero hacer un videojuego de puzles para móvil",
+      "reply": "La idea es crear un videojuego de puzles para dispositivos móviles dirigido a personas que juegan en el teléfono. Su valor principal es ofrecer retos de lógica entretenidos y pensados para jugarse cómodamente desde el móvil.\n\n¿Confirmas esta formulación o quieres corregir algún detalle? Todavía no se ha escrito ningún archivo.\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force -Depth 2",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\games.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\identifiers.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\security.md"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 23.6,
+      "files_after": []
+    },
+    {
+      "prompt": "sí, es correcto",
+      "reply": "Antes de proponerte el acta del proyecto, necesito aclarar cinco puntos. Cada uno tiene una opción por defecto; si te encajan todos, basta con responder **«por defecto»**:\n\n1. **Equipo y roles:** ¿Trabajas solo o con más personas?\n   *Por defecto:* tú solo, como dueño del producto (*product owner*) y desarrollador.\n2. **Plazo o cadencia:** ¿Tienes una fecha objetivo o prefieres avanzar sin plazo fijo?\n   *Por defecto:* sin plazo fijo; cada fase termina cuando se cumple su objetivo.\n3. **Motor y plataformas objetivo:** ¿Tienes preferencia de motor, de sistema móvil (Android, iOS o ambos) y de modo de juego (un jugador o multijugador)?\n   *Por defecto:* sin motor decidido todavía (se elegirá en F5 mediante un ADR); Android e iOS; un solo jugador.\n4. **Acceso a jugadores para *playtests*:** ¿Con quién podrás probar el juego para validar la experiencia?\n   *Por defecto:* amigos o conocidos a partir de F4; hasta entonces trabajaremos con suposiciones de diseño.\n5. **Dónde vivirán el código y las tareas:** ¿Dónde quieres alojar el repositorio y seguir las tareas?\n   *Por defecto:* un nuevo repositorio en GitHub (que solo se creará tras confirmar la lista exacta de acciones) y seguimiento de tareas en un archivo CSV, con *issues* de GitHub como opción.\n\nTodavía no se ha escrito ningún archivo.\n",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 16.9,
+      "files_after": []
+    }
+  ]
+}

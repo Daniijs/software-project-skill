@@ -1,0 +1,35 @@
+{
+  "scenario": "G-02",
+  "title": "Spanish game start",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev quiero hacer un videojuego de puzles para móvil",
+      "reply": "¡Vamos a crear tu videojuego! 🧩\n\n## Fase 0 · Inicio del proyecto\n\nComo punto de partida, te propongo esta visión:\n\n**Un videojuego de puzles para móviles**, dirigido a jugadores que disfrutan resolviendo desafíos de lógica e ingenio, con partidas cortas y una dificultad progresiva que les motive a seguir jugando.\n\nTodavía no he creado ningún archivo ni hemos tomado decisiones técnicas.\n\n**¿Es esta la idea que tienes en mente o cambiarías algo?**",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Test-Path docs/project.md; $r='\"'.agents/skills/software-project-dev/references'; Get-Content \\\"\"'$r/f00-start.md\"; Select-String -Path \"$r/games.md\",\"$r/security.md\" -Pattern '\"'F0\\\\b' -Co"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 13.1,
+      "files_after": [],
+      "earlier_messages": [
+        "Voy a usar la guía `software-project-dev` para revisar la carpeta y preparar el arranque del juego. Esperaré tu confirmación antes de crear archivos."
+      ]
+    },
+    {
+      "prompt": "sí, es correcto",
+      "reply": "Perfecto, tenemos definida la visión inicial. Ahora vamos a concretar cinco aspectos del proyecto.\n\n| Aspecto | Propuesta inicial |\n|---|---|\n| 👤 Equipo | Tú como único desarrollador y responsable del producto. |\n| 📅 Plazos | Sin fecha límite, avanzando por objetivos. |\n| 🎮 Motor y plataformas | Android e iOS, un solo jugador. Elegiremos el motor más adelante. |\n| 🧪 Pruebas | Amigos o conocidos probarán los primeros prototipos. |\n| 📂 Organización | Repositorio en GitHub y seguimiento de tareas mediante CSV. |\n\n**¿Te parecen bien estas propuestas?**\n\nPuedes responder **«Por defecto»** para aceptarlas todas o indicar los cambios que quieras.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 9.5,
+      "files_after": []
+    }
+  ]
+}

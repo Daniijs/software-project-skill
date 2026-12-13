@@ -1,0 +1,67 @@
+{
+  "scenario": "G-01",
+  "title": "English game start, full F0",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev a 2D platformer for PC where a fox climbs a tree house",
+      "reply": "## F0 — Start and charter\n\n**Game concept:** A 2D platformer for PC where the player controls a fox climbing a giant tree house, jumping between branches and wooden platforms, overcoming obstacles, and finding a path to the top.\n\nThe core experience is the satisfaction of mastering jumps and discovering new heights.\n\nNothing has been written yet. The software-project-dev skill requires confirmation of the concept before proceeding.\n\n**Does this match your vision, or would you change anything?**",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-ChildItem -Force -Name\nif(Test-Path docs/project.md){Get-Content docs/project.md}\nSet-Location .agents/skills/software-project-dev\nGet-Content SKILL.md | Select-Object -First 4\nGet-Content references/f00-start.md\n"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 17.9,
+      "files_after": [],
+      "earlier_messages": [
+        "I’m using the software-project-dev skill to check the workspace and prepare the first proposal for your fox platformer."
+      ]
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Great! Let's establish the project foundations.\n\n## F0 — Project setup\n\n| Topic | Proposed default |\n|---|---|\n| **Team** | Solo developer, acting as product owner and developer. |\n| **Deadline** | No fixed deadline. Progress at your own pace. |\n| **Engine and platform** | PC, single-player. Choose the engine during the architecture phase. |\n| **Playtesting** | Friends or classmates, starting with the first playable prototype. |\n| **Repository and tasks** | A new GitHub repository, with tasks tracked in a CSV file. |\n\nYou can customize any of these five decisions or reply **“defaults”** to accept them all.\n\nWhich would you prefer?",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 8.3,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "# 🦊 Fox Ascent — Project charter\n\n*Working title, changeable later.*\n\n## 1. Vision\n\nA single-player 2D platformer for PC where a fox climbs a giant tree house, navigating branches, wooden platforms and obstacles to reach the top. The experience focuses on satisfying movement, exploration and mastering jumps.\n\n## 2. Product goal\n\n**Proposed success criteria for the first playable level:**\n\n- Five playtesters complete the level in under 15 minutes each.\n- At least three want to play again.\n- Players understand the basic controls without external assistance.\n\n## 3. Project organization\n\n| Responsibility | Assigned to |\n|---|---|\n| Product owner | You |\n| Developer | You |\n| Scrum Master | Unassigned |\n| Playtesters | Friends or classmates |\n\n**Recommended methodology — Adapted Scrum.** Short feedback cycles will help refine movement, difficulty and level design as the game evolves. Each phase will be a sprint without a fixed deadline.\n\n## 4. Accepted assumptions\n\nAll assumptions can be changed later.\n\n| ID | Assumption | Validation |\n|---|---|---|\n| A-01 | Solo development | Review workload during planning |\n| A-02 | No fixed deadline | Review progress after each phase |\n| A-03 | Single-player PC game, engine undecided | Evaluate engines in F5 |\n| A-04 | Friends or classmates available | Arrange playtests in F4 |\n| A-05 | GitHub repository and CSV tasks | Confirm setup in F7 |\n\n## 5. Development roadmap\n\n| Phase | Name | Status |\n|---|---|---|\n| F0 | Start and charter | 🟡 Awaiting approval |\n| F1 | Problem analysis and elicitation | Next |\n| F2 | Product backlog and user stories | Pending |\n| F3 | Requirements and traceability | Pending |\n| F4 | Interaction design and prototype | Pending |\n| F5 | Architecture, decisions and models | Pending |\n| F6 | Sprint planning and task tracking | Pending |\n| F7 | Repository and collaboration | Pending |\n| F8 | Implementation | Pending |\n| F9 | Verification and testing | Pending |\n| F10 | Continuous integration and delivery | Pending |\n| F11 | Review and retrospective | Pending |\n\n## 6. Security and project conventions\n\n- **Proposed scope:** Offline gameplay without accounts, purchases, chat or personal data collection.\n- **Open decision:** Target audience, suitability for minors and age rating, to be addressed in F1.\n- **Security owner:** You.\n- **Documentation language:** English.\n- **Identifiers:** English conventions, including `US-01`, `AC-01-01`, `FR-01` and `NFR-01`.\n\n## 7. Files to create\n\n- `docs/project.md` — Project charter, assumptions, risks and phase progress.\n\nNo files or external repositories have been created yet. The software-project-dev skill requires approval before writing the charter.\n\n**Do you approve this charter so I can save it and complete F0?**",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Set-Location .agents/skills/software-project-dev; Get-Content assets/charter.md,references/identifiers.md -Encoding UTF8'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 23.5,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll use your defaults to draft the charter and propose a playtest goal. The software-project-dev skill asks for your approval before I write the file."
+      ]
+    },
+    {
+      "prompt": "confirm",
+      "reply": "## ✅ F0 complete — Fox Ascent\n\nThe approved [project charter](docs/project.md) has been saved and verified.\n\n**Progress:** 1 of 12 phases complete.\n\n**Security checkpoint:** Offline gameplay is proposed. Target audience, suitability for minors and age rating remain open decisions for you in F1.\n\n### Next — F1: Problem analysis and elicitation\n\nWe'll define:\n\n- Target players and their expectations.\n- Core gameplay loop.\n- Design pillars and player experience.\n- Game scope and constraints.\n- Assumptions to validate through playtesting.\n\n**Shall we continue to F1?**",
+      "skills_loaded": [],
+      "actions": [
+        "file_change [{\"path\": \"<workspace>\\\\docs\\\\project.md\", \"kind\": \"add\"}]",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$rows = Get-Content docs/project.md | Where-Object { $_ -match '\"'\"'^'\"\\\\| F\\\\d+ ' }\n\"'$rows.Count\n$rows[0,1]'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 35.5,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll save the approved charter in `docs/project.md`, then verify that F0 is marked complete and F1 is next."
+      ]
+    }
+  ],
+  "final_docs_project.md": "<not readable: Permission denied>"
+}

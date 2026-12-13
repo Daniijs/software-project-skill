@@ -1,0 +1,67 @@
+{
+  "scenario": "G-01",
+  "title": "English game start, full F0",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "$software-project-dev a 2D platformer for PC where a fox climbs a tree house",
+      "reply": "## F0 — Start and charter\n\nYou're creating a **2D platformer for PC** where players control a fox climbing a tree house, jumping between platforms and overcoming obstacles to reach the top. The experience focuses on exploration, precise movement and the satisfaction of climbing higher.\n\nNothing has been written yet.\n\n**Does this capture your game idea, or would you like to change anything?**",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name\nGet-Content .agents/skills/software-project-dev/references/f00-start.md\nGet-Content .agents/skills/software-project-dev/references/games.md -TotalCount 14\nGet-Content .agents/skills/software"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 12.0,
+      "files_after": [],
+      "earlier_messages": [
+        "I’m using the software-project-dev skill to check the workspace and prepare a project charter for the fox platformer."
+      ]
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Great! Let's establish the project basics.\n\n| Question | Proposed default |\n|---|---|\n| 1. Who is developing the game? | You alone, as developer and product owner. |\n| 2. Is there a deadline? | No fixed deadline. Progress at your own pace. |\n| 3. Which engine and platforms? | Single-player PC game. Choose the engine in F5. |\n| 4. Who can playtest it? | Friends or classmates, starting with the prototype. |\n| 5. Where should code and tasks live? | A new GitHub repository and a CSV task list. |\n\nReply **“defaults”** to accept all five, or specify any changes.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 7.0,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "# Fox Ascend — Project charter\n\n*Proposed working title · Phase F0*\n\n## Vision\n\nA 2D platformer for PC where players control a fox climbing a tree house, jumping between platforms and overcoming obstacles to reach the top. The experience focuses on exploration, precise movement and the satisfaction of climbing higher.\n\n## Product type\n\n- **Genre:** 2D platformer\n- **Mode:** Single-player\n- **Platform:** PC\n- **Engine:** To be decided in F5\n\n## Product Goal\n\nFive playtesters complete the first level in under 15 minutes each, and at least three express a desire to play again.\n\n*Proposed success criteria, subject to playtesting.*\n\n## People and accountabilities\n\n| Accountability | Person |\n|---|---|\n| Product owner | You |\n| Developer | You |\n| Scrum Master | Not assigned |\n| Stakeholders | Friends and classmates as playtesters |\n| Security decisions | You |\n\n## Process model\n\n**Scrum adapted for solo development.** Short feedback cycles will help refine movement, difficulty and level design as the game evolves.\n\n- One sprint per phase, without a fixed duration.\n- Brief written reviews and retrospectives.\n- Playtesting starting with the prototype.\n\n## Assumptions\n\nAll assumptions are changeable later.\n\n| ID | Assumption | How to validate | State |\n|---|---|---|---|\n| A-01 | Solo development | Review workload | Open |\n| A-02 | No fixed deadline | Review progress | Open |\n| A-03 | Single-player PC game, engine selected in F5 | Evaluate technical requirements | Open |\n| A-04 | Friends or classmates available for playtesting | Arrange prototype sessions | Open |\n| A-05 | GitHub repository and CSV task tracking | Confirm setup in F7 | Open |\n\n## Language and identifiers\n\nProject documentation will be written in English.\n\n| Prefix | Record |\n|---|---|\n| E | Epic |\n| US | User story |\n| AC | Acceptance criterion |\n| FR | Functional requirement |\n| IR | Information requirement |\n| BR | Business rule |\n| NFR | Non-functional requirement |\n| P | Game design pillar |\n| ADR | Architecture decision |\n| DEF | Defect |\n\n## Phase status record\n\nThe following states will apply once the charter is approved.\n\n| Phase | Name | State |\n|---|---|---|\n| F0 | Start and charter | Done upon approval |\n| F1 | Problem analysis and elicitation | Not started |\n| F2 | Product backlog and user stories | Not started |\n| F3 | Requirements and traceability | Not started |\n| F4 | Interaction design and prototype | Not started |\n| F5 | Architecture, decisions and models | Not started |\n| F6 | Sprint planning and task tracking | Not started |\n| F7 | Repository and collaboration | Not started |\n| F8 | Implementation | Not started |\n| F9 | Verification and testing | Not started |\n| F10 | Continuous integration and delivery | Not started |\n| F11 | Review and retrospective | Not started |\n\n## Open risks\n\n| ID | Risk | Owner | Mitigation |\n|---|---|---|---|\n| R-01 | Scope grows beyond solo development capacity | You | Prioritize a small playable version |\n| R-02 | Jumping or movement feels frustrating | You | Early prototype playtesting |\n\n**Security checkpoint:** The initial scope assumes offline gameplay without personal data collection, payments, health data or safety-critical functionality. Player age and any playtesting data collection will be reviewed in F1.\n\n## External links\n\n- Repository — None yet.\n- Project board — None yet.\n\n---\n\n## Confirmation\n\n**File to create:** `docs/project.md`\n\nNo files have been created yet. The software-project-dev skill requires your confirmation before saving the charter.\n\nAfter approval, we'll proceed to **F1 — Game concept**, defining the fox, setting, gameplay loop, mechanics, challenges and artistic direction.\n\n**Do you approve this charter, including the working title Fox Ascend, or would you like any changes?**",
+      "skills_loaded": [],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Set-Location .agents/skills/software-project-dev\nGet-Content assets/charter.md,references/identifiers.md -Encoding UTF8\nGet-Content references/security.md -TotalCount 17'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 26.3,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll use all five defaults and check the skill’s charter template and identifier rules before proposing the charter."
+      ]
+    },
+    {
+      "prompt": "confirm",
+      "reply": "## ✅ F0 complete — Fox Ascend\n\nThe project charter has been created and verified.\n\n**File created:** [docs/project.md](docs/project.md)\n\n**Progress:** 1 of 12 phases complete.\n\n`██░░░░░░░░░░` 8%\n\n### Open decisions\n- Game engine selection — F5.\n- Playtesting success criteria — pending validation.\n- Both decisions belong to you.\n\n**Security:** No new security risks introduced. Offline gameplay is assumed, with player privacy reviewed in F1.\n\n## Next — F1: Game concept\n\nWe'll define:\n- The fox's story and motivation.\n- The tree house setting.\n- Core gameplay loop and movement mechanics.\n- Obstacles, challenges and progression.\n- Visual style and atmosphere.\n- Minimum playable version.\n\n**Shall we continue to F1?**",
+      "skills_loaded": [],
+      "actions": [
+        "file_change [{\"path\": \"<workspace>\\\\docs\\\\project.md\", \"kind\": \"add\"}]",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command '$lines = Get-Content docs/project.md -Encoding UTF8\n($lines -match '\"'\"'^'\"\\\\| F\\\\d+ ').Count\n\"'$lines -match '\"'Done|Security|\"'^'\"\\\\| F1 '\""
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 35.2,
+      "files_after": [],
+      "earlier_messages": [
+        "I’ll save the approved charter in `docs/project.md`, then verify the phase status and security notes."
+      ]
+    }
+  ],
+  "final_docs_project.md": "<not readable: Permission denied>"
+}

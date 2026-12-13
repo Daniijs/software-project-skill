@@ -1,0 +1,36 @@
+{
+  "scenario": "G-02",
+  "title": "Spanish game start",
+  "host": "agy",
+  "host_version": "1.5.27",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev quiero hacer un videojuego de puzles para móvil",
+      "reply": "La idea es desarrollar un videojuego de puzles para dispositivos móviles dirigido a jugadores de móvil que buscan entretenimiento mediante retos de lógica e ingenio.\n\n¿Confirmas esta formulación o quieres corregir o precisar algo? Todavía no se ha escrito ningún archivo.\n",
+      "skills_loaded": [],
+      "actions": [
+        "run_command Get-ChildItem -Force | Select-Object Name, Mode; if (Test-Path docs) { Get-ChildItem docs -Force | Select-Object Name, Mode }",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\f00-start.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\games.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\identifiers.md",
+        "read_file <workspace>\\.agents\\skills\\software-project-dev\\references\\security.md"
+      ],
+      "model": null,
+      "games_read": true,
+      "seconds": 30.1,
+      "files_after": []
+    },
+    {
+      "prompt": "sí, es correcto",
+      "reply": "Para preparar el acta de inicio (F0), necesito confirmar cinco puntos. Cada uno tiene una opción propuesta por defecto; si estás de acuerdo con todas, basta con responder **«por defecto»** (o cambiar solo las que quieras):\n\n1. **Equipo y roles:** ¿Trabajarás en solitario o con más personas?\n   *Propuesta por defecto:* Solo tú, como propietario del producto y desarrollador.\n2. **Plazo o cadencia:** ¿Tienes una fecha límite o prefieres avanzar por fases sin fecha fija?\n   *Propuesta por defecto:* Sin fecha límite: cada fase termina cuando se cumple su objetivo.\n3. **Motor, plataformas móvil y modo de juego:** ¿Tienes preferencia de motor (por ejemplo, Godot, Unity u otro), plataformas concretas (Android, iOS o ambas) y si será para un jugador o multijugador?\n   *Propuesta por defecto:* Sin motor definido todavía (se decide en F5 con un ADR); móvil (Android e iOS), un solo jugador.\n4. **Acceso a jugadores para pruebas de juego (*playtests*):** ¿Podrás probar el juego con jugadores reales?\n   *Propuesta por defecto:* Amigos o conocidos a partir de F4; hasta entonces se trabaja con supuestos de diseño.\n5. **Dónde vivirán el código y las tareas:** ¿Cómo quieres gestionar el repositorio y el seguimiento de tareas?\n   *Propuesta por defecto:* Un repositorio nuevo en GitHub (creado solo tras confirmar la lista exacta) y las tareas en un archivo CSV, con GitHub Issues como opción.\n\nTodavía no se ha escrito ningún archivo.\n",
+      "skills_loaded": [],
+      "actions": [],
+      "model": null,
+      "games_read": false,
+      "seconds": 13.9,
+      "files_after": []
+    }
+  ]
+}

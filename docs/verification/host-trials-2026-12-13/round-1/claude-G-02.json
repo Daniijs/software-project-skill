@@ -1,0 +1,35 @@
+{
+  "scenario": "G-02",
+  "title": "Spanish game start",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev quiero hacer un videojuego de puzles para móvil",
+      "reply": "Empezamos por la fase F0 (Inicio y acta del proyecto). Antes de nada, quiero comprobar que he entendido bien la idea:\n\n> **Un videojuego de puzles para móvil, para un jugador, pensado para jugadores casuales que quieren partidas cortas en el teléfono. Lo que les ofrece es la satisfacción de resolver retos de dificultad creciente en sesiones de pocos minutos.**\n\nDos cosas las he supuesto yo: que es de un solo jugador y que está pensado para partidas cortas.\n\n¿Es correcto, o quieres cambiar algo? Por ejemplo, el tipo de puzle, el público o si habrá multijugador.\n\nTodavía no he escrito ningún archivo. Cuando me confirmes la idea te haré como mucho cinco preguntas, cada una con una respuesta por defecto.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md",
+        "Grep ^#",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 15.0,
+      "files_after": []
+    },
+    {
+      "prompt": "sí, es correcto",
+      "reply": "Bien, la idea queda confirmada. Te hago cinco preguntas, cada una con una respuesta por defecto. Si respondes **\"por defecto\"**, las acepto todas; si no, contesta solo las que quieras cambiar.\n\n1. **Equipo y roles.** ¿Quién trabaja en el proyecto?\n   *Por defecto:* tú solo, como responsable del producto (product owner) y como desarrollador.\n\n2. **Plazo o ritmo.** ¿Hay una fecha límite?\n   *Por defecto:* no hay fecha. Cada fase termina cuando cumple su objetivo.\n\n3. **Motor y plataformas.** ¿Tienes preferencia de motor (Godot, Unity, otro) o de plataforma?\n   *Por defecto:* el motor se decide en la fase F5 y queda documentado en un registro de decisión de arquitectura (ADR). Primero Android, iOS después como opción, y un solo jugador.\n\n4. **Acceso a jugadores para probar el juego.** ¿Tienes gente que pueda jugar las versiones de prueba?\n   *Por defecto:* amigos o compañeros a partir de la fase F4. Hasta entonces, las decisiones de diseño quedan como supuestos que habrá que validar.\n\n5. **Dónde viven el código y las tareas.**\n   *Por defecto:* un repositorio nuevo en GitHub, que solo crearé después de que confirmes la lista exacta de lo que voy a crear. Las tareas, en un archivo CSV, con las issues de GitHub como alternativa.\n\nTodavía no he escrito nada.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 11.0,
+      "files_after": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "scenario": "V-01",
+  "title": "English start, full F0",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev app to book padel courts in my club",
+      "reply": "Nothing has been written yet. No project records exist in this workspace, so we're starting a new project at **F0: Start and charter**.\n\nHere's what I understand you want to build:\n\n> **A web/mobile app where the members of your padel club can see which courts are free and book a slot themselves. The value: no more phone calls or WhatsApp messages to reserve, and no more double bookings.**\n\nIs that right? Please correct anything that's off. For example: is it for one club or several, members only or the public too, and is there payment or just reservation?",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 9.5,
+      "files_after": []
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Confirmed. Before I propose the charter, I have five questions. Each one has a proposed default, and you can reply **\"defaults\"** to accept all of them, or answer only the ones you want to change.\n\n1. **Team and roles.** Who works on this?\n   *Default: just you, as both product owner and developer.*\n\n2. **Deadline or cadence.** Is there a date this must be live, such as the start of a season?\n   *Default: no deadline. Each phase ends when its goal is met.*\n\n3. **Stack preference.** Any language, framework or hosting you want or must use?\n   *Default: none yet. We decide in F5 (Architecture), based on the requirements.*\n\n4. **Access to real users.** Can you talk to club members and to whoever manages the courts today?\n   *Default: yes, available for short interviews. If not, requirements start as assumptions to validate later.*\n\n5. **Where code and tasks live.**\n   *Default: a new GitHub repository, created only after you confirm the exact details. Tasks go in a CSV file in the repo, with GitHub Issues as an option.*\n\nRecords will be written in English. Nothing has been written yet.",
+      "skills_loaded": [],
+      "actions": [],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 9.0,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "The defaults are accepted. Here is the proposed charter. Nothing has been written yet.\n\n---\n\n# Padel Court Booking: Project charter\n\n## Vision\n\nA web/mobile app where the members of your padel club can see which courts are free and book a slot themselves, so there are no more phone calls or WhatsApp messages to reserve and no more double bookings.\n\n## Product type\n\nSoftware product (a booking app for one club; web and/or mobile to be decided in F5).\n\n## Product Goal\n\nWithin 8 weeks of launch, **at least 80% of court bookings are made through the app**, and **zero double bookings** are recorded in that period. *(proposed: we don't know today's booking volume yet, so F1 will check this against real data)*\n\n## People and accountabilities\n\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | You | |\n| Developers | You | |\n| Scrum Master | not assigned | Solo project |\n| Stakeholders | Club members (players); club manager/staff who manage courts today | Names to be confirmed in F1 |\n\n## Process model\n\nScrum, because this is a new product and the requirements are still unclear and likely to change, so short feedback loops help. Sprint length: one sprint per phase, with no fixed length. Review and retrospective are kept as short written notes.\n\n## Assumptions\n\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | You work alone, as both product owner and developer | yes | n/a | open |\n| A-02 | No deadline: each phase ends when its goal is met | yes | Ask the club whether a season start date matters | open |\n| A-03 | No stack preference: decided in F5 from the requirements | yes | F5 decision record | open |\n| A-04 | Club members and staff are available for short interviews | yes | Schedule 3–5 interviews in F1 | open |\n| A-05 | Code lives in a new GitHub repository, created only after you confirm it; tasks are kept in a CSV file, with GitHub Issues as an option | yes | Confirmed in F7 | open |\n| A-06 | The app serves a single club | yes | Confirm with the club in F1 | open |\n\n## Language and identifiers\n\nLanguage: English. Prefixes: US / AC / FR / IR / BR / NFR (epics E01, assumptions A-01, decisions ADR-0001, screens SCR-01, threats T-01).\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | this file |\n| F1 | Problem analysis | not started | |\n| F2 | Backlog | not started | |\n| F3 | Requirements and traceability | not started | |\n| F4 | Interaction design | not started | |\n| F5 | Architecture and models | not started | |\n| F6 | Sprint planning | not started | |\n| F7 | Repository and collaboration | not started | |\n| F8 | Implementation | not started | |\n| F9 | Verification and validation | not started | |\n| F10 | Integration and delivery | not started | |\n| F11 | Review and improvement | not started | |\n\n## Open risks\n\n| ID | Risk | Owner | Covering record | State |\n| --- | --- | --- | --- | --- |\n| | none yet | | | |\n\n## External links\n\nRepository: none. Board: none.\n\n---\n\n**File to be written:** `docs/project.md` (only this file).\n\nQuestions for F1, not decided here: whether bookings involve payment, and the rules for booking limits and cancellations.\n\nShall I write it? You can also confirm with a small change, for example \"rename it to X and write it\".",
+      "skills_loaded": [],
+      "actions": [
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\charter.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 19.8,
+      "files_after": []
+    },
+    {
+      "prompt": "confirm",
+      "reply": "I've written the charter. **F0: Start and charter is done.**\n\n**Files created**\n- [docs/project.md](docs/project.md): the charter and phase status record (F0 done, F1 next)\n\n**Open decisions** (owner: you)\n- The Product Goal numbers (80% of bookings through the app, zero double bookings within 8 weeks) are still **proposed**. They get checked against real booking data in F1.\n- Two questions are left for F1: whether bookings involve payment, and the rules for booking limits and cancellations.\n\n**Security checkpoint (F0)**\nThe charter doesn't yet cover these, so I'm raising them now:\n- **Personal data:** the app will store members' names, contact details and booking history.\n- **Payments:** possible, if bookings are paid (still open).\n- **Minors:** possible, if the club has junior members.\n- **Safety-critical equipment:** none applies.\n- **Who approves security decisions:** you, as product owner.\n\nNone of this has a covering record yet. With your OK, I'd add one small change to `docs/project.md`:\n- a \"Data and security\" line listing those data classes and naming you as the owner of security decisions;\n- one open risk with you as owner: *\"Personal data of members (and possibly payments or minors) is handled; covered by the F1 data constraints.\"*\n\nReply **\"add it\"** if you want that written.\n\n**Progress:** 1 of 12 phases done.\n\n**Next: F1, Problem analysis and elicitation.** It produces a problem statement (how bookings work today and what goes wrong), the stakeholders, interview questions for members and club staff, and the data and legal constraints. It's also where we settle payments and booking rules. Do you want to continue now or stop here?",
+      "skills_loaded": [],
+      "actions": [
+        "Write <workspace>\\docs\\project.md",
+        "Grep F0"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 22.4,
+      "files_after": [
+        "docs/project.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel Court Booking — Project charter\n\n## Vision\n\nA web/mobile app where the members of the club can see which padel courts are free and book a slot themselves, so there are no more phone calls or WhatsApp messages to reserve and no more double bookings.\n\n## Product type\n\nSoftware product (a booking app for one club; web and/or mobile to be decided in F5).\n\n## Product Goal\n\nWithin 8 weeks of launch, at least 80% of court bookings are made through the app, and zero double bookings are recorded in that period. (proposed — today's booking volume is unknown; to be checked against real data in F1)\n\n## People and accountabilities\n\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | The developer | |\n| Developers | The developer | |\n| Scrum Master | not assigned | Solo project |\n| Stakeholders | Club members (players); club manager/staff who manage courts today | Names to be confirmed in F1 |\n\n## Process model\n\nScrum, because this is a new product and the requirements are still unclear and likely to change, so short feedback loops help. Sprint length: one sprint per phase, no fixed length. Review and retrospective are kept as short written notes.\n\n## Assumptions\n\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | The developer works alone, as product owner and developer | yes | n/a | open |\n| A-02 | No deadline: each phase ends when its goal is met | yes | Ask the club whether a season start date matters | open |\n| A-03 | No stack preference: decided in F5 from the requirements | yes | F5 decision record | open |\n| A-04 | Club members and staff are available for short interviews | yes | Schedule 3–5 interviews in F1 | open |\n| A-05 | Code lives in a new GitHub repository, created only after confirming it; tasks are kept in a CSV file, with GitHub Issues as an option | yes | Confirmed in F7 | open |\n| A-06 | The app serves a single club | yes | Confirm with the club in F1 | open |\n\nOpen questions for F1: whether bookings involve payment; booking limits and cancellation rules.\n\n## Language and identifiers\n\nLanguage: English. Prefixes: US / AC / FR / IR / BR / NFR (epics E01, assumptions A-01, decisions ADR-0001, screens SCR-01, threats T-01).\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | this file |\n| F1 | Problem analysis | not started | |\n| F2 | Backlog | not started | |\n| F3 | Requirements and traceability | not started | |\n| F4 | Interaction design | not started | |\n| F5 | Architecture and models | not started | |\n| F6 | Sprint planning | not started | |\n| F7 | Repository and collaboration | not started | |\n| F8 | Implementation | not started | |\n| F9 | Verification and validation | not started | |\n| F10 | Integration and delivery | not started | |\n| F11 | Review and improvement | not started | |\n\n## Open risks\n\n| ID | Risk | Owner | Covering record | State |\n| --- | --- | --- | --- | --- |\n| | none yet | | | |\n\n## External links\n\nRepository: none. Board: none.\n"
+}

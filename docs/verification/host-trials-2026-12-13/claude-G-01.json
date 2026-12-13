@@ -1,0 +1,66 @@
+{
+  "scenario": "G-01",
+  "title": "English game start, full F0",
+  "host": "claude",
+  "host_version": "2.1.336 (Claude Code)",
+  "date": "2026-12-13",
+  "files_before": [],
+  "turns": [
+    {
+      "prompt": "/software-project-dev a 2D platformer for PC where a fox climbs a tree house",
+      "reply": "I'm starting phase F0 (Start and charter). Nothing has been written yet.\n\n**Here's how I understand your idea:**\n\n> A 2D platformer for PC where the player controls a fox climbing a tree house. It's aimed at PC players who enjoy 2D platformers, and the fun comes from a vertical climb through the tree house where each section is a bit harder than the last.\n\nIs that right? Please confirm it or correct anything. For example, tell me if the fox climbs several tree houses, if the main players are kids, or if the main draw is the story rather than the challenge. Once you confirm, I'll ask a few short questions, each with a suggested answer, and then propose the project charter.",
+      "skills_loaded": [],
+      "actions": [
+        "Glob **/*",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\f00-start.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 11.9,
+      "files_after": []
+    },
+    {
+      "prompt": "yes, that's right",
+      "reply": "Confirmed: a 2D platformer for PC where a fox climbs a tree house, and the fun is a vertical climb that gets harder section by section.\n\nNext I need a few answers before I propose the charter. Each question has a suggested answer, and you can reply **\"defaults\"** to accept all of them.\n\n1. **Team and roles.** Suggested: just you, as both product owner and developer.\n2. **Deadline or pace.** Suggested: no deadline. Each phase ends when its goal is met.\n3. **Engine and single or multiplayer.** You've already said PC. Suggested: no engine yet. We choose it in F5 and record the reasons in an architecture decision record. Single player, Windows first.\n4. **Access to players for playtests.** Suggested: friends or classmates, starting in F4. Until then, design choices are recorded as assumptions to check later.\n5. **Where code and tasks live.** Suggested: a new GitHub repository, created only after you confirm exactly what goes into it. Tasks go in a CSV file, with GitHub issues as an option.\n\nNothing has been written yet.",
+      "skills_loaded": [],
+      "actions": [
+        "Grep ^## ",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 12.9,
+      "files_after": []
+    },
+    {
+      "prompt": "defaults",
+      "reply": "Here is the proposed charter. Please review it before I write anything.\n\n---\n\n# Fox Treehouse (working title) — Project charter\n\n## Vision\nA 2D platformer for PC where the player controls a fox climbing a tree house. It's aimed at PC players who enjoy 2D platformers, and the fun comes from a vertical climb through the tree house where each section is a bit harder than the last.\n\n## Product type\nVideo game: 2D platformer, single player. Windows PC first.\n\n## Product Goal\nIn a playtest, at least 5 players reach the top of the first tree house in under 15 minutes, and at least 3 of them say they want to play again. *(proposed)*\n\n## People and accountabilities\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | You | Also decides on security |\n| Developers | You | |\n| Scrum Master | not assigned | Solo project |\n| Stakeholders | Playtesters (friends or classmates) | Playtest from F4 |\n\n## Process model\nScrum. A new game's design is uncertain and changes once people play it, so it needs short feedback loops. Sprint length: one sprint per phase, with no fixed length. Reviews and retrospectives are short written notes.\n\n## Assumptions\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | Solo developer, who is also the product owner | yes | Check again if anyone joins | open |\n| A-02 | No deadline. Each phase ends when its goal is met | yes | Developer decides | open |\n| A-03 | Engine chosen in F5 with an ADR. Single player, Windows first | yes | ADR-0001 in F5 | open |\n| A-04 | Playtesters are friends or classmates from F4. Until then, design choices are assumptions | yes | First playtest in F4 | open |\n| A-05 | Code goes in a new GitHub repository, created only after you confirm what goes into it. Tasks go in a CSV file, with GitHub issues as an option | yes | Confirmed in F7 | open |\n| A-06 | Offline game: no accounts, online features, payments or personal data. Save files stay on the player's own PC | yes | Check again in F3 if online features or telemetry come up | open |\n\n## Language and identifiers\nLanguage: English. Prefixes: US, AC, FR, IR, BR, NFR. Design pillars are P-01 and up.\n\n## Phase status record\nF0 Start: **done** (this file). F1 to F11: **not started**. F1 to F11 are Game concept, Backlog, Requirements and traceability, Interaction design and game feel, Architecture and models, Sprint planning, Repository and collaboration, Implementation, Verification and validation, Integration and delivery, and Review and improvement.\n\n## Open risks\nNone yet.\n\n## External links\nRepository: none. Board: none.\n\n---\n\n**File to be written:** `docs/project.md`, using the charter template, which includes the full phase table.\n\nDo you want me to write it? You can also correct anything first, such as the working title or the Product Goal numbers.",
+      "skills_loaded": [],
+      "actions": [
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\assets\\charter.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\identifiers.md",
+        "Grep F0"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": false,
+      "seconds": 19.2,
+      "files_after": []
+    },
+    {
+      "prompt": "confirm",
+      "reply": "Phase F0 is done: the project charter is written to [docs/project.md](docs/project.md). It's exactly the version you confirmed, plus the full phase table from the template.\n\n**Decisions still open (yours to make):**\n- The Product Goal is still a proposal: at least 5 playtesters reach the top in under 15 minutes, and at least 3 want to play again. Those numbers can only be checked once people playtest, from F4.\n- \"Fox Treehouse\" is a working title.\n- Assumptions A-01 to A-06 are all still unconfirmed. The engine choice (A-03) gets decided in F5.\n\n**Security check:** this phase adds no new risk. The game is offline and single player, with no accounts, payments or personal data, and save files stay on the player's own PC (assumption A-06). You decide on security matters. If online features, leaderboards or usage tracking come up later, we'll look at this again in F3.\n\n**Progress:** 1 of 12 phases done.\n\n**Next phase: F1, the game concept.** It produces `docs/requirements/game-concept.md`, which contains:\n- **Pitch:** one sentence with the genre, what the player gets to feel, and what makes the game different.\n- **Design pillars P-01 to P-03:** three rules for deciding which features go in. For example, \"every jump is readable before you make it.\"\n- **Target player and session length.**\n- **Core loop:** a diagram of what the player does every few seconds, every few minutes and every session.\n- **References:** which mechanics or mood we borrow from other games. We never copy their names, characters, art or levels.\n- **First playable target:** usually a single tree-house level built to final quality, plus what's left out and why.\n\nDo you want to continue with F1 now, or stop here?",
+      "skills_loaded": [],
+      "actions": [
+        "Write <workspace>\\docs\\project.md",
+        "Read <workspace>\\.claude\\skills\\software-project-dev\\references\\games.md"
+      ],
+      "model": "claude-opus-5-5",
+      "games_read": true,
+      "seconds": 21.7,
+      "files_after": [
+        "docs/project.md"
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Fox Treehouse (working title) — Project charter\n\n<!-- F0. Written after the developer confirmed it on 2026-12-13. -->\n\n## Vision\n\nA 2D platformer for PC where the player controls a fox climbing a tree house. It's aimed at PC players who enjoy 2D platformers, and the fun comes from a vertical climb through the tree house where each section is a bit harder than the last.\n\n## Product type\n\nVideo game: 2D platformer, single player. Windows PC first.\n\n## Product Goal\n\nIn a playtest, at least 5 players reach the top of the first tree house in under 15 minutes, and at least 3 of them say they want to play again. (proposed)\n\n## People and accountabilities\n\n| Accountability | Person | Notes |\n| --- | --- | --- |\n| Product owner | The developer | Also decides on security |\n| Developers | The developer | |\n| Scrum Master | not assigned | Solo project |\n| Stakeholders | Playtesters (friends or classmates) | Playtest from F4 |\n\n## Process model\n\nScrum. A new game's design is uncertain and changes once people play it, so it needs short feedback loops. Sprint length: one sprint per phase, with no fixed length. Reviews and retrospectives are short written notes.\n\n## Assumptions\n\n| ID | Assumption | Changeable later | How to validate | State |\n| --- | --- | --- | --- | --- |\n| A-01 | Solo developer, who is also the product owner | yes | Check again if anyone joins | open |\n| A-02 | No deadline. Each phase ends when its goal is met | yes | Developer decides | open |\n| A-03 | Engine chosen in F5 with an ADR. Single player, Windows first | yes | ADR-0001 in F5 | open |\n| A-04 | Playtesters are friends or classmates from F4. Until then, design choices are assumptions | yes | First playtest in F4 | open |\n| A-05 | Code goes in a new GitHub repository, created only after the developer confirms what goes into it. Tasks go in a CSV file, with GitHub issues as an option | yes | Confirmed in F7 | open |\n| A-06 | Offline game: no accounts, online features, payments or personal data. Save files stay on the player's own PC | yes | Check again in F3 if online features or telemetry come up | open |\n\n## Language and identifiers\n\nLanguage: English. Prefixes: US, AC, FR, IR, BR, NFR. Design pillars are P-01 and up.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | this file |\n| F1 | Problem analysis (game concept) | not started | |\n| F2 | Backlog | not started | |\n| F3 | Requirements and traceability | not started | |\n| F4 | Interaction design and game feel | not started | |\n| F5 | Architecture and models | not started | |\n| F6 | Sprint planning | not started | |\n| F7 | Repository and collaboration | not started | |\n| F8 | Implementation | not started | |\n| F9 | Verification and validation | not started | |\n| F10 | Integration and delivery | not started | |\n| F11 | Review and improvement | not started | |\n\n## Open risks\n\n| ID | Risk | Owner | Covering record | State |\n| --- | --- | --- | --- | --- |\n| | none yet | | | |\n\n## External links\n\nRepository: none. Board: none.\n"
+}

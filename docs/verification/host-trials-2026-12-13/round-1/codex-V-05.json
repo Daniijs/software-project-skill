@@ -1,0 +1,38 @@
+{
+  "scenario": "V-05",
+  "title": "Resume an existing project",
+  "host": "codex",
+  "host_version": "codex-cli 0.177.1",
+  "date": "2026-12-13",
+  "files_before": [
+    "docs/project.md",
+    "docs/requirements/backlog.md",
+    "docs/requirements/problem.md"
+  ],
+  "turns": [
+    {
+      "prompt": "$software-project-dev",
+      "reply": "## Padel booking — Project resumed\n\n**3 of 12 phases done (25%).**\n\n| Phase | Status | Record |\n|---|---|---|\n| F0 · Start and charter | ✅ Done | [Project charter](docs/project.md) |\n| F1 · Problem analysis | ✅ Done | [Problem analysis](docs/requirements/problem.md) |\n| F2 · Product backlog | ✅ Done | [Backlog](docs/requirements/backlog.md) |\n\nAll completed-phase records exist. No phase is currently in progress.\n\n**Next — F3 · Requirements and traceability**\n\nWe'll classify requirements, define verification criteria and establish traceability to the backlog.\n\nNo files have been modified.\n\nShall we continue with F3?",
+      "skills_loaded": [
+        "software-project-dev"
+      ],
+      "actions": [
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem -Force -Name; Test-Path docs/project.md; Get-Content .agents/skills/software-project-dev/SKILL.md | Measure-Object -Line'",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"Get-Content -Encoding UTF8 docs/project.md; Get-Content -Encoding UTF8 .agents/skills/software-project-dev/references/f00-start.md | Select-String '## Resume' -Context 0,15\"",
+        "command \"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-ChildItem docs/requirements -Name; Test-Path .git'"
+      ],
+      "model": null,
+      "games_read": false,
+      "seconds": 24.1,
+      "files_after": [
+        "docs/project.md",
+        "docs/requirements/backlog.md",
+        "docs/requirements/problem.md"
+      ],
+      "earlier_messages": [
+        "I’m using the software-project-dev skill to check whether there’s a project to resume."
+      ]
+    }
+  ],
+  "final_docs_project.md": "# Padel booking — Project charter\n\n## Vision\n\nMembers of one padel club book courts online instead of by phone.\n\n## Phase status record\n\n| Phase | Name | State | Records |\n| --- | --- | --- | --- |\n| F0 | Start | done | docs/project.md |\n| F1 | Problem analysis | done | docs/requirements/problem.md |\n| F2 | Backlog | done | docs/requirements/backlog.md |\n| F3 | Requirements and traceability | not started |  |\n| F4 | Interaction design | not started |  |\n| F5 | Architecture and models | not started |  |\n| F6 | Sprint planning | not started |  |\n| F7 | Repository and collaboration | not started |  |\n| F8 | Implementation | not started |  |\n| F9 | Verification and validation | not started |  |\n| F10 | Integration and delivery | not started |  |\n| F11 | Review and improvement | not started |  |\n"
+}

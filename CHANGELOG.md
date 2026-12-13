@@ -4,12 +4,37 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-13
+
 ### Added
+- Video game profile (ADR-0007, epic E17, US-141 to US-150). The charter records the product type. For a video game, each phase also reads its own section of the new `references/games.md`:
+  - a game concept with pillars and a core loop (new template `assets/game-concept.md`);
+  - acceptance criteria with tuning values marked as proposed;
+  - frame time budgets per platform;
+  - controls, feedback and playtests;
+  - ADRs for the engine and for network authority;
+  - Git LFS and an asset licence register;
+  - profiling evidence;
+  - engine builds in CI.
+- Projects that are not games load nothing new. The package has 45 files.
+- [Host trials of 13 December 2026](docs/verification/host-trials-2026-12-13.md) in Claude Code, Codex and Antigravity:
+  - the game start (F0) and the game concept (F1) passed in the three hosts;
+  - projects that are not games read no game content;
+  - the activation set ran again for the new description;
+  - a new set checks that the skill activates for game projects and not for isolated engine questions.
 - Code of conduct.
-- Video game profile (ADR-0007, epic E17, US-141 to US-150). The charter records the product type, and when it is a video game each phase also reads its section of the new `references/games.md`: game concept with pillars and core loop (new template `assets/game-concept.md`), criteria with tuning values marked proposed, frame time budgets per platform, controls, feedback and playtests, engine and network authority ADRs, Git LFS and an asset licence register, profiling evidence, and engine builds in CI. Projects that are not games load nothing new. The package has 45 files. Not yet verified in host trials.
+
+### Changed
+- The description names video game projects and, in Spanish, "un videojuego".
+- F0 shows the proposed charter with every section of the template, in its order and with its headings, including the new Product type (finding H-04: Codex left the product type out of its summary).
 
 ### Fixed
-- `SECURITY.md` listed 2.0.x as the supported version; it now lists 2.1.x.
+- `SECURITY.md` listed 2.0.x as the supported version. It now lists 2.2.x.
+
+### Known issues
+- Codex CLI 0.177.1 activated the skill without being named for 8 of 10 English and 7 of 10 Spanish related requests, below the target of 9 of 10 (finding H-05). The same requests also miss with the 2.1.0 description. Name the skill with `$software-project` in Codex.
+- The game sections of F2 to F10 (US-143 to US-149) have not been tried in a host yet.
+- Claude.ai, ChatGPT and Cursor are not yet verified.
 
 ## [2.1.0] - 2026-12-09
 
@@ -50,7 +75,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 Last release of the single-guide format.
 
-[Unreleased]: https://github.com/Daniijs/software-project-skill/compare/v2.1.0...develop
+[Unreleased]: https://github.com/Daniijs/software-project-skill/compare/v2.2.0...develop
+[2.2.0]: https://github.com/Daniijs/software-project-skill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Daniijs/software-project-skill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Daniijs/software-project-skill/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/Daniijs/software-project-skill/releases/tag/v1.3.0

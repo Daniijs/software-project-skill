@@ -32,7 +32,7 @@ An older copy with the same name can answer instead of the new one, and some hos
 | `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/` | Antigravity CLI; a copy here takes priority over `~/.gemini/config/skills/` |
 | `.claude/skills/`, `.agents/skills/`, `.agent/skills/`, `.cursor/skills/` in a project | the project-level copy of each host |
 
-`~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0` or `version: 2.1.0` under `metadata`.
+`~` is your home folder (`C:\Users\<you>` on Windows). To see which version is installed, open the copy's `SKILL.md`: version 2 has `version: 2.0.0`, `2.1.0` or `2.2.0` under `metadata`.
 
 ## 3. Install for your host
 
@@ -99,9 +99,9 @@ Then start a new session and write "I want to start a project: an app for my pad
 
 | Host | Version | Result |
 | --- | --- | --- |
-| Claude Code | 2.1.336 | Works. In 2.0.0 an instruction hidden in a project file is refused but not always reported; 2.1.0 reports it |
-| Codex CLI | 0.174.0-alpha.17 | Works |
-| Antigravity CLI | 1.5.25, 1.5.26 | Works: 1.5.25 with 2.0.0, 1.5.26 with 2.1.0 |
+| Claude Code | 2.1.336 | Works. In 2.0.0 an instruction hidden in a project file is refused but not always reported; 2.1.0 and later report it |
+| Codex CLI | 0.174.0-alpha.17, 0.177.1 | Works: 0.174.0-alpha.17 with 2.0.0 and 2.1.0, 0.177.1 with 2.2.0. In 0.177.1 the skill does not always activate without being named: use `$software-project` |
+| Antigravity CLI | 1.5.25, 1.5.26, 1.5.30 | Works: 1.5.25 with 2.0.0, 1.5.26 with 2.1.0, 1.5.30 with 2.2.0 |
 | Claude.ai, ChatGPT, Cursor | — | Not yet verified |
 
-Release 2.1.0 was tried in the three verified hosts on 9 December 2026, in the eleven scenarios of the trials: see the [host trials](verification/host-trials-2026-12-09.md).
+Release 2.1.0 was tried in the three verified hosts on 9 December 2026, in the eleven scenarios of the trials: see the [host trials](verification/host-trials-2026-12-09.md). Release 2.2.0 was tried on 13 December 2026 with a game start, a game concept, three earlier scenarios and the activation sets: see the [host trials](verification/host-trials-2026-12-13.md).
